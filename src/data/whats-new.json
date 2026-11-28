@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-11-28.109",
+      "date": "28 November 2026",
+      "items": [
+        {
+          "icon": "share-outline",
+          "title": "Share Tsamaya with a friend",
+          "body": "Settings, Help & About now has a Share Tsamaya button that sends a link to the app. Know someone who drives after dark? Send it to them.",
+          "category": "feature"
+        }
+      ]
+    },
+    {
       "version": "2026-11-25.107",
       "date": "25 November 2026",
       "items": [
