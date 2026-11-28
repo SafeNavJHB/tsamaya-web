@@ -185,6 +185,14 @@ function pageHtml(page) {
   const ogAlt = flight ? 'Tsamaya flight apps: Logbook² and Short Finals, for pilots in South Africa' : 'Tsamaya: lower-risk driving routes for South African drivers';
   // The live-trip tracker is a token-bearing page and must never be indexed.
   const noindex = page.noindex === true;
+  // iOS Safari's Smart App Banner: a native "Open / Get" strip for the driving
+  // app on every driver page (the live-trip tracker too: whoever follows a
+  // trip is the next driver). The id comes from the App Store link in
+  // site.config.mjs. No app-argument, so nothing about the page (the tracker's
+  // ?id= token least of all) is handed to the app or the store. Never on the
+  // flight pages: those are other apps.
+  const appStoreId = /\/id(\d+)/.exec(site.appStoreLink || '')?.[1];
+  const smartBanner = appStoreId && !flight ? `<meta name="apple-itunes-app" content="app-id=${appStoreId}"/>` : '';
 
   return `<!doctype html>
 <html lang="en-ZA">
@@ -213,6 +221,7 @@ function pageHtml(page) {
   <meta name="description" content="${desc}"/>
   <meta name="theme-color" content="#0A0F1C" media="(prefers-color-scheme: dark)"/>
   <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)"/>
+  ${smartBanner}
   ${noindex ? '<meta name="robots" content="noindex,nofollow"/>' : '<meta name="robots" content="index,follow,max-image-preview:large"/>'}
   ${canonical ? `<link rel="canonical" href="${canonical}"/>` : ''}
   ${site.verification.google ? `<meta name="google-site-verification" content="${esc(site.verification.google)}"/>` : ''}
