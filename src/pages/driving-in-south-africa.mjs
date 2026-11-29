@@ -70,7 +70,7 @@ const where = sec({
   id: 'where',
   kick: 'Where it has ratings',
   title: `${nMetros} places, including the ones visitors drive`,
-  lead: 'The big cities, the Kruger National Park area, Pilanesberg and the start of the Garden Route. Everywhere else, including the long drives between them, Tsamaya is an ordinary navigator with no risk data, and a blank map means no data, not no risk.',
+  lead: 'The big cities, the Kruger National Park area, Pilanesberg and the start of the Garden Route. Some stretches of the N1, N2, N3, N4 and N12 between them are rated too (see <a href="road-trips.html">long drives and road trips</a>). The rest of the open road has no risk data: Tsamaya is an ordinary navigator there, and a blank map means no data, not no risk.',
   inner: `
     <div class="prose" data-reveal>
       <ul>
