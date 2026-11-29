@@ -24,7 +24,7 @@ const soonCard = (a) => `
         <div class="fl-card-h">${SOON_ICON}<div><p class="hud">${a.kind}</p><h3>${a.name}</h3></div></div>
         <p>${a.line}</p>
         <p class="fl-status hud">${a.status}</p>
-        <p class="fl-small">Its own page, support and policies will be here before it opens to flying schools.</p>
+        <p class="fl-small">${a.privacy ? `<a href="${a.privacy}">Privacy policy</a><a href="${a.terms}">Terms of use</a>` : 'Its own page, support and policies will be here before it opens to flying schools.'}</p>
       </article>`;
 
 // The apps go in the page header, so they are the first thing a visitor sees.
@@ -38,9 +38,9 @@ const shared = sec({
   title: 'Your records stay yours',
   inner: `
     <dl class="feat-grid feat-3" data-reveal>
-      <div><dt class="hud">No account</dt><dd>Nothing to sign up for and no password to forget. You open the app and start.</dd></div>
-      <div><dt class="hud">On your phone</dt><dd>Your logbook and your study progress are kept on your phone, and you choose where backups go. Each privacy policy lists exactly what, if anything, leaves it.</dd></div>
-      <div><dt class="hud">No ads</dt><dd>No advertising, and we never sell your information. Payments go through the App Store or Google Play, so we never see your card.</dd></div>
+      <div><dt class="hud">No account</dt><dd>Nothing to sign up for with us. Logbook² and Short Finals open and start; Book A Flight uses the login your school already gave you.</dd></div>
+      <div><dt class="hud">On your phone</dt><dd>Your logbook and your study progress are kept on your phone, and you choose where backups go. School bookings stay on your school’s bookaflight site. Each privacy policy lists exactly what, if anything, leaves your phone.</dd></div>
+      <div><dt class="hud">No ads</dt><dd>No advertising, and we never sell your information. Payments go through the App Store, Google Play or Paystack, so we never see your card.</dd></div>
     </dl>`,
 });
 
@@ -53,6 +53,7 @@ const policies = sec({
   inner: `
     <dl class="spec spec-wide fl-policies" data-reveal>
       ${FLIGHT_APPS.map((a) => `<div><dt class="hud">${a.name}</dt><dd><span><a href="${a.privacy}">Privacy policy</a> <span class="fl-ver">${v(a.privacyVersion)}</span></span><span><a href="${a.terms}">Terms of use</a> <span class="fl-ver">${v(a.termsVersion)}</span></span><span><a href="${a.support}">Support</a></span></dd></div>`).join('\n      ')}
+      ${FLIGHT_SOON.filter((a) => a.privacy).map((a) => `<div><dt class="hud">${a.name}</dt><dd><span><a href="${a.privacy}">Privacy policy</a> <span class="fl-ver">${v(a.privacyVersion)}</span></span><span><a href="${a.terms}">Terms of use</a> <span class="fl-ver">${v(a.termsVersion)}</span></span></dd></div>`).join('\n      ')}
       <div><dt class="hud">The company</dt><dd><span><a href="paia.html">PAIA manual</a> <span class="fl-ver">how to ask for records we hold</span></span></dd></div>
       <div><dt class="hud">This website</dt><dd><span><a href="privacy.html#21-our-website">Website privacy</a> <span class="fl-ver">the visitor count on these pages, in section 21 of our main privacy policy</span></span></dd></div>
     </dl>`,

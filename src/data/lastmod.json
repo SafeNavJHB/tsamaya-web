@@ -14,6 +14,16 @@
   "basis": "body",
   "date": "2026-11-10"
  },
+ "bookaflight-privacy.html": {
+  "hash": "159e2fb0fcc610b5",
+  "basis": "body",
+  "date": "2026-11-29"
+ },
+ "bookaflight-terms.html": {
+  "hash": "5f3b885f44af7c7f",
+  "basis": "body",
+  "date": "2026-11-29"
+ },
  "carplay-android-auto.html": {
   "hash": "7392a8f7d2961c5a",
   "basis": "body",
@@ -65,9 +75,9 @@
   "date": "2026-11-29"
  },
  "flight.html": {
-  "hash": "4fdbaf49581a0abf",
+  "hash": "6e330acdd9770d81",
   "basis": "body",
-  "date": "2026-11-26"
+  "date": "2026-11-29"
  },
  "founding-30.html": {
   "hash": "e49383409e99a79f",
