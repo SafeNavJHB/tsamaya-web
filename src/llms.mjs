@@ -99,7 +99,7 @@ ${company.join('\n')}
 
 ## Flight apps
 
-Tsamaya (Pty) Ltd also makes apps for pilots, separate from the driving app, each with its own privacy policy, terms and support page: Logbook², a pilot logbook with SA-CATS 61 pages, and Short Finals, ground school study for the SACAA PPL and CPL theory exams. Both are in testing and not yet in the App Store or Google Play.
+Tsamaya (Pty) Ltd also makes apps for pilots, separate from the driving app, each with its own privacy policy, terms and support page: Logbook², a pilot logbook with SA-CATS 61 pages; Short Finals, ground school study for the SACAA PPL and CPL theory exams; and Book A Flight, a flying school's bookaflight.co.za bookings on a phone, made with Book A Flight's permission. All three are in testing and not yet in the App Store or Google Play.
 
 ${flight.join('\n')}
 ${more.length ? `\n## Optional\n\n${more.join('\n')}\n` : ''}

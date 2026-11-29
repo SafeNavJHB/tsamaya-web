@@ -91,9 +91,9 @@ const help = sec({
 export default {
   slug: 'flight.html',
   title: 'Tsamaya flight apps',
-  headTitle: 'Tsamaya flight apps: Logbook² and Short Finals for South African pilots',
+  headTitle: 'Tsamaya flight apps: Logbook², Short Finals and Book A Flight for South African pilots',
   description:
-    'Apps for pilots and student pilots in South Africa from Tsamaya: Logbook², a SA-CATS 61 pilot logbook, and Short Finals, PPL and CPL ground school. Support, privacy policies and terms for each.',
+    'Apps for pilots, student pilots and flying schools in South Africa from Tsamaya: Logbook², a SA-CATS 61 pilot logbook, Short Finals, PPL and CPL ground school, and Book A Flight, flying-school bookings on your phone. Support, privacy policies and terms for each.',
   heroClass: 'sn page-flight',
   hud: false,
   jsonLd: [
@@ -107,7 +107,7 @@ export default {
     pageHead({
       meta: 'Tsamaya · Flight',
       title: 'Apps for pilots',
-      lead: 'A logbook for pilots and a ground school for students, built in South Africa for South African flying. Both are in testing now and coming to the App Store and Google Play. Flight bookings for flying schools are on the way.',
+      lead: 'A logbook for pilots, a ground school for students and bookings for flying schools, built in South Africa for South African flying. All three are in testing now and coming to the App Store and Google Play.',
       after: apps,
     }),
     shared,

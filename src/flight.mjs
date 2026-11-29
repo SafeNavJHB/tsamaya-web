@@ -53,24 +53,29 @@ export const FLIGHT_APPS = [
     privacyVersion: versionOf('shortfinals-privacy.md'),
     termsVersion: versionOf('shortfinals-terms.md'),
   },
-];
-
-// Apps on the way: a card on the hub, with its policies once the app asks people to agree to them.
-// Book A Flight is named with Kyle's go-ahead (29 November 2026: permission to build the app);
-// name no school here without the school's agreement.
-export const FLIGHT_SOON = [
+  // Book A Flight is named with Kyle's go-ahead (29 November 2026: Book A Flight's
+  // permission to build the app). Name no school on these pages without the
+  // school's agreement. The icon is the app's own (the BookAFlight repo's
+  // app/assets/images/icon.png, scaled to 192 and 384).
   {
     key: 'bookaflight',
     name: 'Book A Flight',
+    slug: 'bookaflight.html',
+    icon: 'img/apps/bookaflight',
     kind: 'For flying schools',
     line: 'Your school’s bookaflight.co.za bookings and training flights on your phone, for students, instructors and the school office.',
     status: 'In testing on iPhone and Android',
     privacy: 'bookaflight-privacy.html',
     terms: 'bookaflight-terms.html',
+    support: 'bookaflight-support.html',
     privacyVersion: versionOf('bookaflight-privacy.md'),
     termsVersion: versionOf('bookaflight-terms.md'),
   },
 ];
+
+// Apps on the way: a card on the hub with a placeholder icon, and its policies
+// once the app asks people to agree to them. Empty while every app has its page.
+export const FLIGHT_SOON = [];
 
 // Every page that wears the flight header and footer.
 export const FLIGHT_SLUGS = [

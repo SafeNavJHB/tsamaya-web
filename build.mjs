@@ -75,6 +75,7 @@ const UNDATED = new Set([
   'privacy.html', 'terms.html', 'paia.html',
   'logbook2-privacy.html', 'logbook2-support.html', 'logbook2-terms.html',
   'shortfinals-privacy.html', 'shortfinals-support.html', 'shortfinals-terms.html',
+  'bookaflight-privacy.html', 'bookaflight-support.html', 'bookaflight-terms.html',
 ]);
 
 // Gives a page its content date and fills the PAGE_DATE slot, if it has one.

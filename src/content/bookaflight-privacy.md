@@ -1,6 +1,6 @@
 # Book A Flight App Privacy Policy
 
-**Version 1.0. Effective date: 29 November 2026.**
+**Version 1.1. Effective date: 29 November 2026.**
 
 **Responsible party (POPIA):** Tsamaya (Pty) Ltd, a private company registered in South Africa, registration number 2023/990736/07 ("we", "us")
 
@@ -45,7 +45,7 @@ When you book, change or cancel a booking, authorise or invoice a flight, set yo
 |---|---|---|
 | Your login (username and password), encrypted, and your bookaflight session, encrypted | Only if you chose "Keep me signed in" and turned on notifications: to check your bookings while the app is closed | Until you turn notifications off on all your devices, sign out, or bookaflight refuses the saved login (we then delete it and tell you) |
 | Your upcoming bookings for notifications: date and time, a one-line description (the lesson, aircraft, and instructor or student name) and bookaflight's status letter | To tell you when a booking is added, moved or cancelled, and to remind you before a booking or about a flight still to invoice | Replaced at every check, about every 10 minutes; deleted with the saved login |
-| Your device's notification address, its platform (iPhone, Android or web) and your notification choices | To send you notifications | Until you turn notifications off on that device or sign out. At most 10 devices per login |
+| Your device's notification address, its platform (iPhone, Android or web) and your notification choices, including any words you add under "Bookings to leave out" | To send you notifications, and none about the bookings you chose to leave out | Until you turn notifications off on that device or sign out. At most 10 devices per login |
 | Your subscription: where you subscribed (App Store, Google Play or card), its status, when the current period ends, and whether you've had the free week | So the app knows you have a subscription, on every device | While you subscribe, and as long afterwards as we need it for questions about a payment and our tax records (section 8) |
 | For card payments on the web: the email address you give for receipts, and Paystack's customer reference | To link your card subscription to your login, and so one email can't pay for someone else's login | As above |
 | Sign-in attempt counts: the school and username, and your internet (IP) address or, for IPv6, its network part | To stop someone guessing passwords | 15 minutes, deleted within a day |
@@ -75,9 +75,10 @@ School office logins and the demo school are free and need no subscription.
 
 The app keeps these on your device. We never receive them:
 
-- **Your calendar.** "Add to calendar" opens your phone's own new-event screen, filled in with the booking. On the web it downloads a calendar file. If you choose "Automatic" in More, Calendar, the app asks for calendar access and keeps a calendar of its own, called Book A Flight, in step with your bookings. It only changes that calendar. Turning Automatic off deletes it.
+- **Your calendar.** "Add to calendar" opens your phone's own new-event screen, filled in with the booking. On the web it downloads a calendar file. If you choose "Automatic" in More, Calendar, the app asks for calendar access and keeps your bookings in step in a calendar of its own, called Book A Flight. Where your phone doesn't let apps add a calendar to any of its accounts, it uses your default calendar instead. Either way it only changes the bookings it added. Turning Automatic off removes them, and the Book A Flight calendar if it made one. Bookings that match a word under "Bookings to leave out" stay off it.
 - **Logbook².** "Send to Logbook²" opens our Logbook² app on the same phone with the flight's date, aircraft, route, hours, instructor and student filled in. Logbook² keeps what you save under its own privacy policy, on your phone.
-- Which flights you have sent to Logbook², your calendar choice, and the copy of the screens you last opened (section 3).
+- **Invoice details for Logbook².** When you complete an invoice in the app, it keeps the flight's block times, Hobbs readings, pilot and student, so "Send to Logbook²" can fill them in. These stay on the device.
+- Which flights you have sent to Logbook², your calendar choice, your "Bookings to leave out" words, your appearance and colour theme, and the copy of the screens you last opened (section 3).
 
 ## 8. Permissions the app asks for
 

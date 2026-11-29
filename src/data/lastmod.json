@@ -15,12 +15,22 @@
   "date": "2026-11-10"
  },
  "bookaflight-privacy.html": {
-  "hash": "159e2fb0fcc610b5",
+  "hash": "01b22a6eaf7d2032",
+  "basis": "body",
+  "date": "2026-11-29"
+ },
+ "bookaflight-support.html": {
+  "hash": "b12c4da5c9d1f140",
   "basis": "body",
   "date": "2026-11-29"
  },
  "bookaflight-terms.html": {
   "hash": "5f3b885f44af7c7f",
+  "basis": "body",
+  "date": "2026-11-29"
+ },
+ "bookaflight.html": {
+  "hash": "be93f75b554b4c40",
   "basis": "body",
   "date": "2026-11-29"
  },
@@ -75,7 +85,7 @@
   "date": "2026-11-29"
  },
  "flight.html": {
-  "hash": "6e330acdd9770d81",
+  "hash": "5cf00c5c3e6319ff",
   "basis": "body",
   "date": "2026-11-29"
  },
