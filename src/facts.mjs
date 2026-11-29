@@ -19,7 +19,7 @@ export const FEATURES = [
   ['Three options', 'Fastest, Balanced and Lower-risk, each with an A to E grade.'],
   // planRoute (src/services/routing.ts): MAX_STOPS = 4 intermediate stops, each
   // leg planned and risk-checked on its own; stops are announced by name.
-  ['Stops', 'Add up to four stops to a trip. Each leg is risk-checked on its own, and each stop is announced by name.'],
+  ['Stops', 'Add up to four stops to a trip, or up to 10 in the Road trip planner with Tsamaya Premium. Each leg is risk-checked on its own, and each stop is announced by name.'],
   // the zone and corridor overlay on the home map
   ['Live overlay', 'Turn it on to see every rated area and road, colour-coded.'],
   // SosSheet.tsx + sosAlertContact in app/navigation.tsx

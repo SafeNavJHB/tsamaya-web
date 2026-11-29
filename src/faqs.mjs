@@ -82,7 +82,7 @@ export const F = {
   },
   stops: {
     q: 'Can I add stops to a trip?',
-    a: 'Yes, up to four. Tap Add stop on the route card. Each leg is planned and risk-checked on its own, the voice announces each stop by name, and only the last stop ends the trip.',
+    a: 'Yes. Tap Add stop on the route card for up to four stops, or plan a longer trip in Road trip, which takes up to 10 stops with Tsamaya Premium. Each leg is planned and risk-checked on its own, the voice announces each stop by name, and only the last stop ends the trip.',
   },
   cameras: {
     q: 'Does Tsamaya show speed cameras?',
