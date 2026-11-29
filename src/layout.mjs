@@ -300,6 +300,7 @@ ${flight ? flightFooter() : `
         <a href="driving-in-south-africa.html">Driving here as a visitor</a>
         <a href="airports.html">Driving from the airport</a>
         <a href="night-driving-gauteng.html">Driving at night</a>
+        <a href="road-trips.html">Long drives and road trips</a>
         <a href="faq.html">Questions answered</a>
         <a href="compare-google-maps.html">Tsamaya vs Google Maps</a>
         <a href="compare-waze.html">Tsamaya vs Waze</a>
