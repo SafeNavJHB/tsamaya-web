@@ -60,9 +60,9 @@
   "date": "2026-11-10"
  },
  "features.html": {
-  "hash": "0bc965941e2d0dc5",
+  "hash": "f570e6ea40a7f813",
   "basis": "body",
-  "date": "2026-11-10"
+  "date": "2026-11-29"
  },
  "flight.html": {
   "hash": "4fdbaf49581a0abf",
@@ -273,6 +273,11 @@
   "hash": "9e4a3558c9c247b2",
   "basis": "body",
   "date": "2026-11-26"
+ },
+ "road-trips.html": {
+  "hash": "a958bf56df09ec6d",
+  "basis": "body",
+  "date": "2026-11-29"
  },
  "shortfinals-privacy.html": {
   "hash": "317e40072ca0f39b",
