@@ -4,7 +4,7 @@ import { logoLockup, logoMark, icon } from './components.mjs';
 import { siteGraph } from './seo.mjs';
 import { analyticsSnippet } from './analytics.mjs';
 import { metros } from './data/metros.mjs';
-import { FLIGHT_APPS, FLIGHT_SLUGS, flightNav } from './flight.mjs';
+import { FLIGHT_APPS, FLIGHT_SLUGS, flightNav, STANDALONE_SLUGS, standaloneNav } from './flight.mjs';
 
 const year = 2026; // build-time constant; Date.* is unavailable in the build sandbox.
 
@@ -37,8 +37,31 @@ function mobileLinks(active) {
 // link, menu, call to action and footer, and no driving copy anywhere in the shell.
 const isFlight = (page) => FLIGHT_SLUGS.includes(page.slug);
 
-function flightLinks(active, cls = '') {
-  return flightNav.map((n) => `<a${cls ? ` class="${cls}"` : ''} href="${n.href}"${n.href === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
+// Some flight pages stand alone (src/flight.mjs): their own menu and footer, with
+// no other app named.
+const isStandalone = (page) => STANDALONE_SLUGS.includes(page.slug);
+
+function flightLinks(active, cls = '', nav = flightNav) {
+  return nav.map((n) => `<a${cls ? ` class="${cls}"` : ''} href="${n.href}"${n.href === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
+}
+
+function standaloneFooter() {
+  return `
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <h2>Book A Flight app</h2>
+        ${flightLinks('', '', standaloneNav)}
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <a href="paia.html">PAIA manual</a>
+        <a href="privacy.html#21-our-website">Website privacy</a>
+        <a href="mailto:${site.contactEmail}">${icon('mail', 15)} ${site.contactEmail}</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© ${year} TSAMAYA (PTY) LTD. Built in Johannesburg.</p>
+    </div>`;
 }
 
 function flightFooter() {
@@ -180,9 +203,10 @@ function pageHtml(page) {
   // canonicalFor() is shared with the sitemap generator so the two cannot drift.
   const canonical = canonicalFor(page.slug);
   const flight = isFlight(page);
-  const ogFile = flight ? 'img/og-flight.png' : 'img/og.png';
+  const standalone = isStandalone(page);
+  const ogFile = standalone ? 'img/og-bookaflight.png' : flight ? 'img/og-flight.png' : 'img/og.png';
   const ogImage = baseUrl ? `${baseUrl}/${ogFile}` : ogFile;
-  const ogAlt = flight ? 'Tsamaya flight apps: Logbook² and Short Finals, for pilots in South Africa' : 'Tsamaya: lower-risk driving routes for South African drivers';
+  const ogAlt = standalone ? 'Book A Flight app: your flying school’s bookings on your phone' : flight ? 'Tsamaya flight apps: Logbook² and Short Finals, for pilots in South Africa' : 'Tsamaya: lower-risk driving routes for South African drivers';
   // The live-trip tracker is a token-bearing page and must never be indexed.
   const noindex = page.noindex === true;
   // iOS Safari's Smart App Banner: a native "Open / Get" strip for the driving
@@ -255,14 +279,14 @@ function pageHtml(page) {
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      ${flight ? `<a class="brand" href="flight.html" aria-label="Tsamaya flight apps">
+      ${flight ? `<a class="brand" href="${standalone ? standaloneNav[0].href : 'flight.html'}" aria-label="${standalone ? 'Book A Flight app' : 'Tsamaya flight apps'}">
     ${logoMark(30)}
     <span class="brand-word">Tsamaya</span><span class="brand-sub hud">Flight</span>
   </a>` : logoLockup(30)}
       <nav class="primary-nav" aria-label="Primary">
-        ${flight ? flightLinks(page.slug) : navLinks(page.slug)}
+        ${flight ? flightLinks(page.slug, '', standalone ? standaloneNav : flightNav) : navLinks(page.slug)}
       </nav>
-      ${flight ? `<a class="btn btn-primary btn-sm header-cta btn-mag" href="flight.html#help">Get help ${arrow}</a>` : `<a class="btn btn-primary btn-sm header-cta btn-mag" href="get-app.html">Get the app ${arrow}</a>`}
+      ${flight ? `<a class="btn btn-primary btn-sm header-cta btn-mag" href="${standalone ? standaloneNav[1].href : 'flight.html#help'}">Get help ${arrow}</a>` : `<a class="btn btn-primary btn-sm header-cta btn-mag" href="get-app.html">Get the app ${arrow}</a>`}
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">
         <svg class="tt-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <svg class="tt-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -272,7 +296,8 @@ function pageHtml(page) {
       </button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-lenis-prevent><script type="text/html" data-menu>
-      ${flight ? `${flightLinks(page.slug, 'mnav-link')}<div class="mnav-more"><a href="flight.html#policies">Every policy</a><a href="flight.html#who">Who we are</a><a href="index.html">Tsamaya for drivers</a></div>
+      ${standalone ? `${flightLinks(page.slug, 'mnav-link', standaloneNav)}
+      <a class="btn btn-primary btn-lg" href="${standaloneNav[1].href}">Get help ${arrow}</a>` : flight ? `${flightLinks(page.slug, 'mnav-link')}<div class="mnav-more"><a href="flight.html#policies">Every policy</a><a href="flight.html#who">Who we are</a><a href="index.html">Tsamaya for drivers</a></div>
       <a class="btn btn-primary btn-lg" href="flight.html#help">Get help ${arrow}</a>` : `${mobileLinks(page.slug)}
       <a class="btn btn-primary btn-lg" href="get-app.html">Get the app ${arrow}</a>
       <p class="hud"><span data-sa-clock hidden></span></p>`}
@@ -288,7 +313,7 @@ ${jumpBar(jump)}${page.hud === false || flight ? '' : hudStrip()}
       <p class="signoff">Go well<span class="stop">.</span></p>
       <p class="signoff-note"><em>Tsamaya</em> (say: ${site.pronunciation}) is Sesotho and Setswana for "go", from <em>tsamaya sentle</em>: go well. It is how people say goodbye here.</p>
     </div>
-${flight ? flightFooter() : `
+${standalone ? standaloneFooter() : flight ? flightFooter() : `
     <div class="wrap footer-grid">
       <div class="footer-col">
         <h2>Explore</h2>

@@ -90,6 +90,19 @@ export const flightNav = [
   ...FLIGHT_APPS.map((a) => ({ href: a.slug, label: a.name })),
 ];
 
+// Book A Flight's pages stand alone: their header, menu, footer and sharing
+// image name no other app of ours, and do not link to the flight hub, which
+// lists them. Kyle, 1 December 2026: do not advertise our other apps on Book A
+// Flight's pages until Book A Flight approves. Keep their text free of them too.
+const baf = FLIGHT_APPS.find((a) => a.key === 'bookaflight');
+export const STANDALONE_SLUGS = [baf.slug, baf.support, baf.privacy, baf.terms];
+export const standaloneNav = [
+  { href: baf.slug, label: baf.name },
+  { href: baf.support, label: 'Support' },
+  { href: baf.privacy, label: 'Privacy' },
+  { href: baf.terms, label: 'Terms' },
+];
+
 // A 1x/2x app icon. alt is empty when the app's name sits right beside it.
 export const appIcon = (app, size = 72, alt = '') =>
   `<img class="fl-icon" src="${app.icon}-192.png" srcset="${app.icon}-192.png 1x, ${app.icon}-384.png 2x" width="${size}" height="${size}" alt="${alt}" loading="lazy" decoding="async"/>`;

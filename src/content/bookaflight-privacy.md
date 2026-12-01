@@ -1,6 +1,6 @@
 # Book A Flight App Privacy Policy
 
-**Version 1.1. Effective date: 29 November 2026.**
+**Version 1.2. Effective date: 1 December 2026.**
 
 **Responsible party (POPIA):** Tsamaya (Pty) Ltd, a private company registered in South Africa, registration number 2023/990736/07 ("we", "us")
 
@@ -19,7 +19,7 @@ This policy explains what personal information the app processes, who receives i
 - Your bookings, flights, invoices and school records stay on your school's bookaflight site. That site, your school and Book A Flight look after them under their own policies. The app fetches what you ask to see and sends what you do, through our server.
 - Our server passes your information on; it doesn't build a copy of your school's records. What it does keep is listed in section 4: an encrypted copy of your login if you choose "Keep me signed in" and turn on notifications, a short list of your own upcoming bookings so it can tell you when one changes, your notification settings and device address, your subscription status, and short-lived security records.
 - No ads, no analytics, no tracking and no crash reporting service. We don't sell or share your information.
-- Your calendar and Logbook² stay on your phone. When you add a booking to your calendar or send a flight to Logbook², the app hands it to that app on your phone and nothing comes to us.
+- Your calendar and logbook stay on your device. When you add a booking to your calendar or send a flight to a compatible logbook app, the app hands it to that app on your phone and nothing comes to us.
 
 ## 2. Signing in
 
@@ -76,9 +76,9 @@ School office logins and the demo school are free and need no subscription.
 The app keeps these on your device. We never receive them:
 
 - **Your calendar.** "Add to calendar" opens your phone's own new-event screen, filled in with the booking. On the web it downloads a calendar file. If you choose "Automatic" in More, Calendar, the app asks for calendar access and keeps your bookings in step in a calendar of its own, called Book A Flight. Where your phone doesn't let apps add a calendar to any of its accounts, it uses your default calendar instead. Either way it only changes the bookings it added. Turning Automatic off removes them, and the Book A Flight calendar if it made one. Bookings that match a word under "Bookings to leave out" stay off it.
-- **Logbook².** "Send to Logbook²" opens our Logbook² app on the same phone with the flight's date, aircraft, route, hours, instructor and student filled in. Logbook² keeps what you save under its own privacy policy, on your phone.
-- **Invoice details for Logbook².** When you complete an invoice in the app, it keeps the flight's block times, Hobbs readings, pilot and student, so "Send to Logbook²" can fill them in. These stay on the device.
-- Which flights you have sent to Logbook², your calendar choice, your "Bookings to leave out" words, your appearance and colour theme, and the copy of the screens you last opened (section 3).
+- **Your logbook app.** Sending a flight to a compatible logbook app opens that app on the same phone with the flight's date, aircraft, route, hours, instructor and student filled in. The logbook app handles what you save under its own privacy policy.
+- **Invoice details for your logbook.** When you complete an invoice in the app, it keeps the flight's block times, Hobbs readings, pilot and student, so they can be filled in if you send the flight to a logbook app. These stay on the device unless you send the flight.
+- Which flights you have sent to a logbook app, whether the logbook link is on, your calendar choice, your "Bookings to leave out" words, your appearance and colour theme, and the copy of the screens you last opened (section 3).
 
 ## 8. Permissions the app asks for
 
