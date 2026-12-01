@@ -44,7 +44,7 @@ const more = sec({
   kick: 'For instructors and the office',
   title: 'Built for the whole school',
   inner: grid([
-    ['Send to Logbook²', 'Send a flown booking to our Logbook² app on the same phone, with the times, Hobbs, route and people filled in for you to check.'],
+    ['Your logbook', 'Send a flown booking to a compatible logbook app on the same phone, with the times, Hobbs, route and people filled in for you to check.'],
     ['The school office', 'An Office tab for members and instructors. School office logins use the app free.'],
     ['More than one school', 'Stay signed in at several schools and switch between them.'],
     ['Every screen', 'iPhone, iPad and Android phones and tablets. On a wide screen such as an iPad held sideways, the schedule and a booking sit side by side.'],
@@ -78,7 +78,7 @@ const legal = sec({
   kick: 'Help and legal',
   title: 'Support, terms and privacy',
   lead: 'Tsamaya (Pty) Ltd makes the Book A Flight app with Book A Flight’s permission. Your school runs its own bookaflight site and decides who may use it and what they may do. Weather, NOTAMs and green tag checks in the app are not a substitute for your pre-flight planning or your instructor.',
-  inner: `<p class="more" data-reveal>${linkQ('Book A Flight app support', app.support)}${linkQ('Terms of use', app.terms)}${linkQ('Privacy policy', app.privacy)}${linkQ('All flight apps', 'flight.html')}</p>`,
+  inner: `<p class="more" data-reveal>${linkQ('Book A Flight app support', app.support)}${linkQ('Terms of use', app.terms)}${linkQ('Privacy policy', app.privacy)}</p>`,
 });
 
 const FEATURES = [
@@ -87,7 +87,7 @@ const FEATURES = [
   'Notifications when a booking changes, and reminders before each booking',
   'Bookings added to your phone’s calendar',
   'Student flight log and instructor instruction log',
-  'Send flown bookings to Logbook²',
+  'Send flown bookings to a compatible logbook app',
 ];
 
 export default {
@@ -107,7 +107,6 @@ export default {
   ],
   body: [
     pageHead({
-      crumb: { href: 'flight.html', label: 'All flight apps' },
       meta: `${app.kind} · ${app.status}`,
       title: 'Book A Flight',
       lead: 'Your school’s bookaflight.co.za bookings and training flights on your phone, for students, instructors and the school office. Sign in with the login you already have.',

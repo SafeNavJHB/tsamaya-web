@@ -1,6 +1,6 @@
 # Book A Flight App Terms of Use
 
-**Version 1.0. Effective date: 29 November 2026.**
+**Version 1.1. Effective date: 1 December 2026.**
 
 **Provider:** Tsamaya (Pty) Ltd, a private company registered in South Africa, registration number 2023/990736/07 ("Tsamaya", "we")
 
@@ -14,7 +14,7 @@ The app asks you to agree to these terms and to the Book A Flight App Privacy Po
 
 ## 1. What the app is
 
-The Book A Flight app is a phone, tablet and web app for students, instructors and the office of flying schools that use bookaflight.co.za. It shows your bookings, the booking sheet, weather, NOTAMs, your green tag and your flights, and lets you do what your school's site lets your login do, such as booking, authorising and invoicing. It sends notifications about your bookings, can add bookings to your calendar, and can send a flown booking to our Logbook² app.
+The Book A Flight app is a phone, tablet and web app for students, instructors and the office of flying schools that use bookaflight.co.za. It shows your bookings, the booking sheet, weather, NOTAMs, your green tag and your flights, and lets you do what your school's site lets your login do, such as booking, authorising and invoicing. It sends notifications about your bookings, can add bookings to your calendar, and can send a flown booking to a compatible logbook app.
 
 We make the app with Book A Flight's permission. Book A Flight runs bookaflight.co.za; your school runs its own bookaflight site and decides who may use it and what they may do.
 
@@ -63,9 +63,9 @@ The app is free while it is being tested. When subscriptions start, the followin
 - **Payment.** Apple or Google takes store payments under its own terms; Paystack takes card payments on the web. We never see your card details.
 - **Refunds.** Store refunds are handled by Apple (reportaproblem.apple.com) or Google (your Google Play order history) under their own refund policies. For card subscriptions, email us. Nothing in these terms limits a right you have under the Consumer Protection Act 68 of 2008 or the Electronic Communications and Transactions Act 25 of 2002, including any right to cancel under section 44 of that Act.
 
-## 8. Calendar and Logbook²
+## 8. Calendar and logbook
 
-The app can add bookings to your device's calendar and send flown bookings to Logbook². What it adds or sends is a copy of what your school's site showed at that time. Check it: a calendar entry doesn't change if the booking changes later, unless you chose Automatic, and Logbook² shows a sent flight as a draft for you to check before you save it.
+The app can add bookings to your device's calendar and send flown bookings to a compatible logbook app. What it adds or sends is a copy of what your school's site showed at that time. Check it: a calendar entry doesn't change if the booking changes later, unless you chose Automatic, and check a flight you send to a logbook app before you save it there.
 
 ## 9. Changes to the app
 

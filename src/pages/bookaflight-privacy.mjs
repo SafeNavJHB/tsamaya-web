@@ -21,7 +21,7 @@ const main = `
     ${toc}
     <article class="prose">${html}</article>
   </div>
-  <p class="wrap legal-foot">${linkQ('Book A Flight app terms of use', 'bookaflight-terms.html')}${linkQ('All flight apps', 'flight.html')}</p>
+  <p class="wrap legal-foot">${linkQ('Book A Flight app terms of use', 'bookaflight-terms.html')}</p>
 </section>`;
 
 export default {
@@ -33,7 +33,7 @@ export default {
   heroClass: 'sn page-legal',
   hud: false,
   body: [
-    pageHead({ crumb: { href: 'flight.html', label: 'Flight apps' }, meta: 'Legal', title: 'Book A Flight app privacy policy', lead: 'What the Book A Flight app does with your information. Your bookings stay on your school’s bookaflight site; this page lists the little our server keeps.' }),
+    pageHead({ crumb: { href: 'bookaflight.html', label: 'Book A Flight' }, meta: 'Legal', title: 'Book A Flight app privacy policy', lead: 'What the Book A Flight app does with your information. Your bookings stay on your school’s bookaflight site; this page lists the little our server keeps.' }),
     main,
   ].join('\n'),
 };

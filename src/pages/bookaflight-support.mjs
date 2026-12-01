@@ -79,12 +79,12 @@ const notify = faqSec({
 
 const log = faqSec({
   id: 'log',
-  kick: 'Logbook²',
+  kick: 'Logbook',
   title: 'Sending flights to your logbook',
   faqs: [
     {
-      q: 'How does Send to Logbook² work?',
-      a: 'Open a flown booking and tap Send to Logbook², or tap Logbook² beside a flight in the Log tab. Our <a href="logbook2.html">Logbook²</a> app opens on the same phone with the date, aircraft, route, times and people filled in, as a draft you check before you save. If you completed the invoice in the Book A Flight app, the draft uses its block times and Hobbs readings. Logbook² needs to be installed on that phone.',
+      q: 'Can I send a flight to my logbook app?',
+      a: 'Yes, if you use a logbook app that links with Book A Flight. In versions with More, Logbook link, turn that on first. Then use the send button on a flown booking or beside a flight in the Log tab. The logbook app opens on the same phone with the date, aircraft, route, times and people filled in for you to check before you save. If you completed the invoice in the Book A Flight app, its block times and Hobbs readings are used. The logbook app needs to be installed on that phone.',
     },
   ],
 });
@@ -135,11 +135,11 @@ export default {
   title: 'Book A Flight app support',
   headTitle: 'Book A Flight app support and contact · Tsamaya',
   description:
-    'Help for the Book A Flight app for flying schools: signing in with your bookaflight login, booking, notifications, adding bookings to your calendar, sending flights to Logbook² and the subscription.',
+    'Help for the Book A Flight app for flying schools: signing in with your bookaflight login, booking, notifications, adding bookings to your calendar, sending flights to your logbook app and the subscription.',
   heroClass: 'sn page-faq',
   hud: false,
   body: [
-    pageHead({ crumb: { href: 'bookaflight.html', label: 'Book A Flight' }, meta: 'Support', title: 'Book A Flight app support', lead: 'Signing in, bookings, notifications, your calendar, Logbook² and the subscription. Version 1.0. Effective date: 29 November 2026.' }),
+    pageHead({ crumb: { href: 'bookaflight.html', label: 'Book A Flight' }, meta: 'Support', title: 'Book A Flight app support', lead: 'Signing in, bookings, notifications, your calendar, your logbook and the subscription. Version 1.1. Effective date: 1 December 2026.' }),
     start,
     book,
     notify,
