@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tsamaya tourist ad</title>
+<style>
+@font-face{font-family:'Archivo';font-weight:400 800;font-stretch:100% 125%;font-display:block;src:url('fonts/archivo-latin.woff2') format('woff2')}
+@font-face{font-family:'Martian Mono';font-weight:300 500;font-display:block;src:url('fonts/martian-mono-latin.woff2') format('woff2')}
+:root{
+  --navy:#0F172A; --navy-2:#162036; --navy-3:#1E2A44;
+  --ink:#F1F5F9; --mute:#94A3B8; --faint:#64748B;
+  --em:#34D399; --em-deep:#059669;
+  --red:#EF4444; --red-deep:#B91C1C; --amber:#F59E0B;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#05080f;color:var(--ink);font-family:'Archivo',Arial,sans-serif}
+.hud{font-family:'Martian Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.wide{font-stretch:118%;font-weight:800;letter-spacing:-.02em}
+.em{color:var(--em)}
+
+/* ---------- viewer chrome (hidden in ?raw=1) ---------- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:8px;align-items:center;padding:10px 16px;background:#0b1220;border-bottom:1px solid #1e293b;font:500 13px 'Martian Mono',monospace;flex-wrap:wrap}
+.bar button{font:inherit;color:var(--ink);background:#1e293b;border:1px solid #334155;border-radius:8px;padding:7px 12px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--em);color:#06281d;border-color:var(--em)}
+.bar .sp{flex:1}
+.viewport{padding:64px 16px 24px;display:flex;justify-content:center}
+.raw .bar{display:none}.raw .viewport{padding:0;display:block}.raw html,.raw body{background:#000}
+.holder{transform-origin:top center}
+
+/* ---------- shared stage ---------- */
+.stage{position:relative;overflow:hidden;background:var(--navy);display:none}
+.stage.on{display:block}
+.stage::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 42% at 50% 38%, rgba(52,211,153,.10), transparent 70%),
+  radial-gradient(80% 50% at 50% 110%, rgba(52,211,153,.10), transparent 70%);}
+.abs{position:absolute}
+.logo{display:block}
+
+/* ---------- STORY 1080 x 1920 ---------- */
+#story{width:1080px;height:1920px}
+.sc{position:absolute;inset:0;opacity:0}
+.it{opacity:0}
+.kick{font-size:30px;color:var(--em)}
+#s1 .col{left:90px;top:330px;width:900px;display:flex;flex-direction:column;align-items:flex-start}
+#s1 .l1{font-size:150px;line-height:.98;margin-top:34px}
+#s1 .l2{font-size:150px;line-height:.98;color:var(--mute);margin-top:6px}
+#s1 .sub{font-size:56px;line-height:1.2;font-weight:500;color:var(--ink);margin-top:56px;width:820px}
+#s1 .sub b{font-weight:800}
+#s1 .rule{width:120px;height:6px;border-radius:3px;background:var(--em);margin-top:56px}
+#s1 .lead{left:0;top:1250px;width:1080px;height:670px}
+
+#s2 .head{left:90px;top:210px;width:900px;font-size:84px;line-height:1.04}
+#s2 .head2{left:90px;top:210px;width:900px;font-size:84px;line-height:1.04}
+#s2 .mapwrap{left:40px;top:560px;width:1000px;height:1000px;border-radius:44px;overflow:hidden;border:2px solid #24324f;background:#0b1326}
+#s2 .clock{left:90px;top:1600px;width:900px}
+#s2 .cap{left:90px;top:1720px;width:900px;font-size:40px;line-height:1.25;color:var(--mute);font-weight:500}
+.clockrow{display:flex;align-items:center;gap:18px}
+.clockrow .t{font-size:56px;font-weight:500;min-width:170px;font-family:'Martian Mono',monospace;letter-spacing:-.02em}
+.seg{flex:1;display:flex;height:14px;border-radius:7px;overflow:hidden;background:#1e293b;position:relative}
+.seg i{display:block;height:100%}
+.seg .d{width:50%;background:#EBC846}.seg .e{width:17%;background:var(--amber)}.seg .n{width:33%;background:var(--red-deep)}
+.seg .cur{position:absolute;top:-8px;width:6px;height:30px;border-radius:3px;background:#fff;left:0}
+.clock .lbl{display:flex;justify-content:space-between;font-size:22px;color:var(--faint);margin-top:12px}
+
+#s3 .head{left:90px;top:300px;width:900px;font-size:96px;line-height:1.02}
+.rows{left:90px;top:680px;width:900px;display:flex;flex-direction:column;gap:34px}
+.row{display:flex;gap:34px;align-items:center;padding:46px 44px;border-radius:32px;background:var(--navy-2);border:2px solid #24324f}
+.row .ic{flex:none;width:92px;height:92px;border-radius:24px;background:#0b1326;border:2px solid #24324f;display:grid;place-items:center}
+.row .ic svg{width:52px;height:52px}
+.row h3{margin:0 0 8px;font-size:50px;font-weight:700;font-stretch:108%;letter-spacing:-.01em;line-height:1.08}
+.row p{margin:0;font-size:34px;line-height:1.28;color:var(--mute);font-weight:500}
+.row.free{border-color:var(--em);background:rgba(52,211,153,.08)}
+.row.free h3{color:var(--em)}
+
+#s4 .mark{left:50%;top:330px;width:300px;height:300px;margin-left:-150px}
+#s4 .word{left:0;right:0;top:690px;text-align:center;font-size:150px;line-height:1}
+#s4 .go{left:0;right:0;top:850px;text-align:center;font-size:118px;line-height:1;color:var(--em)}
+#s4 .say{left:0;right:0;top:1010px;text-align:center;font-size:30px;color:var(--mute)}
+#s4 .stores{left:90px;right:90px;top:1130px;display:flex;flex-direction:column;gap:26px}
+.btn{display:flex;align-items:center;gap:26px;height:132px;padding:0 44px;border-radius:30px;background:#fff;color:#0b1220}
+.btn svg{width:60px;height:60px;flex:none}
+.btn small{display:block;font-size:26px;font-weight:500;color:#475569;line-height:1}
+.btn b{display:block;font-size:50px;line-height:1.05;font-weight:700;font-stretch:104%;letter-spacing:-.01em}
+.btn.alt{background:var(--navy-2);color:var(--ink);border:2px solid #334155}
+.btn.alt small{color:var(--mute)}
+#s4 .pills{left:90px;right:90px;top:1500px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.pill{font-size:26px;padding:12px 22px;border-radius:999px;border:2px solid #334155;color:var(--ink)}
+#s4 .fine{left:90px;right:90px;top:1620px;text-align:center;font-size:30px;line-height:1.35;color:var(--mute)}
+#s4 .url{left:0;right:0;top:1550px;text-align:center;font-size:40px;color:var(--ink);font-weight:600}
+
+/* ---------- map ---------- */
+.map{width:100%;height:100%;display:block}
+.map text{font-family:'Martian Mono',monospace;letter-spacing:.04em}
+.ring{transform-box:fill-box;transform-origin:center}
+
+/* ---------- FEED 1080 x 1350 ---------- */
+#feed{width:1080px;height:1350px}
+#feed .head{left:70px;top:56px;width:940px;font-size:78px;line-height:1.04}
+#feed .mapwrap{left:40px;top:370px;width:1000px;height:690px;border-radius:40px;overflow:hidden;border:2px solid #24324f;background:#0b1326}
+#feed .cta{left:70px;right:70px;top:1100px;display:flex;align-items:center;gap:30px}
+#feed .cta .wm{font-size:56px;line-height:1;white-space:nowrap}
+#feed .cta .wm span{display:block;color:var(--em);font-size:38px;margin-top:6px}
+#feed .cta .btns{margin-left:auto;display:flex;gap:14px}
+#feed .btn{height:92px;padding:0 24px;border-radius:22px;gap:12px;white-space:nowrap}
+#feed .btn svg{width:36px;height:36px}
+#feed .btn small{font-size:16px;margin-bottom:3px}#feed .btn b{font-size:28px}
+#feed .fine{left:70px;right:70px;top:1250px;font-size:24px;color:var(--mute);line-height:1.35}
+
+/* ---------- LANDSCAPE 1200 x 628 ---------- */
+#land{width:1200px;height:628px}
+#land .txt{left:56px;top:48px;width:560px}
+#land .head{font-size:56px;line-height:1.04;margin:14px 0 0}
+#land .lede{font-size:26px;line-height:1.3;color:var(--mute);margin:20px 0 0;font-weight:500;width:500px}
+#land .cta{left:56px;bottom:48px;display:flex;align-items:center;gap:18px}
+#land .cta .wm{font-size:40px;line-height:1;margin-right:8px}
+#land .cta .wm span{display:block;color:var(--em);font-size:26px;margin-top:4px}
+#land .btn{height:64px;padding:0 20px;border-radius:16px;gap:12px;white-space:nowrap}
+#land .btn svg{width:30px;height:30px}#land .btn small{font-size:13px}#land .btn b{font-size:21px}
+#land .mapwrap{right:30px;top:30px;bottom:30px;width:520px;border-radius:30px;overflow:hidden;border:2px solid #24324f;background:#0b1326}
+#land .fine{left:56px;bottom:20px;font-size:14px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <button data-fmt="story" aria-pressed="true">Story 9:16</button>
+  <button data-fmt="feed" aria-pressed="false">Feed 4:5</button>
+  <button data-fmt="land" aria-pressed="false">Link ad 1.91:1</button>
+  <span class="sp"></span>
+  <button id="play">Replay</button>
+  <span id="clk">0.0 s</span>
+</div>
+<div class="viewport"><div class="holder" id="holder">
+
+<!-- =================== STORY =================== -->
+<div class="stage" id="story">
+
+  <section class="sc" id="s1" data-a="0" data-b="3.5">
+    <svg class="abs lead it" data-a="1.6" data-d="1.2" viewBox="0 0 1080 670" fill="none" id="lead">
+      <path d="M0 520H1080M0 360H1080M0 200H1080M180 0V670M540 0V670M900 0V670" stroke="#17233f" stroke-width="2"/>
+      <path id="leadline" d="M540 670V60" stroke="#CBD5E1" stroke-width="14" stroke-dasharray="2 28" stroke-linecap="round" opacity=".55"/>
+      <polygon id="leadarrow" points="510,90 570,90 540,30" fill="#CBD5E1" opacity=".55"/>
+    </svg>
+    <div class="abs col">
+      <div class="kick hud it" data-a=".15">Arrivals &middot; 19:40</div>
+      <div class="l1 wide it" data-a=".35" data-d=".7">Just landed.</div>
+      <div class="l2 wide it" data-a="1.05" data-d=".7">Keys in hand.</div>
+      <div class="rule it" data-a="1.9"></div>
+      <div class="sub it" data-a="2.0" data-d=".7">Your maps app picked <b>the fastest road.</b></div>
+    </div>
+  </section>
+
+  <section class="sc" id="s2" data-a="3.5" data-b="9.6">
+    <div class="abs head wide it" data-a="3.7" data-b="5.6">The fastest road isn't the only question.</div>
+    <div class="abs head2 wide it" data-a="5.9" data-b="9.4">Tsamaya checks what you are <span class="em">driving through.</span></div>
+    <div class="abs mapwrap it" data-a="3.8" data-d=".8" id="mapStory"></div>
+    <div class="abs clock it" data-a="5.4" data-d=".6">
+      <div class="clockrow"><div class="t" id="clkTxt">14:00</div>
+        <div class="seg"><i class="d"></i><i class="e"></i><i class="n"></i><div class="cur" id="clkCur"></div></div></div>
+      <div class="lbl hud"><span>Day</span><span>Evening</span><span>Night</span></div>
+    </div>
+    <div class="abs cap it" data-a="8.0" data-d=".7">Rated for the hour you drive it: day, evening and night.</div>
+  </section>
+
+  <section class="sc" id="s3" data-a="9.6" data-b="13.2">
+    <div class="abs head wide it" data-a="9.8">Made for the first drive.</div>
+    <div class="abs rows">
+      <div class="row it" data-a="10.3"><div class="ic">__ICON_PLANE__</div><div><h3>Airport run, planned</h3><p>Rated for the hour you land.</p></div></div>
+      <div class="row it" data-a="10.9"><div class="ic">__ICON_SHARE__</div><div><h3>Family follows along</h3><p>A link that opens in any browser.</p></div></div>
+      <div class="row it" data-a="11.5"><div class="ic">__ICON_CAR__</div><div><h3>Works in any hire car</h3><p>Phone, Apple CarPlay or Android Auto.</p></div></div>
+      <div class="row free it" data-a="12.1"><div class="ic">__ICON_FREE__</div><div><h3>Free. No account. No ads.</h3><p>Nothing to sign up for.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sc" id="s4" data-a="13.2" data-b="99">
+    <div class="abs mark it" data-a="13.4" data-d=".7" id="markStory"></div>
+    <div class="abs word wide it" data-a="13.8" data-d=".6">Tsamaya.</div>
+    <div class="abs go wide it" data-a="14.3" data-d=".6">Go well.</div>
+    <div class="abs say hud it" data-a="14.7">tsa-MAH-ya &middot; Sesotho for &ldquo;go&rdquo;</div>
+    <div class="abs stores">
+      <div class="btn it" data-a="14.9">__ICON_APPLE__<div><small>Download on the</small><b>App Store</b></div></div>
+      <div class="btn alt it" data-a="15.2">__ICON_PLAY__<div><small>Get it on</small><b>Google Play</b></div></div>
+    </div>
+    <div class="abs url hud it" data-a="15.5">tsamayaapp.co.za</div>
+    <div class="abs fine it" data-a="15.6">Lower risk is not no risk. Rated in 25 places across South Africa, an ordinary navigator everywhere else.</div>
+  </section>
+</div>
+
+<!-- =================== FEED =================== -->
+<div class="stage" id="feed">
+  <div class="abs head wide">The fastest road isn't the only question.</div>
+  <div class="abs hud kick" style="left:70px;top:312px;font-size:22px;color:var(--mute)">Hire car &middot; unfamiliar roads &middot; one free app</div>
+  <div class="abs mapwrap" id="mapFeed"></div>
+  <div class="abs cta">
+    <div class="wm wide">Tsamaya.<span>Go well.</span></div>
+    <div class="btns">
+      <div class="btn">__ICON_APPLE__<div><small>Download on the</small><b>App Store</b></div></div>
+      <div class="btn alt">__ICON_PLAY__<div><small>Get it on</small><b>Google Play</b></div></div>
+    </div>
+  </div>
+  <div class="abs fine">Free. No account. No ads. Lower risk is not no risk. Illustrative route. tsamayaapp.co.za</div>
+</div>
+
+<!-- =================== LANDSCAPE =================== -->
+<div class="stage" id="land">
+  <div class="abs txt">
+    <div class="hud kick" style="font-size:16px">For visitors driving in South Africa</div>
+    <div class="head wide">The fastest road isn't the only question.</div>
+    <p class="lede">Tsamaya checks what you would be driving through, for the hour you drive it. Free, no account.</p>
+  </div>
+  <div class="abs mapwrap" id="mapLand"></div>
+  <div class="abs cta">
+    <div class="wm wide">Tsamaya.<span>Go well.</span></div>
+    <div class="btn">__ICON_APPLE__<div><small>Download on the</small><b>App Store</b></div></div>
+    <div class="btn alt">__ICON_PLAY__<div><small>Get it on</small><b>Google Play</b></div></div>
+  </div>
+</div>
+
+</div></div>
+
+<script>
+/* ============ icons (simple, own artwork) ============ */
+const IC = {
+  PLANE:'<svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 3 11l1-1.5 8 .5 4.5-5.2c.7-.8 1.9-1 2.6-.4.6.6.4 1.8-.4 2.5L13.5 12l.5 8-1.5 1-2.5-7.5Z" transform="rotate(0)"/></svg>',
+  SHARE:'<svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="m8.3 10.8 7.4-3.6M8.3 13.2l7.4 3.6"/></svg>',
+  CAR:'<svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4l2-5h12l2 5v4"/><path d="M3 12h18"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg>',
+  FREE:'<svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>',
+  APPLE:'<svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>',
+  PLAY:'<svg viewBox="0 0 24 24"><path d="M4 2.800v18.400c0 .4.4.6.8.4l8.600-9.600L4.800 2.400c-.4-.2-.8 0-.8.400Z" fill="#34D399"/><path d="m13.400 12 3.100-3.400L5.600 2.300 13.400 12Z" fill="#F59E0B"/><path d="m13.400 12 3.100 3.400-10.900 6.300L13.400 12Z" fill="#EF4444"/><path d="m16.500 8.600 3.900 2.200c.7.400.7 1.400 0 1.800l-3.900 2.200L13.400 12l3.100-3.400Z" fill="#EBC846"/></svg>',
+};
+document.body.innerHTML = document.body.innerHTML.replace(/__ICON_(\w+)__/g,(m,k)=>IC[k]||'');
+
+/* ============ the swerve mark (the app icon, from favicon.svg) ============ */
+const MARK = `<svg class="logo" viewBox="0 0 100 100" width="100%" height="100%" fill="none">
+  <rect width="100" height="100" rx="18" fill="#0F172A" stroke="#24324f" stroke-width=".8"/>
+  <g transform="translate(54.5 50) scale(0.96) translate(-50 -50)">
+    <circle cx="27" cy="55" r="17" fill="#B91C1C" opacity="0.22"/><circle cx="27" cy="55" r="11.5" fill="#B91C1C" opacity="0.4"/><circle cx="27" cy="55" r="6.5" fill="#EF4444" opacity="0.85"/>
+    <circle cx="71" cy="79" r="10" fill="#F59E0B" opacity="0.28"/><circle cx="71" cy="79" r="5.5" fill="#F59E0B" opacity="0.6"/>
+    <path d="M 50 90 C 50 79 50 75 57 67 C 64 59 64 51 57 43 C 52 37.5 50 32 50 27" stroke="#34D399" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <polygon points="40.5,27 59.5,27 50,9" fill="#34D399"/>
+  </g></svg>`;
+document.getElementById('markStory').innerHTML = MARK;
+
+/* ============ the map (abstract, unlabelled: no places named) ============ */
+let uid = 0;
+function mapSVG(opts={}){
+  const id = 'm'+(uid++);
+  const vb = opts.vb || '0 0 1000 1000';
+  return `<svg class="map" id="${id}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" data-id="${id}">
+  <defs>
+    <clipPath id="${id}clip"><rect id="${id}fastclip" x="0" y="880" width="1000" height="0"/></clipPath>
+    <filter id="${id}blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+    <radialGradient id="${id}gr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#EF4444" stop-opacity=".95"/><stop offset=".45" stop-color="#EF4444" stop-opacity=".45"/><stop offset="1" stop-color="#B91C1C" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}ga" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F59E0B" stop-opacity=".9"/><stop offset=".45" stop-color="#F59E0B" stop-opacity=".4"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="-400" y="-300" width="1800" height="1600" fill="#0b1326"/>
+  <!-- abstract street grid, unlabelled -->
+  <g stroke="#17233f" stroke-width="2" fill="none">
+    <path d="M-400 120H1400M-400 250H1400M-400 380H1400M-400 510H1400M-400 640H1400M-400 770H1400M-400 900H1400M-400 1030H1400"/>
+    <path d="M-250 -300V1300M-120 -300V1300M110 -300V1300M240 -300V1300M370 -300V1300M630 -300V1300M760 -300V1300M890 -300V1300M1120 -300V1300M1250 -300V1300"/>
+  </g>
+  <g stroke="#1d2b4a" stroke-width="12" fill="none" stroke-linecap="round">
+    <path d="M500 1300V-300"/><path d="M-400 530L0 520C250 470 700 600 1000 500L1400 490"/><path d="M180 1300V1000C230 700 120 400 220 0V-300"/><path d="M820 1300V1000C780 760 900 420 790 0V-300"/>
+  </g>
+  <g stroke="#223356" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9">
+    <path d="M-400 175L1400 375"/><path d="M-400 850L1400 650"/><path d="M370 -300V0C330 300 420 700 340 1000V1300"/><path d="M630 -300V0C690 300 600 700 680 1000V1300"/>
+  </g>
+  <!-- heat rings -->
+  <g id="${id}r1" class="ring" style="transform-origin:500px 650px">
+    <circle cx="500" cy="650" r="150" fill="url(#${id}gr)"/>
+    <circle cx="500" cy="650" r="60" fill="#EF4444" opacity=".85"/><circle cx="500" cy="650" r="104" fill="none" stroke="#EF4444" stroke-opacity=".5" stroke-width="3"/>
+  </g>
+  <g id="${id}r2" class="ring" style="transform-origin:500px 380px">
+    <circle cx="500" cy="380" r="135" fill="url(#${id}ga)"/>
+    <circle cx="500" cy="380" r="50" fill="#F59E0B" opacity=".85"/><circle cx="500" cy="380" r="92" fill="none" stroke="#F59E0B" stroke-opacity=".5" stroke-width="3"/>
+  </g>
+  <!-- fastest: neutral, dashed -->
+  <g clip-path="url(#${id}clip)"><path d="M500 880V170" stroke="#CBD5E1" stroke-width="12" stroke-dasharray="2 24" stroke-linecap="round" fill="none"/></g>
+  <!-- lower-risk: emerald -->
+  <path id="${id}glow" d="M500 880C500 780 650 760 650 650C650 520 350 520 350 380C350 270 500 270 500 170" stroke="#34D399" stroke-width="30" fill="none" stroke-linecap="round" opacity=".28" filter="url(#${id}blur)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <path id="${id}em" d="M500 880C500 780 650 760 650 650C650 520 350 520 350 380C350 270 500 270 500 170" stroke="#34D399" stroke-width="16" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <!-- pins -->
+  <g id="${id}pinA"><circle cx="500" cy="880" r="34" fill="#fff"/><circle cx="500" cy="880" r="34" fill="none" stroke="#0b1326" stroke-width="6"/>
+    <g transform="translate(500 880) scale(1.35) translate(-12 -12)"><path d="M10.5 13.5 3 11l1-1.5 8 .5 4.5-5.2c.7-.8 1.9-1 2.6-.4.6.6.4 1.8-.4 2.5L13.5 12l.5 8-1.5 1-2.5-7.5Z" fill="#0b1326"/></g>
+    <rect x="360" y="925" width="280" height="44" rx="22" fill="#0b1326" stroke="#334155" stroke-width="2"/><text x="500" y="954" text-anchor="middle" font-size="22" fill="#E2E8F0">ARRIVALS</text></g>
+  <g id="${id}pinB"><circle cx="500" cy="170" r="34" fill="#34D399"/><circle cx="500" cy="170" r="34" fill="none" stroke="#0b1326" stroke-width="6"/><circle cx="500" cy="170" r="11" fill="#06281d"/>
+    <rect x="395" y="80" width="210" height="44" rx="22" fill="#0b1326" stroke="#334155" stroke-width="2"/><text x="500" y="109" text-anchor="middle" font-size="22" fill="#E2E8F0">HOTEL</text></g>
+  <!-- labels -->
+  <g id="${id}lf" opacity="0">
+    <rect x="120" y="715" width="280" height="118" rx="22" fill="#0b1326" stroke="#64748B" stroke-width="2.5"/>
+    <text x="144" y="750" font-size="20" fill="#94A3B8">FASTEST</text>
+    <text x="144" y="789" font-size="32" fill="#F1F5F9" font-weight="500">16 min</text>
+    <text x="144" y="820" font-size="19" fill="#EF4444">2 flagged areas</text>
+  </g>
+  <g id="${id}le" opacity="0">
+    <rect x="640" y="205" width="280" height="118" rx="22" fill="#06281d" stroke="#34D399" stroke-width="3"/>
+    <text x="664" y="240" font-size="20" fill="#34D399">LOWER-RISK</text>
+    <text x="664" y="279" font-size="32" fill="#F1F5F9" font-weight="500">19 min</text>
+    <text x="664" y="310" font-size="19" fill="#34D399">goes around both</text>
+  </g>
+  <text x="500" y="994" text-anchor="middle" font-size="17" fill="#64748B">ILLUSTRATIVE ROUTE</text>
+</svg>`;
+}
+document.getElementById('mapStory').innerHTML = mapSVG();
+document.getElementById('mapFeed').innerHTML  = mapSVG({vb:'-150 50 1300 950'});
+document.getElementById('mapLand').innerHTML  = mapSVG({vb:'55 40 890 960'});
+
+function setMap(svg, s){
+  const id = svg.dataset.id, $ = x => svg.querySelector('#'+id+x);
+  $('fastclip').setAttribute('y', 880-(710*s.fast)); $('fastclip').setAttribute('height', 710*s.fast+8);
+  $('em').style.strokeDashoffset = 1-s.em; $('glow').style.strokeDashoffset = 1-s.em;
+  $('lf').setAttribute('opacity', s.lf); $('le').setAttribute('opacity', s.le);
+  $('r1').style.opacity = s.rings; $('r2').style.opacity = s.rings;
+  $('r1').style.transform = $('r2').style.transform = `scale(${s.k})`;
+}
+const FINAL = {fast:1, em:1, lf:1, le:1, rings:1, k:1};
+['mapFeed','mapLand'].forEach(i=>setMap(document.querySelector('#'+i+' svg'),FINAL));
+
+/* ============ timeline ============ */
+const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease = x => 1-Math.pow(1-x,3);
+const ph = (t,a,b)=>ease(clamp((t-a)/(b-a)));
+const DUR = 16;
+
+function apply(t){
+  // scene containers
+  document.querySelectorAll('#story .sc').forEach(sc=>{
+    const a=+sc.dataset.a, b=+sc.dataset.b;
+    const fin = clamp((t-a)/.35), fout = clamp((b-t)/.35);
+    sc.style.opacity = (t>=a && t<b) ? Math.min(1, t<a+.01?0:1) * Math.min(fin,fout) : 0;
+    if(a===0) sc.style.opacity = t<b ? Math.min(1, clamp((b-t)/.35)) : 0;
+  });
+  // items
+  document.querySelectorAll('#story .it').forEach(el=>{
+    const a=+el.dataset.a, d=+(el.dataset.d||.55), b=el.dataset.b?+el.dataset.b:null;
+    let p = ph(t,a,a+d), o = p;
+    if(b!==null) o *= 1-ph(t,b-.3,b);
+    el.style.opacity = o;
+    const isMap = el.id==='mapStory';
+    el.style.transform = isMap ? `translateY(${(1-p)*60}px) scale(${.96+.04*p})` : `translateY(${(1-p)*34}px)`;
+    if(el.classList.contains('mark')) el.style.transform = `translateY(${(1-p)*30}px) scale(${.7+.3*p})`;
+  });
+  // opening: the fastest line draws itself up the screen
+  const lp = ph(t,1.6,3.0), ll = document.getElementById('leadline');
+  ll.style.clipPath = `inset(${(1-lp)*100}% 0 0 0)`;
+  document.getElementById('leadarrow').style.opacity = .55*ph(t,2.6,3.0);
+  // map choreography
+  const svg = document.querySelector('#mapStory svg');
+  const night = ph(t,5.5,7.0);
+  const s = {
+    fast: ph(t,4.3,5.3), rings: ph(t,4.9,5.6),
+    k: .55 + .45*night,
+    lf: ph(t,5.0,5.6) , em: ph(t,6.6,8.0),
+    le: ph(t,7.7,8.2)
+  };
+  setMap(svg,s);
+  // clock
+  const mins = 14*60 + night*(19*60+40-14*60);
+  const hh = String(Math.floor(mins/60)).padStart(2,'0'), mm = String(Math.floor(mins%60)).padStart(2,'0');
+  document.getElementById('clkTxt').textContent = hh+':'+mm;
+  const frac = (mins-5*60)/(24*60-5*60+0)  ; // bar spans 05:00 to 05:00 next day
+  document.getElementById('clkCur').style.left = `calc(${clamp(frac)*100}% - 3px)`;
+  document.getElementById('clk').textContent = t.toFixed(1)+' s';
+}
+window.setT = apply;
+
+/* ============ viewer ============ */
+const q = new URLSearchParams(location.search);
+let fmt = q.get('fmt')||'story';
+function show(f){
+  fmt=f;
+  document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('on', s.id===f));
+  document.querySelectorAll('[data-fmt]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.fmt===f));
+  fit();
+  if(f==='story') play(); else stop();
+}
+function fit(){
+  const st = document.getElementById(fmt), h = document.getElementById('holder');
+  if(q.get('raw')){ h.style.transform='none'; return; }
+  const W = innerWidth-32, H = innerHeight-90;
+  const sc = Math.min(1, W/st.offsetWidth, H/st.offsetHeight);
+  h.style.transform = `scale(${sc})`; h.style.height = st.offsetHeight*sc+'px'; h.style.width = st.offsetWidth+'px';
+  h.style.transformOrigin='top center';
+}
+let raf=null, t0=0;
+function play(){ stop(); t0=performance.now(); const loop=now=>{ let t=(now-t0)/1000; if(t>DUR+1.5){t0=now;t=0} apply(Math.min(t,DUR)); raf=requestAnimationFrame(loop)}; raf=requestAnimationFrame(loop); }
+function stop(){ if(raf) cancelAnimationFrame(raf); raf=null; }
+document.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>show(b.dataset.fmt));
+document.getElementById('play').onclick=()=>{ if(fmt!=='story') show('story'); else play(); };
+addEventListener('resize',fit);
+
+if(q.get('raw')){ document.documentElement.classList.add('raw'); document.body.classList.add('raw'); }
+document.fonts.ready.then(()=>{
+  if(q.get('raw')){
+    document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('on', s.id===fmt));
+    apply(q.get('t')!==null ? +q.get('t') : DUR);
+    document.body.dataset.ready='1';
+  } else show(fmt);
+});
+</script>
+</body>
+</html>
