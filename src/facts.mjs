@@ -151,8 +151,8 @@ export const NOT_A =
   'Tsamaya is not an emergency response service. Its SOS button calls the public emergency numbers (10111 for the police, 112 from any mobile) and opens a text to your own contact; it does not dispatch armed response or an ambulance itself. It aims to lower your exposure to areas with a history of vehicle crime; it cannot guarantee safety.';
 
 // TSAMAYA PREMIUM (docs/PREMIUM_TIER.md in the app repo). On sale on iPhone
-// through the App Store since 1.12.0 (6 November 2026); NOT on sale on Android
-// yet (premium_config.sales_android is off). Kept OUT of FEATURES (the home grid,
+// through the App Store since 1.12.0 (6 November 2026) and on Android through
+// Google Play (premium_config.sales_android on, December 2026). Kept OUT of FEATURES (the home grid,
 // the app's featureList) because those list what is free. The features page and
 // llms.txt show it in its own Premium section, with no prices (the App Store
 // shows them). Still to come (Kyle, 2026-10-01): "a premium tab/comparison".
@@ -177,4 +177,4 @@ export const PREMIUM_FEATURES = [
   ['Fuel price alert, earlier', 'The alert before a fuel price change arrives a day earlier than it does for free phones.'],
 ];
 export const PREMIUM_NOTE =
-  'Tsamaya Premium is an optional subscription, on sale on iPhone through the App Store and not yet on Android. It is not needed for anything listed above: routing around risk, the SOS button and trip sharing stay free.';
+  'Tsamaya Premium is an optional subscription, on sale on iPhone through the App Store and on Android through Google Play. It is not needed for anything listed above: routing around risk, the SOS button and trip sharing stay free.';
