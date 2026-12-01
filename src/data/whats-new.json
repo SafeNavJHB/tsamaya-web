@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-01.111",
+      "date": "1 December 2026",
+      "items": [
+        {
+          "icon": "navigate-outline",
+          "title": "Reroutes on highways start the way you are driving",
+          "body": "On a highway with a centre island, a new route could start on the other side of the road and send you the wrong way, then keep rerouting. A new route now starts in the direction you are driving.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-11-28.109",
       "date": "28 November 2026",
       "items": [
