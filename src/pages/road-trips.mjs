@@ -155,7 +155,7 @@ const faqs = [
   },
   {
     q: 'Is the road trip planner free?',
-    a: 'Yes. Planning a trip with stops, seeing how each stop is rated when you get there and where the drive runs into the dark are free. Tsamaya Premium adds up to 10 stops, overnight stops placed for you and fuel stations along the way. Premium is on sale on iPhone and not yet on Android.',
+    a: 'Yes. Planning a trip with stops, seeing how each stop is rated when you get there and where the drive runs into the dark are free. Tsamaya Premium adds up to 10 stops, overnight stops placed for you and fuel stations along the way. Premium is on sale on iPhone and Android.',
   },
   F.times, F.offline, F.share, F.guarantee,
 ];
