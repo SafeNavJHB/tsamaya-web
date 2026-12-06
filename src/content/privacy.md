@@ -1,6 +1,6 @@
 # Tsamaya Privacy Policy
 
-**Version 1.25. Effective date: 23 November 2026.**
+**Version 1.26. Effective date: 6 December 2026.**
 
 **Responsible Party:** Tsamaya (Pty) Ltd, a private company registered in South Africa
 
@@ -122,6 +122,7 @@
 | Reviewer account email (admin/editor users only, not drivers) | Supabase authentication | Restricting data-editing tools to authorised reviewers | Performance of contract |
 | Reports and feedback you choose to submit (see clause 6) | Supabase (our hosted database); Anthropic (Claude), which helps the review team check reports; Mapbox, which names the roads and street address nearest a pinned or drawn place for that check; the review team's email (through Resend) and phone notifications (through Expo) | Reviewing and improving the risk dataset and the App | Consent (you choose to send it) |
 | A live trip you choose to share, an SOS link or Guardian (see clause 7) | Supabase, and anyone who holds the link | Letting someone you choose follow your drive | Consent (you tap Share, Alert or Guardian) |
+| Crash detection, only if you turn it on (see clause 7.4) | For crash detection the motion sensor readings and your location are Processed on your phone only. If an alert goes off, a usage event goes to Supabase with how hard the impact was and how you answered; an alert you do not answer may start your emergency live link | Noticing a possible crash so that the phone can sound an alarm and offer help, and counting false alarms so that we can improve it | Consent (you turn it on in Settings › Alerts); the usage event is legitimate interest |
 | Premium check, on every install (see clause 12) | The App asks RevenueCat whether this device has Premium, which sends a random RevenueCat id and basic device details. On an iPhone, the first check after installing also sends Apple's record of the App's download (not a payment) | Showing whether this device has Premium, and bringing back a subscription the store account already has | Legitimate interest (knowing whether this device has Premium) |
 | Premium purchases, only if you subscribe (see clause 12) | Apple or Google take the payment. RevenueCat receives the store's purchase and renewal records, a random RevenueCat id and basic device details. Our server (Supabase) keeps the subscription's status against that id | Selling Premium and keeping it on the store account that paid for it | Performance of contract (the subscription you buy) |
 | Free Premium for your reports (see clause 12.10) | The App sends our server (Supabase) your Installation ID, which counts your accepted reports. When you tap Claim, our server reads RevenueCat's Premium records for your RevenueCat id, asks RevenueCat to give the free month, and keeps a record of the month given with both ids | Thanking contributors with free Premium, and giving each earned month only once | Legitimate interest (counting accepted reports you chose to send); Consent (you tap Claim) |
@@ -203,6 +204,14 @@
 7.2 While a trip is shared, we store on our server (Supabase) your current location and heading, your destination (its position and name) and estimated arrival time, the route line you are driving (which starts where you set off, and so shows your starting point) and the Installation ID, but never your name or an account. If someone opens the link inside the Tsamaya App, their own Installation ID is stored with the trip so that their app can follow it. Only someone who holds the link (a random token that cannot be guessed) can see the trip, so share it only with people you trust.
 
 7.3 When you end the trip or arrive, live updates stop and the private link expires 30 minutes later. While a trip is still active, the link can be viewed for up to 12 hours after your last update (SOS links for up to 24 hours, so that a helper can keep checking on you). We delete the trip's stored location, destination and route within 30 days after its link stops working, and sooner on request via the contact address. Apart from road notices and the other reports in clause 6 that carry a position, this is the only case where your location is stored on our server.
+
+7.4 Crash detection (beta) is off until you turn it on in Settings › Alerts.
+
+7.4.1 During a guided drive it reads your phone's motion sensor (accelerometer) and uses the location the drive already has. For crash detection both are Processed on your phone, and the motion readings are not uploaded or stored.
+
+7.4.2 When an alert goes off, a usage event (clause 10) records that it happened and how hard the impact was (the peak, in g), and a second records how you answered it and how many seconds you took. They carry no location. Like other usage events, they carry your Installation ID and stop when you switch usage events off. A "Test the alert" and an administrator's replay are never counted. The navigation log on your phone (clause 6.4) also notes the detection steps (speeds, the impact in g and the reasons, never coordinates); it leaves your phone only if you send the log.
+
+7.4.3 If you do not answer an alert and the drive screen is open on your phone, the App may start your emergency live link (clause 7.1.2). It shares the drive's location, as clauses 7.2 and 7.3 describe, with anyone who has the link, until you tap I'm OK or stop it. The App itself sends nothing to anyone: every call and message needs your tap.
 
 ## 8. Voice Reports and Siri (optional)
 
@@ -488,6 +497,7 @@
 
 | Version | Date | Summary of changes |
 |---|---|---|
+| 1.26 | 6 December 2026 | New clause 7.4 and a row in clause 4: crash detection, an optional beta feature that is off until you turn it on. Its motion-sensor readings are Processed on your phone and not uploaded or stored; an alert records a usage event with the impact's strength and your answer, never a location; an alert you do not answer may start your emergency live link (clause 7.1.2). Nothing is collected unless you turn it on, and nothing is kept longer than before. |
 | 1.25 | 23 November 2026 | Clause 6.8.1: crash, hijacking, smash-and-grab, spiking, robot out and hazard reports sent while driving are now public road notices, like police, roadblock and pothole notices: shown to drivers nearby for about an hour (a robot out notice for about three hours, up to 12 hours with "still there" answers), and stored, kept and deleted as police notices are. Hijacking, smash-and-grab and spiking reports still also go to the review team (clause 6.8.5); crash, robot out and hazard reports no longer do. Clauses 3.1, 4, 6.5, 6.8.5, 7.3, 15 and 16.2.4 now refer to road notices. Nothing new is collected, and nothing is kept longer. |
 | 1.24 | 9 November 2026 | New clause 6.8.5: a one-tap rating or report sent while driving stores where your car was, rounded to about 100 m, and your direction as a compass point, so the review team can tell which stretch of road it means. Claude and Mapbox receive the rounded spot for that check. Clauses 6.6, 15 and the recipients table say so; it is removed after two years with the Installation ID. No other change. |
 | 1.23 | 5 November 2026 | Clause 15: says what happens to a report nobody reviews (its identifiers are removed two years after it was sent, as already happened), and the spot stored with an answer to "What colour is this road?" is now removed at the same time. No retention period is longer, and nothing new is collected. |

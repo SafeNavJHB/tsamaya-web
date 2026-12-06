@@ -55,9 +55,9 @@
   "date": "2026-11-10"
  },
  "compare-waze.html": {
-  "hash": "b10bd50d435e688b",
+  "hash": "0e672f829c32d254",
   "basis": "body",
-  "date": "2026-11-10"
+  "date": "2026-12-06"
  },
  "contact.html": {
   "hash": "c582d7904fae8505",
@@ -75,14 +75,14 @@
   "date": "2026-11-29"
  },
  "faq.html": {
-  "hash": "8e8757b232cd1a81",
+  "hash": "bbfe464e9ce0e99c",
   "basis": "body",
-  "date": "2026-11-29"
+  "date": "2026-12-06"
  },
  "features.html": {
-  "hash": "e3fb35068005341f",
+  "hash": "00395bdc9f12142f",
   "basis": "body",
-  "date": "2026-11-29"
+  "date": "2026-12-06"
  },
  "flight.html": {
   "hash": "ee17773d48f4cd59",
@@ -110,9 +110,9 @@
   "date": "2026-11-08"
  },
  "index.html": {
-  "hash": "91b18f2574bf5401",
+  "hash": "048854b7c047153b",
   "basis": "body",
-  "date": "2026-11-11"
+  "date": "2026-12-06"
  },
  "live-trip-sharing.html": {
   "hash": "9315311049b1b276",
@@ -290,14 +290,14 @@
   "date": "2026-11-03"
  },
  "privacy.html": {
-  "hash": "9e4a3558c9c247b2",
+  "hash": "596f9a06809de7b3",
   "basis": "body",
-  "date": "2026-11-26"
+  "date": "2026-12-06"
  },
  "road-trips.html": {
-  "hash": "a958bf56df09ec6d",
+  "hash": "14ba9495a6af4940",
   "basis": "body",
-  "date": "2026-11-29"
+  "date": "2026-12-06"
  },
  "shortfinals-privacy.html": {
   "hash": "317e40072ca0f39b",
@@ -335,9 +335,9 @@
   "date": "2026-11-10"
  },
  "terms.html": {
-  "hash": "6e3fbd0f58d659a1",
+  "hash": "b39a7a6abc1fc07a",
   "basis": "body",
-  "date": "2026-11-10"
+  "date": "2026-12-06"
  },
  "track.html": {
   "hash": "95172d99bda6374a",
@@ -345,18 +345,18 @@
   "date": "2026-11-03"
  },
  "updates.html": {
-  "hash": "37e2bf56588675cb",
+  "hash": "56b3fbf0108be3af",
   "basis": "body",
-  "date": "2026-11-29"
+  "date": "2026-12-06"
  },
  "updates-archive.html": {
-  "hash": "53d7b25710657ec7",
+  "hash": "03e78c2319408697",
   "basis": "body",
-  "date": "2026-11-29"
+  "date": "2026-12-06"
  },
  "why-tsamaya.html": {
-  "hash": "db425ef626c01cb0",
+  "hash": "4c9700f2af1c1a30",
   "basis": "body",
-  "date": "2026-11-10"
+  "date": "2026-12-06"
  }
 }

@@ -1,6 +1,6 @@
 # Tsamaya Terms of Use
 
-**Version 1.6. Effective date: 10 November 2026.**
+**Version 1.7. Effective date: 6 December 2026.**
 
 **Provider:** Tsamaya (Pty) Ltd, a private company registered in South Africa
 
@@ -103,6 +103,8 @@
 ## 7. Sharing your Trip, SOS and Guardian
 
 > 7.1 Live trip sharing, the SOS alert and Guardian let someone you choose follow your drive on a link. They depend on your phone's location, its internet connection and battery, on our servers, and on the person you chose looking at the link and acting on it. Updates can be late, inaccurate or interrupted. The SOS alert opens a message to your emergency contact, which you send yourself; it does not contact the police, an ambulance or a security company. Anyone who has a link can see the trip while it is shared, so send it only to people you trust. **In an emergency, call 10111 or 112.**
+
+> 7.2 Crash detection is a beta feature that you choose to turn on. During a Tsamaya drive it reads your phone's motion sensor and location on your phone, and if it looks like you may have crashed it sounds an alarm and offers to call 112 or 10111 or to alert your emergency contact. It is not guaranteed to work: it may miss a crash, and it may raise an alarm when nothing happened. It cannot call or message anyone by itself; every call and message needs your tap. If you do not answer the alarm, it keeps sounding and Tsamaya may start an emergency live link (clause 7.1), but that link is not sent to anyone. It is not an emergency service and does not replace the crash detection built into your phone or vehicle. Do not rely on it, and do not test it by driving dangerously. **In an emergency, call 10111 or 112.**
 
 ## 8. Intellectual Property
 
@@ -226,7 +228,7 @@
 
 > [ I understand. Asambe ]
 
-> Acknowledgement is recorded on-device (timestamp, the screen's version and the versions of these terms and the Privacy Policy) before the first route is requested. The screen is shown again, and must be acknowledged again, whenever the notice in clause 4 or these terms change materially.
+> Acknowledgement is recorded on-device (timestamp, the screen's version and the versions of these terms and the Privacy Policy) before the first route is requested. The screen is shown again, and must be acknowledged again, whenever the notice in clause 4 or these terms change materially. When the App asks you to accept a newer version of these terms, it shows a notice with what changed and records your acceptance on-device in the same way.
 
 ## Appendix B: store-listing footer (one line)
 
@@ -252,6 +254,7 @@ Your annual Tsamaya Premium plan ends at the end of the subscription period. Unl
 
 | Version | Date | Summary of changes |
 |---|---|---|
+| 1.7 | 6 December 2026 | New clause 7.2: crash detection, a beta feature you choose to turn on, what it does, that it can miss a crash or raise a false alarm, that it never calls or messages anyone by itself, and that it is not an emergency service; Appendix A: when the App asks you to accept a newer version of these terms, it shows what changed and records your acceptance on-device. |
 | 1.6 | 10 November 2026 | Clause 11.11: an accepted report counts towards free Premium whether it was sent from the phone, CarPlay or Android Auto, including a report made with one tap while driving. |
 | 1.5 | 4 November 2026 | New clause 11.11: free Premium for accepted road and area reports, how it is counted and claimed, and that it is not a purchase. |
 | 1.4 | 1 November 2026 | Legal review by ZS Attorneys Inc. (28 October 2026): the provider's details tabulated, with a telephone number, as section 43 of the Electronic Communications and Transactions Act requires; all paragraphs numbered and clauses renumbered (bullet points replaced by numbered clauses); new clause 1 (Introduction and acceptance) and clause 2 (Definitions), with defined terms used consistently with the Privacy Policy and the PAIA Manual; clause 5 refers to the ban on holding a phone while driving; clause 11 cites section 42(2)(d) of the Electronic Communications and Transactions Act and preserves your rights under section 14 of the Consumer Protection Act; clause 13 limits liability only where the law allows; clause 14 excludes our own negligence or wilful misconduct from the indemnity; clause 17 adds optional mediation and arbitration and the Consumer Goods and Services Ombud; clause 4 identified as a notice under section 49 of the Consumer Protection Act; clause 8 states the source of the fuel prices; clause 11 adds annual-plan reminders and month-to-month continuation under section 14 of the Consumer Protection Act, and the purchase-screen consent under section 42(2)(d) of the Electronic Communications and Transactions Act; clause 13 preserves liability for death or personal injury, and under section 61 of the Consumer Protection Act, that cannot be excluded; Appendix A is shown again on material change; new Appendix C (purchase and renewal notices); a highlighted notice at the start draws attention to the onerous clauses, which are shaded; clause 4 records that risk ratings describe places, not people, with a review route; clause 6 records that reports are voluntary and shown only in anonymised form; clause 13 restores the disclaimer of warranties, excludes liability for crime on any route, for the hijacking, theft or compromise of your phone or vehicle and for risk ratings, limits liability to what you paid in the month before the claim and records when the Consumer Protection Act applies; clause 14 extends the indemnity to false or defamatory reports; clause 11.5 sets out the three renewal options and how unused months are refunded; clause 13 caps liability at one month's Premium fee. On publication: clause 11.8 now refers to the refund of unused months in clause 11.5, and two typographical corrections. |
