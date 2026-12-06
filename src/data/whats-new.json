@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-06.115",
+      "date": "6 December 2026",
+      "items": [
+        {
+          "icon": "color-palette-outline",
+          "title": "A plain blue route line",
+          "body": "While you drive, the route line is now plain blue, on your phone and in the car. The road readout still tells you the risk of the road you are on. To colour the line by risk again, turn on Colour the route by risk in Settings, under Routes.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-06.114",
       "date": "6 December 2026",
       "items": [
