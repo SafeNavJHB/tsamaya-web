@@ -15,6 +15,30 @@
   ],
   "releases": [
     {
+      "version": "2026-12-07.117",
+      "date": "7 December 2026",
+      "items": [
+        {
+          "icon": "airplane-outline",
+          "title": "Premium for visitors",
+          "body": "Opening Premium from outside South Africa now points you to the weekly option, made for a short trip.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
+      "version": "2026-12-06.116",
+      "date": "6 December 2026",
+      "items": [
+        {
+          "icon": "document-text-outline",
+          "title": "Terms and Privacy Policy updated",
+          "body": "Our Terms of Use (1.7) and Privacy Policy (1.26) now cover crash detection, a beta feature coming in the next app version. It stays off until you turn it on.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-06.115",
       "date": "6 December 2026",
       "items": [
