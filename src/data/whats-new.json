@@ -15,6 +15,24 @@
   ],
   "releases": [
     {
+      "version": "2026-12-07.118",
+      "date": "7 December 2026",
+      "items": [
+        {
+          "icon": "phone-portrait-outline",
+          "title": "No freeze when you return to a drive",
+          "body": "On Android, switching back to Tsamaya during a drive after using another app could freeze or close it. It now opens straight back to your drive.",
+          "category": "fix"
+        },
+        {
+          "icon": "sparkles-outline",
+          "title": "Road animation is now off by default",
+          "body": "The moving white dashes along your route are off unless you turn them on in Settings › Customise › Extra effects.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-07.117",
       "date": "7 December 2026",
       "items": [
