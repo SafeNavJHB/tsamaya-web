@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-08.121",
+      "date": "8 December 2026",
+      "items": [
+        {
+          "icon": "analytics-outline",
+          "title": "Risk distances on route cards corrected",
+          "body": "A route card could show more kilometres through risk areas than the route was long: a rated road inside a rated area was counted twice, and east-west distances read too long. The card now shows the real distance. Grades and route choices are unchanged.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-08.120",
       "date": "8 December 2026",
       "items": [
