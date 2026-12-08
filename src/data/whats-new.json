@@ -15,6 +15,24 @@
   ],
   "releases": [
     {
+      "version": "2026-12-08.119",
+      "date": "8 December 2026",
+      "items": [
+        {
+          "icon": "speedometer-outline",
+          "title": "Average speed checks on your route",
+          "body": "On the N1 through the Karoo, the R61, the N2 over Sir Lowry's Pass and Houwhoek, the R27 and Cape Town's M3 and M5, Tsamaya now tells you when an average speed check starts, its limit and how far it runs, and when it ends. Your average speed between the cameras is what counts.",
+          "category": "feature"
+        },
+        {
+          "icon": "camera-outline",
+          "title": "More speed cameras on national roads",
+          "body": "We added 25 known fixed cameras on the N1 and N2 and around Mbombela. Like every camera warning, the list is not complete, so always keep to the limit.",
+          "category": "feature"
+        }
+      ]
+    },
+    {
       "version": "2026-12-07.118",
       "date": "7 December 2026",
       "items": [
