@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-08.123",
+      "date": "8 December 2026",
+      "items": [
+        {
+          "icon": "alarm-outline",
+          "title": "\"Time to leave\" opens your trip",
+          "body": "Tapping an Arrive by \"Time to leave\" reminder now opens the route to that trip, planned from where you are, so you no longer have to search for the destination again.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-08.122",
       "date": "8 December 2026",
       "items": [
