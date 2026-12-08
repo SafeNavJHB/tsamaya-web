@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-08.120",
+      "date": "8 December 2026",
+      "items": [
+        {
+          "icon": "flash-outline",
+          "title": "A lighter start",
+          "body": "Tsamaya now loads less code and reads your saved settings in one go when it opens. Nothing about how the app works has changed.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-08.119",
       "date": "8 December 2026",
       "items": [
