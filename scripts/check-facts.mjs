@@ -114,8 +114,11 @@ try {
 try {
   const text = textOf(await get(`${site.androidPlayLink}&hl=en_ZA&gl=ZA`));
   // "Kruger & Lowveld" and "eMalahleni & Middelburg" count when each part is named.
+  // Case is ignored: the listing writes "the Vaal" mid-sentence where the site's
+  // name is "The Vaal" (a false alarm until 2026-12-09).
+  const lower = text.toLowerCase();
   const absent = stats.metros
-    .filter((m) => !m.name.split(' & ').every((part) => text.includes(part)))
+    .filter((m) => !m.name.split(' & ').every((part) => lower.includes(part.toLowerCase())))
     .map((m) => m.name);
   if (absent.length) fail(`the Play listing does not name ${absent.length} of ${stats.totals.metros} places: ${absent.join(', ')}`);
   else pass(`the Play listing names all ${stats.totals.metros} places`);
