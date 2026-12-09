@@ -1,6 +1,6 @@
 # Book A Flight App Privacy Policy
 
-**Version 1.2. Effective date: 1 December 2026.**
+**Version 1.3. Effective date: 9 December 2026.**
 
 **Responsible party (POPIA):** Tsamaya (Pty) Ltd, a private company registered in South Africa, registration number 2023/990736/07 ("we", "us")
 
@@ -17,8 +17,8 @@ This policy explains what personal information the app processes, who receives i
 ## 1. Summary
 
 - Your bookings, flights, invoices and school records stay on your school's bookaflight site. That site, your school and Book A Flight look after them under their own policies. The app fetches what you ask to see and sends what you do, through our server.
-- Our server passes your information on; it doesn't build a copy of your school's records. What it does keep is listed in section 4: an encrypted copy of your login if you choose "Keep me signed in" and turn on notifications, a short list of your own upcoming bookings so it can tell you when one changes, your notification settings and device address, your subscription status, and short-lived security records.
-- No ads, no analytics, no tracking and no crash reporting service. We don't sell or share your information.
+- Our server passes your information on; it doesn't build a copy of your school's records. What it does keep is listed in section 4: an encrypted copy of your login if you choose "Keep me signed in" and turn on notifications, a short list of your own upcoming bookings so it can tell you when one changes, your notification settings and device address, your subscription status, a note that you have used the app (so we know when someone new starts), and short-lived security records.
+- No advertising networks or advertising identifiers, no analytics service, no tracking and no crash reporting service. We only note when the app is opened, or someone signs in, for the first time (section 4). We don't sell or share your information.
 - Your calendar and logbook stay on your device. When you add a booking to your calendar or send a flight to a compatible logbook app, the app hands it to that app on your phone and nothing comes to us.
 
 ## 2. Signing in
@@ -48,7 +48,10 @@ When you book, change or cancel a booking, authorise or invoice a flight, set yo
 | Your device's notification address, its platform (iPhone, Android or web) and your notification choices, including any words you add under "Bookings to leave out" | To send you notifications, and none about the bookings you chose to leave out | Until you turn notifications off on that device or sign out. At most 10 devices per login |
 | Your subscription: where you subscribed (App Store, Google Play or card), its status, when the current period ends, and whether you've had the free week | So the app knows you have a subscription, on every device | While you subscribe, and as long afterwards as we need it for questions about a payment and our tax records (section 8) |
 | For card payments on the web: the email address you give for receipts, and Paystack's customer reference | To link your card subscription to your login, and so one email can't pay for someone else's login | As above |
+| A random number the app makes the first time it is opened. It isn't linked to your login, your device's own identifiers or your phone number | So we are told once when the app has been installed and opened. The notification we receive says the platform (iPhone, Android or web), the app version and the country your connection comes from; we don't keep these | 2 years from the first opening |
+| That you have signed in to the app: your school and bookaflight member number | So we are told once when someone starts using the app. The notification we receive gives your name as bookaflight shows it, your school and the platform; we don't keep these | 2 years from your first sign-in |
 | Sign-in attempt counts: the school and username, and your internet (IP) address or, for IPv6, its network part | To stop someone guessing passwords | 15 minutes, deleted within a day |
+| First-opening counts: your internet (IP) address or, for IPv6, its network part | To stop someone sending us made-up first openings | 1 hour, deleted within a day |
 | The id of a token you signed out with | So a token can't be used after you sign out | Until the token would have expired, at most 60 days |
 | Demo school progress (made-up bookings and flights) | So the demo remembers what you did in it | 7 days. The demo holds no personal information |
 
@@ -89,8 +92,8 @@ The app never asks for your location, contacts, camera, microphone or photos.
 
 ## 9. What we do not do
 
-- No advertising and no advertising identifiers.
-- No analytics, usage tracking or crash reporting service.
+- No advertising networks and no advertising identifiers.
+- No analytics service, usage tracking or crash reporting service. The only record of use is the note in section 4 that an install was opened, or a person signed in, for the first time.
 - No tracking across other companies' apps or websites.
 - No selling, renting or trading of personal information.
 - No direct marketing. Notifications are only about your bookings.
@@ -102,7 +105,7 @@ The app never asks for your location, contacts, camera, microphone or photos.
 |---|---|---|
 | Your school's bookaflight site (Book A Flight) | Your login when you sign in, and everything you ask to see or do in the app | Book A Flight's own servers |
 | Cloudflare, Inc. | Runs our server and stores what section 4 lists; your IP address as part of each request | Western Europe (database) and Cloudflare's network worldwide |
-| Expo (650 Industries, Inc.) | Notifications to the iPhone and Android apps, with your device's notification address | USA |
+| Expo (650 Industries, Inc.) | Notifications to the iPhone and Android apps, with your device's notification address; and our own notifications that an install was opened, or a person signed in, for the first time (section 4) | USA |
 | Apple and Google | Delivery of notifications; App Store and Google Play subscriptions, under their own terms | Their own locations |
 | RevenueCat, Inc. | Subscription status for store subscriptions | USA |
 | Paystack | Card payments on the web | Paystack's own locations |
@@ -128,7 +131,7 @@ Every connection the app makes uses HTTPS. Saved logins and sessions are encrypt
 
 Under POPIA you may ask whether we hold personal information about you and see it, ask us to correct or delete it, object to how we process it, and complain to the Information Regulator.
 
-- To delete what our server keeps about you, sign out of the school in More, on each device. That deletes your saved login, your upcoming-booking list and your devices' notification addresses. Your subscription record stays as section 11 says.
+- To delete what our server keeps about you, sign out of the school in More, on each device. That deletes your saved login, your upcoming-booking list and your devices' notification addresses. Your subscription record stays as section 11 says, and so does the note that you have used the app (section 4) until it expires; email us to have it deleted sooner.
 - To correct your bookings or details, use your school's bookaflight site or ask your school: those records are theirs.
 - For anything else, email info@tsamayaapp.co.za with your school and bookaflight username. There is no charge, and our Information Officer replies within 30 days.
 
