@@ -6,8 +6,8 @@ import { topicPage, prose, ul, grid } from '../topic.mjs';
 
 // CarPlay and Android Auto (added 2026-10-01). Everything under "CarPlay" is
 // checked against the changelog (20 Aug, 29 Aug, 11 Aug, 2 Jul, 17 to 26 Sep
-// 2026). Android Auto is in the public Google Play build from 1.8.0 (open
-// testing, approved 2026-10-09); its features are checked against the 1.8.0
+// 2026). Android Auto is in the public Google Play build from 1.8.0 (approved
+// 2026-10-09; on production from 1.12.0, 2026-12-09); its features are checked against the 1.8.0
 // head-unit code (registerAndroidAuto.ts, sosFlow.ts). The SOS wording copies the careful two-halves form used on the home page.
 
 const carplay = sec({

@@ -29,7 +29,7 @@ export const FEATURES = [
   // Guardian shield became an SOS button whose menu holds Guardian
   // (src/carplay/sosFlow.ts; Call 112 from the car screen from build 29).
   // Both public builds are 1.8 or later since 2026-10 (the App Store
-  // serves 1.12.0, Play open testing 1.8.0), so the pre-1.8 caveat is gone. The text opens ready to send; the driver sends it. The
+  // and Google Play production both serve 1.12.0), so the pre-1.8 caveat is gone. The text opens ready to send; the driver sends it. The
   // link updates while the drive screen is open, then shows the last position
   // until it expires after 24 hours.
   ['SOS', 'One button on the phone\'s drive screen calls 10111 or 112, or opens a text to your emergency contact, ready to send, with where you are and a link that follows you live while you drive and stays up for 24 hours.'],
@@ -58,7 +58,8 @@ export const FEATURES = [
   // Discover tour + LandmarkLayer (29 Jul 2026); decorative, never a routing input
   ['Discover', 'A guided flyover of your metro, landmark to landmark, with a quick guide at each stop. Landmarks never change your route.'],
   // src/carplay/*. Android Auto is in the public Google Play build from 1.8.0
-  // (open testing, approved by Google 2026-10-09).
+  // (approved by Google 2026-10-09), and in the production release since 1.12.0
+  // (2026-12-09).
   ['CarPlay', 'The same routes, voice guidance and alerts on the car\'s own screen, with Apple CarPlay or Android Auto.'],
   // speedLimitHold.ts + overspeedCadence.ts
   ['Speed', 'A speed limit readout and a gentle over-speed chime.'],
@@ -99,7 +100,7 @@ export const STANDOUT = [
 // visitor guide open with it, so an assistant quoting any of them gets the same
 // picture: what it does, the safety tools, the platforms, and the status.
 export const SUMMARY =
-  'Tsamaya is a free, risk-aware navigation app for South African drivers, proudly built in Johannesburg. It plans driving routes around the places where vehicle crime is known to happen, using ratings that change with the time of day, then guides you turn by turn on your phone, Apple CarPlay or Android Auto. It also has an SOS button and live trip sharing. It is on the App Store for iPhone, and in open testing on Google Play for Android.';
+  'Tsamaya is a free, risk-aware navigation app for South African drivers, proudly built in Johannesburg. It plans driving routes around the places where vehicle crime is known to happen, using ratings that change with the time of day, then guides you turn by turn on your phone, Apple CarPlay or Android Auto. It also has an SOS button and live trip sharing. It is on the App Store for iPhone and on Google Play for Android.';
 
 // WHERE IT INSTALLS TODAY: one statement, with the day it was last checked, read by
 // the get-app and car pages and /llms.txt. `verified` is the day someone looked at
@@ -107,12 +108,14 @@ export const SUMMARY =
 // the Play listing and the App Store.
 // `npm run check:facts` compares these with the stores and fails when it has gone
 // more than 45 days without a check. iPhone 1.12.0 is the App Store release (6
-// November 2026); Android 1.8.0 is Play open testing (version code 27).
+// November 2026); Android 1.12.0 (version code 32) is the Google Play production
+// release (9 December 2026), which replaced open testing as the public build.
+// Android 7.0 is the floor: the bundle's minimum API level is 24.
 export const AVAILABILITY = {
-  verified: '2026-11-08',
-  androidVersion: '1.8.0',
+  verified: '2026-12-09',
+  androidVersion: '1.12.0',
   iphoneVersion: '1.12.0',
-  android: 'Android: Google Play open testing, which anyone can install. Version 1.8.0, which includes Android Auto.',
+  android: 'Android: Google Play, version 1.12.0, on Android 7.0 or later, with Android Auto.',
   iphone: 'iPhone: the App Store, version 1.12.0, on iOS 16.4 or later.',
 };
 
