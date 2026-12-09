@@ -79,8 +79,8 @@ export function storePanels({ steps = false, h = 'h3' } = {}) {
   const android = steps ? `
         <ol class="mini">
           <li>Open the Play Store link on your Android phone.</li>
-          <li>Tap Install, as you would for anything else. Play says you are joining a test: that is how beta builds arrive.</li>
-          <li>Updates come on their own during the beta.</li>
+          <li>Tap Install, as you would for anything else.</li>
+          <li>Updates come through Google Play.</li>
         </ol>` : '';
   const iphone = steps ? `
         <ol class="mini">
@@ -91,9 +91,9 @@ export function storePanels({ steps = false, h = 'h3' } = {}) {
   return `
     <div class="get-grid">
       <article class="gp" data-platform="android" data-reveal>
-        <p class="hud">Google Play${M}open test</p>
+        <p class="hud">Google Play${M}Android 7.0+</p>
         <${h}>Android</${h}>
-        <p>Join the open test on Google Play, then install it like any other app.</p>${android}
+        <p>Download it from Google Play like any other app.</p>${android}
         <a class="btn btn-primary btn-lg btn-mag" href="${site.androidPlayLink}" rel="noopener">Get it on Google Play ${ARROW}</a>
       </article>
       <article class="gp" data-platform="ios" data-reveal>

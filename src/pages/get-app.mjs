@@ -41,14 +41,14 @@ export default {
   title: 'Get the app',
   headTitle: 'Get Tsamaya: free lower-risk navigation for Android and iPhone',
   description:
-    'Install Tsamaya free from the App Store on iPhone or Google Play on Android (open testing), and get set up in about five minutes.',
+    'Install Tsamaya free from the App Store on iPhone or Google Play on Android, and get set up in about five minutes.',
   heroClass: 'sn page-get',
   hud: false,
   body: [
     pageHead({
       meta: `App Store${M}Google Play${M}free`,
       title: 'Put Tsamaya on your phone.',
-      lead: 'On the App Store for iPhone, and in open testing on Google Play for Android. Free to install, and routing around risk, SOS and trip sharing stay free. A few minutes to set up, and you can leave whenever you like.',
+      lead: 'On the App Store for iPhone and on Google Play for Android. Free to install, and routing around risk, SOS and trip sharing stay free. A few minutes to set up, and you can leave whenever you like.',
       after: `${storePanels({ steps: true, h: 'h2' })}
     <p class="fine">${AVAILABILITY.android} ${AVAILABILITY.iphone} Checked ${timeTag(AVAILABILITY.verified)}.</p>`,
     }),

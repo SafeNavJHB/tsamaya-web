@@ -111,8 +111,9 @@ function application() {
     // only told crawlers the opposite of the page text and made the app node
     // ineligible for Android-intent results. iOS 16.4 is the floor from 1.7.0
     // (build 27) on, and the App Store release (1.12.0) needs it
-    // (Kyle, 2026-09-28; 1.6.0 still ran on 15.1).
-    operatingSystem: 'iOS 16.4 or later, Android',
+    // (Kyle, 2026-09-28; 1.6.0 still ran on 15.1). Android 7.0 is API 24, the
+    // Play bundle's minimum.
+    operatingSystem: 'iOS 16.4 or later, Android 7.0 or later',
     // The long summary, not the one-line meta description: this node is what an
     // assistant reads when asked what the app does.
     description: SUMMARY,

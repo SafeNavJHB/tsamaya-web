@@ -67,18 +67,13 @@ export const site = {
   // the listing's own canonical URL (the app is sold in South Africa only).
   appStoreLink: 'https://apps.apple.com/za/app/tsamaya-lower-risk-routes/id6779297974',
 
-  // ANDROID — Google Play open testing, live since 22 August 2026. This
-  // replaced the direct APK download that ran until then (GitHub Releases,
-  // /releases/latest/download/tsamaya.apk). The swap matters for more than
-  // tidiness: a sideloaded APK makes Android warn about an unknown developer,
-  // costs people the "unknown sources" dance, and never auto-updates — three
-  // reasons a tester gives up before the app ever opens.
-  //
-  // Open testing means anyone with the link installs from the Play Store as
-  // normal; Play itself presents it as a test, so the page says so too rather
-  // than implying a finished release. No version/size/checksum here on
-  // purpose: Play always serves the current build, so any number written on
-  // this site would only ever go stale.
+  // ANDROID: the Google Play production release, live since 9 December 2026
+  // (1.12.0, version code 32, 30 countries). Before that it was Play open
+  // testing (22 August to 9 December 2026), which replaced a direct APK
+  // download (GitHub Releases); the pages no longer call it a test. No
+  // size or checksum here on purpose: Play always serves the current build.
+  // The version the pages print lives in src/facts.mjs AVAILABILITY, which
+  // `npm run check:facts` compares with the stores.
   // Where the home page asks which metro a visitor is near (public/js/metro-hero.js).
   // A Cloudflare Worker that answers { lat, lon } from the visitor's connection
   // (workers/where/); empty until it is deployed, and then the page simply keeps
@@ -164,7 +159,7 @@ export const site = {
   // Search Console (already connected) answers the questions that matter most for
   // this site: what people searched, what ranked, what they clicked. This block is
   // for on-site behaviour on top of that — how many people land, and whether they
-  // reach the beta request.
+  // reach the store buttons.
   //
   // ⚠️ CHOOSE WITH POPIA IN MIND. Google Analytics sets cookies and profiles
   // visitors, which in South Africa means you need a consent banner before it may
@@ -298,6 +293,6 @@ export const sponsorUses = [
   {
     icon: 'phone',
     title: 'Ship to more people',
-    body: 'Developer accounts, store submission and device testing get Tsamaya out of beta and into the hands of everyday drivers.',
+    body: 'Store fees, release reviews and testing on real phones keep Tsamaya on the App Store and Google Play, and in the hands of everyday drivers.',
   },
 ];

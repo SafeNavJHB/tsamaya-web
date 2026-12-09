@@ -48,14 +48,14 @@ export default {
   title: 'Contact us',
   headTitle: 'Contact Tsamaya: support, partnerships and press',
   description:
-    'Get in touch about the beta, sponsorship, or a corner of the map we should know about. Tsamaya is built in Johannesburg.',
+    'Get in touch about the app, sponsorship, or a corner of the map we should know about. Tsamaya is built in Johannesburg.',
   heroClass: 'sn page-contact',
   hud: false,
   body: [
     pageHead({
       meta: 'Contact',
       title: "Let's talk.",
-      lead: 'Beta access, sponsorship, a corner we have got wrong, or just hello. Every message reaches a real person.',
+      lead: 'Help with the app, sponsorship, a corner we have got wrong, or just hello. Every message reaches a real person.',
     }),
     sec({ id: 'write', cls: 'contact', head: false, inner: `<div class="contact-in">${form}${side}\n    </div>` }),
     sec({
