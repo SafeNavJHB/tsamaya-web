@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-10.124",
+      "date": "10 December 2026",
+      "items": [
+        {
+          "icon": "git-branch-outline",
+          "title": "Reports on new roads get a rating",
+          "body": "When you rate a road that has no risk rating yet, the review team now gets that road rated and added to the map, and you are thanked once it goes live.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-08.123",
       "date": "8 December 2026",
       "items": [
