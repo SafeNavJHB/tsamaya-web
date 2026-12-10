@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-10.126",
+      "date": "10 December 2026",
+      "items": [
+        {
+          "icon": "car-outline",
+          "title": "Fuel nearby on the car screen",
+          "body": "Where to? on Android Auto and CarPlay now has Fuel nearby, right under Search: the closest petrol stations in one tap, with nothing to type while you drive. During a drive, pick one and add it as a stop.",
+          "category": "feature"
+        }
+      ]
+    },
+    {
       "version": "2026-12-10.125",
       "date": "10 December 2026",
       "items": [
