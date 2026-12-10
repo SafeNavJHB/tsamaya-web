@@ -15,6 +15,30 @@
   ],
   "releases": [
     {
+      "version": "2026-12-10.128",
+      "date": "10 December 2026",
+      "items": [
+        {
+          "icon": "car-outline",
+          "title": "End route is always there on Android Auto",
+          "body": "On Android Auto, a drive could start without its End route button. If that happens now, the button comes back within seconds. \"Route ended\" also no longer pops up again after you tap Resume.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
+      "version": "2026-12-10.127",
+      "date": "10 December 2026",
+      "items": [
+        {
+          "icon": "car-outline",
+          "title": "End route stays ended on Android Auto",
+          "body": "On Android Auto, ending a route could start it again a few seconds later, and a car-screen question you did not answer could be answered for you. Now nothing happens unless you tap it.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-10.126",
       "date": "10 December 2026",
       "items": [
