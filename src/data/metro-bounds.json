@@ -143,20 +143,6 @@
       ]
     },
     {
-      "key": "rustenburg",
-      "name": "Rustenburg",
-      "bbox": {
-        "lngMin": 27.08145,
-        "lngMax": 27.40145,
-        "latMin": -25.82566,
-        "latMax": -25.50566
-      },
-      "center": [
-        27.24145,
-        -25.66566
-      ]
-    },
-    {
       "key": "pilanesberg",
       "name": "Pilanesberg",
       "bbox": {
@@ -168,6 +154,20 @@
       "center": [
         27.1,
         -25.26
+      ]
+    },
+    {
+      "key": "rustenburg",
+      "name": "Rustenburg",
+      "bbox": {
+        "lngMin": 27,
+        "lngMax": 27.65,
+        "latMin": -26.12,
+        "latMax": -25.28
+      },
+      "center": [
+        27.24145,
+        -25.66566
       ]
     },
     {
