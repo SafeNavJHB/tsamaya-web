@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-11.130",
+      "date": "11 December 2026",
+      "items": [
+        {
+          "icon": "globe-outline",
+          "title": "Far-away destinations are refused straight away",
+          "body": "Picking a place on another continent could keep Tsamaya planning for a long time and sometimes close the app. It now tells you straight away that the destination is too far away. Tsamaya plans drives within southern Africa.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-11.129",
       "date": "11 December 2026",
       "items": [
