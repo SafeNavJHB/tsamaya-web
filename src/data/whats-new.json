@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-11.129",
+      "date": "11 December 2026",
+      "items": [
+        {
+          "icon": "map-outline",
+          "title": "All of Rustenburg is covered",
+          "body": "Tsamaya now covers the whole Rustenburg municipality, out to its borders, and the areas newly inside it have been rated. Your location is trusted anywhere in it, and roads or areas you set to Always allow there stay allowed.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-10.128",
       "date": "10 December 2026",
       "items": [
