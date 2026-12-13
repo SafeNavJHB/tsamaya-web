@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-13.132",
+      "date": "13 December 2026",
+      "items": [
+        {
+          "icon": "speedometer-outline",
+          "title": "Smoother long drives on Android",
+          "body": "On some Android phones Tsamaya could stop responding during a long drive, most often when you came back to it from another app. Each spoken direction now clears up after itself as soon as it finishes, and the map no longer redraws route lines that have not changed.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-11.130",
       "date": "11 December 2026",
       "items": [
