@@ -15,6 +15,24 @@
   ],
   "releases": [
     {
+      "version": "2026-12-14.133",
+      "date": "14 December 2026",
+      "items": [
+        {
+          "icon": "map-outline",
+          "title": "Route overview on Android Auto",
+          "body": "A new button at the top of the drive screen shows the route ahead, with plus and minus to zoom. Tap it again, or leave it for 15 seconds, to go back to the drive. Many car touchscreens hide the pan button, so this was hard to reach before.",
+          "category": "feature"
+        },
+        {
+          "icon": "add-circle-outline",
+          "title": "Add a stop without ending your drive",
+          "body": "On the drive screen, tap More and then Add a stop. Pick a place, check the route, and Tsamaya takes you there first, then on to where you were going.",
+          "category": "feature"
+        }
+      ]
+    },
+    {
       "version": "2026-12-13.132",
       "date": "13 December 2026",
       "items": [
