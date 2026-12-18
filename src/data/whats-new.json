@@ -15,6 +15,24 @@
   ],
   "releases": [
     {
+      "version": "2026-12-18.137",
+      "date": "18 December 2026",
+      "items": [
+        {
+          "icon": "shield-checkmark-outline",
+          "title": "Long national roads keep their rating",
+          "body": "Some national and regional roads, like the N9 south of Graaff-Reinet, could show as not rated while you drove them although they are rated. The drive screen now shows their rating.",
+          "category": "fix"
+        },
+        {
+          "icon": "time-outline",
+          "title": "Arrival time that stays with your road",
+          "body": "When live traffic came back for a different road from the one you were driving, your arrival time could stop updating. Tsamaya now asks again for your own road.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-18.136",
       "date": "18 December 2026",
       "items": [
