@@ -15,33 +15,21 @@
   ],
   "releases": [
     {
-      "version": "2026-12-18.137",
+      "version": "2026-12-18.138",
       "date": "18 December 2026",
       "items": [
         {
-          "icon": "shield-checkmark-outline",
-          "title": "Long national roads keep their rating",
-          "body": "Some national and regional roads, like the N9 south of Graaff-Reinet, could show as not rated while you drove them although they are rated. The drive screen now shows their rating.",
-          "category": "fix"
-        },
-        {
-          "icon": "time-outline",
-          "title": "Arrival time that stays with your road",
-          "body": "When live traffic came back for a different road from the one you were driving, your arrival time could stop updating. Tsamaya now asks again for your own road.",
-          "category": "fix"
+          "icon": "navigate-outline",
+          "title": "Navigation only sound mode",
+          "body": "The sound button on the drive screen now has four settings: Voice, Navigation, Alerts and Muted. Navigation speaks only the turn-by-turn directions and your arrival, with no safety alerts. The map, the route colours and the screen warnings still show every alert.",
+          "category": "feature"
         }
       ]
     },
     {
-      "version": "2026-12-18.136",
+      "version": "2026-12-18.137",
       "date": "18 December 2026",
       "items": [
-        {
-          "icon": "camera-outline",
-          "title": "Camera vans show straight away",
-          "body": "Report a camera van and drivers nearby see it at once, for about three hours. Their answers to \"still there?\" keep it up or take it down. Fixed cameras are still checked by our team first.",
-          "category": "feature"
-        },
         {
           "icon": "cafe-outline",
           "title": "A reminder to take a break",
@@ -71,6 +59,30 @@
           "title": "Live traffic after a dead zone",
           "body": "After a stretch with no signal, your arrival time picks up live traffic again as soon as you are back in coverage.",
           "category": "fix"
+        },
+        {
+          "icon": "shield-checkmark-outline",
+          "title": "Long national roads keep their rating",
+          "body": "Some national and regional roads, like the N9 south of Graaff-Reinet, could show as not rated while you drove them although they are rated. The drive screen now shows their rating.",
+          "category": "fix"
+        },
+        {
+          "icon": "time-outline",
+          "title": "Arrival time that stays with your road",
+          "body": "When live traffic came back for a different road from the one you were driving, your arrival time could stop updating. Tsamaya now asks again for your own road.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
+      "version": "2026-12-18.136",
+      "date": "18 December 2026",
+      "items": [
+        {
+          "icon": "camera-outline",
+          "title": "Camera vans show straight away",
+          "body": "Report a camera van and drivers nearby see it at once, for about three hours. Their answers to \"still there?\" keep it up or take it down. Fixed cameras are still checked by our team first.",
+          "category": "feature"
         }
       ]
     },
