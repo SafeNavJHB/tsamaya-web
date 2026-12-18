@@ -15,6 +15,48 @@
   ],
   "releases": [
     {
+      "version": "2026-12-18.136",
+      "date": "18 December 2026",
+      "items": [
+        {
+          "icon": "camera-outline",
+          "title": "Camera vans show straight away",
+          "body": "Report a camera van and drivers nearby see it at once, for about three hours. Their answers to \"still there?\" keep it up or take it down. Fixed cameras are still checked by our team first.",
+          "category": "feature"
+        },
+        {
+          "icon": "cafe-outline",
+          "title": "A reminder to take a break",
+          "body": "After three hours of driving without a proper stop, Tsamaya reminds you to take a break while it guides you. On CarPlay and Android Auto, Fuel nearby is one tap away. A stop of 15 minutes or more starts the count again.",
+          "category": "feature"
+        },
+        {
+          "icon": "moon-outline",
+          "title": "Long trips that arrive after dark",
+          "body": "On a long trip that reaches a city after dark, Tsamaya now also looks for a way around roads rated higher at night, not only those rated higher when you leave.",
+          "category": "tweak"
+        },
+        {
+          "icon": "volume-high-outline",
+          "title": "Your chosen voice right after unmuting",
+          "body": "Switch the voice on after you start a drive and the next turns are spoken in your chosen voice straight away, not the phone's own voice.",
+          "category": "fix"
+        },
+        {
+          "icon": "navigate-outline",
+          "title": "No detour onto an off-ramp you did not take",
+          "body": "Passing an off-ramp on the highway no longer briefly reroutes you off the road and back on when the phone's position slips onto the ramp.",
+          "category": "fix"
+        },
+        {
+          "icon": "time-outline",
+          "title": "Live traffic after a dead zone",
+          "body": "After a stretch with no signal, your arrival time picks up live traffic again as soon as you are back in coverage.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-14.133",
       "date": "14 December 2026",
       "items": [
@@ -40,6 +82,18 @@
           "icon": "speedometer-outline",
           "title": "Smoother long drives on Android",
           "body": "On some Android phones Tsamaya could stop responding during a long drive, most often when you came back to it from another app. Each spoken direction now clears up after itself as soon as it finishes, and the map no longer redraws route lines that have not changed.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
+      "version": "2026-12-12.131",
+      "date": "12 December 2026",
+      "items": [
+        {
+          "icon": "navigate-outline",
+          "title": "Routes start the way you are driving",
+          "body": "Pressing Go while the car is moving now asks for a route that starts in the direction you are going, so it turns you around less often.",
           "category": "fix"
         }
       ]
