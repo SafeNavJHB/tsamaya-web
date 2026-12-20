@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-20.141",
+      "date": "20 December 2026",
+      "items": [
+        {
+          "icon": "trail-sign-outline",
+          "title": "Tar roads only",
+          "body": "When a route has a known gravel or dirt road, the route screen now offers to plan the trip again on tar roads only. You can also switch it on for every trip in Settings, under Routes. It can make a trip much longer, so the route screen always says when a plan is tar only and lets you allow gravel roads for that trip. It comes from map data, which does not mark every gravel road.",
+          "category": "feature"
+        }
+      ]
+    },
+    {
       "version": "2026-12-20.140",
       "date": "20 December 2026",
       "items": [
