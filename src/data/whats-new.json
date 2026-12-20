@@ -15,6 +15,30 @@
   ],
   "releases": [
     {
+      "version": "2026-12-20.140",
+      "date": "20 December 2026",
+      "items": [
+        {
+          "icon": "trail-sign-outline",
+          "title": "Gravel road heads-up while you drive",
+          "body": "When your route reaches a known gravel or dirt road, Tsamaya now tells you about a kilometre and a half before the tar ends: a spoken line, a note on the drive screen, and an alert on CarPlay and Android Auto. You can switch it off under Settings, Alerts. It comes from map data, which does not mark every gravel road.",
+          "category": "feature"
+        }
+      ]
+    },
+    {
+      "version": "2026-12-20.139",
+      "date": "20 December 2026",
+      "items": [
+        {
+          "icon": "trail-sign-outline",
+          "title": "Gravel roads on the route screen",
+          "body": "The route screen now tells you when the route you are looking at has a known gravel or dirt road: how many kilometres, and how far into the drive it starts. It comes from map data, which does not mark every gravel road.",
+          "category": "feature"
+        }
+      ]
+    },
+    {
       "version": "2026-12-18.138",
       "date": "18 December 2026",
       "items": [
