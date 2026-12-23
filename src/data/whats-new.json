@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-23.142",
+      "date": "23 December 2026",
+      "items": [
+        {
+          "icon": "search-outline",
+          "title": "Search suggestions start at three letters",
+          "body": "Suggestions now appear from the third letter you type, on the phone and on the car screen, so there are more searches to go round. For a shorter name, like BP, type it and tap Search.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-20.141",
       "date": "20 December 2026",
       "items": [
