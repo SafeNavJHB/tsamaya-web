@@ -48,6 +48,10 @@ export default {
         <p id="arrived-sub"></p>
       </div>
     </div>
+    <div class="trk-get">
+      <p>Tsamaya is a free navigation app for South African drivers. It plans each drive around areas rated high risk at the hour you drive, and can share the drive live, like this one.</p>
+      <a class="btn btn-primary" href="get-app.html?from=live-trip">Get Tsamaya</a>
+    </div>
     <p class="trk-note">The map updates roughly every 10 to 15 seconds while a drive is active. Between drives the page waits and picks up the next one automatically, so you can bookmark it.</p>
   </div>
 </section>

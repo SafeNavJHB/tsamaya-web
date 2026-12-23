@@ -1668,6 +1668,8 @@ html:not(.js) .sn .mx-key { pointer-events: none; }
 .page-track .trk-arr h2 { margin-top: 12px; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 750; font-stretch: 112%; }
 .page-track .trk-arr p { color: var(--fg-2); }
 .page-track .trk-note { margin-top: 14px; max-width: 46rem; color: var(--fg-2); font-size: 14px; }
+.page-track .trk-get { margin-top: 18px; max-width: 46rem; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 18px; border: 1px solid var(--hairline); border-radius: 14px; }
+.page-track .trk-get p { flex: 1 1 18rem; margin: 0; color: var(--ink); font-size: 15px; }
 @media (prefers-reduced-motion: no-preference) {
   .page-track .trk-s[data-state='live']::before { animation: trk-pulse 2s var(--ease-ui) 2; }
 }
