@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-23.143",
+      "date": "23 December 2026",
+      "items": [
+        {
+          "icon": "warning-outline",
+          "title": "Hotspot badges open when you tap them",
+          "body": "On the home map, tapping a hotspot badge next to a rated road could open the road instead. It now opens the hotspot.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-23.142",
       "date": "23 December 2026",
       "items": [
