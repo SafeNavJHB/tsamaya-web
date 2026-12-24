@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-24.147",
+      "date": "24 December 2026",
+      "items": [
+        {
+          "icon": "document-text-outline",
+          "title": "Privacy Policy updated",
+          "body": "It now explains the request counts our server keeps to stop misuse: what is counted, and that each count is deleted within 26 hours.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-24.146",
       "date": "24 December 2026",
       "items": [
