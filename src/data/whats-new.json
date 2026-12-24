@@ -15,6 +15,24 @@
   ],
   "releases": [
     {
+      "version": "2026-12-24.144",
+      "date": "24 December 2026",
+      "items": [
+        {
+          "icon": "map-outline",
+          "title": "Thohoyandou",
+          "body": "Tsamaya now rates Thohoyandou, Sibasa, Shayandima, Makwarela, Tshilamba and the villages around them.",
+          "category": "feature"
+        },
+        {
+          "icon": "cloud-download-outline",
+          "title": "Map data downloads more reliably",
+          "body": "The risk map now arrives in smaller pieces, and a slow piece is asked for again instead of starting the whole download over.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-23.143",
       "date": "23 December 2026",
       "items": [
