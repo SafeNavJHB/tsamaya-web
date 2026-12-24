@@ -353,6 +353,62 @@
       ]
     },
     {
+      "key": "newcastle",
+      "name": "Newcastle",
+      "bbox": {
+        "lngMin": 29.65,
+        "lngMax": 30.22,
+        "latMin": -28.02,
+        "latMax": -27.37
+      },
+      "center": [
+        29.93,
+        -27.76
+      ]
+    },
+    {
+      "key": "welkom",
+      "name": "Welkom",
+      "bbox": {
+        "lngMin": 26.39,
+        "lngMax": 27.49,
+        "latMin": -28.59,
+        "latMax": -27.5
+      },
+      "center": [
+        26.73,
+        -27.98
+      ]
+    },
+    {
+      "key": "klerksdorp",
+      "name": "Klerksdorp",
+      "bbox": {
+        "lngMin": 26.07,
+        "lngMax": 26.9,
+        "latMin": -27.19,
+        "latMax": -26.48
+      },
+      "center": [
+        26.66,
+        -26.87
+      ]
+    },
+    {
+      "key": "richards_bay",
+      "name": "Richards Bay & Empangeni",
+      "bbox": {
+        "lngMin": 31.65,
+        "lngMax": 32.16,
+        "latMin": -28.96,
+        "latMax": -28.47
+      },
+      "center": [
+        31.97,
+        -28.75
+      ]
+    },
+    {
       "key": "thohoyandou",
       "name": "Thohoyandou",
       "bbox": {

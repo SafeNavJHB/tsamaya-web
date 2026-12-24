@@ -383,7 +383,8 @@ if (home) {
     'Umlazi|KwaMashu|Inanda|Phoenix|Motherwell|KwaNobuhle|Northern Areas|KwaGuqa|Mhluzi|Botleng|Edendale|Imbali|Vulindlela|Seshego|Mankweng|Turfloop|Sebayeng|' +
     'Mdantsane|Zwelitsha|Dimbaza|Quigney|Southernwood|Pacaltsdorp|Thembalethu|Conville|Rosedale|Nemato|Sebokeng|Evaton|Sharpeville|Lakeside|Bophelong|Boipatong|Tshepiso|Ratanda|' +
     "Mbekweni|Paarl East|Dalvale|Klein Nederburg|Groenheuwel|Amstelhof|Hillcrest|Van Wyks Vlei|Oukasie|Letlhabile|Mothutlung|Damonsville|Majakaneng|Lethabong|Mmakau|" +
-    'Sibasa|Shayandima|Makwarela|Tshilamba');
+    'Sibasa|Shayandima|Makwarela|Tshilamba|Madadeni|Osizweni|Blaauwbosch|KwaMathukuza|Thabong|Bronville|Meloding|Kutlwanong|Nyakallong|Phomolong|Mmamahabane|' +
+    'Jouberton|Kanana|Khuma|Tigane|Esikhawini|eSikhaleni|Ngwelezane|Nseleni|Aquadene');
   const RATED = '(?:top|highest|lowest|low|high|higher|medium) (?:risk )?(?:rating|band|risk)|top-band|rated (?:a step )?(?:low|high|lower|higher|medium|as)|(?:a step|go(?:es)? up) (?:lower|higher|up|a step)|assessed clear|are marked|risky|dangerous|unsafe|hotspots?';
   const home = new RegExp(`\\b(?:${HOMES})\\b(?!\\s+(?:Main )?(?:Road|Street|Drive|Avenue|Interchange))`), rated = new RegExp(`\\b(?:${RATED})\\b`, 'i');
   const roadTo = new RegExp(`\\b[NMR]\\d+ (?:to|past|through) (?:${HOMES})\\b`, 'g'); // "the R71 to Mankweng" is a road

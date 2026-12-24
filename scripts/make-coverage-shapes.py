@@ -85,7 +85,7 @@ METROS = [
     "kruger", "bloemfontein", "emalahleni",
     "pietermaritzburg", "polokwane", "east_london", "george",
     "port_alfred", "mthatha", "beaufort_west", "vaal", "paarl", "madibeng",
-    "thohoyandou",
+    "newcastle", "welkom", "klerksdorp", "richards_bay", "thohoyandou",
 ]
 
 PAGE = 500  # rows per request; zone geometry is large, so keep the pages small

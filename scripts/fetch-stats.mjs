@@ -85,6 +85,10 @@ const METROS = [
   { key: 'vaal', name: 'The Vaal', slug: 'vaal' },
   { key: 'paarl', name: 'Paarl', slug: 'paarl' },
   { key: 'madibeng', name: 'Brits & Hartbeespoort', slug: 'brits-hartbeespoort' },
+  { key: 'newcastle', name: 'Newcastle', slug: 'newcastle' },
+  { key: 'welkom', name: 'Welkom', slug: 'welkom' },
+  { key: 'klerksdorp', name: 'Klerksdorp', slug: 'klerksdorp' },
+  { key: 'richards_bay', name: 'Richards Bay & Empangeni', slug: 'richards-bay-empangeni' },
   { key: 'thohoyandou', name: 'Thohoyandou', slug: 'thohoyandou' },
 ];
 

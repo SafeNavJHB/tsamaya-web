@@ -655,6 +655,106 @@ export const metros = [
     ],
   },
   {
+    key: 'newcastle',
+    slug: 'newcastle',
+    name: 'Newcastle',
+    region: 'KwaZulu-Natal',
+    blurb:
+      'Driving routes around Newcastle and the whole municipality, covering the N11 from the Dannhauser side to Volksrust, Allen Street, Memel Road and the R34.',
+    intro:
+      'Newcastle was added in December 2026. Coverage is the whole Newcastle municipality: the town and its suburbs, Madadeni, Osizweni and Blaauwbosch, Kilbarchan, Ingogo and Charlestown. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The N11 is rated stretch by stretch. South of the town it carries a higher rating than it does through the town and north to Ingogo.',
+      'The N11 between Ingogo and Volksrust, over the pass, is marked for caution. In 2023 trucks were burnt and cars were stoned there during protests.',
+      'Memel Road is a checked road with no risk penalty. Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the N11 to Volksrust covered?',
+        a: `Yes. The Newcastle map covers the N11 as far as the municipality reaches near Volksrust, and beyond that it carries ${ROUTE_RATING}.`,
+      },
+      {
+        q: 'Is the drive from Newcastle to the N3 covered?',
+        a: `The N11 south carries ${ROUTE_RATING} outside the municipality, and so does the N3. Smaller roads between the two have no rating.`,
+      },
+    ],
+  },
+  {
+    key: 'welkom',
+    slug: 'welkom',
+    name: 'Welkom',
+    region: 'Free State',
+    blurb:
+      'Driving routes around Welkom, Virginia, Odendaalsrus, Allanridge, Hennenman and Ventersburg, covering the N1 past Ventersburg, the R30, the R70, the R73 and Stateway.',
+    intro:
+      'Welkom was added in December 2026. Coverage is the whole Matjhabeng municipality: Welkom, Thabong and Bronville, Odendaalsrus and Allanridge, Virginia, Hennenman, and Ventersburg on the N1. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The N1 past Ventersburg is rated in stretches. The part around the town is marked for caution, and the open road towards Winburg carries no risk penalty.',
+      'Stateway and Athea Road are rated higher after 17:30 than by day.',
+      'Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the N1 between Johannesburg and Bloemfontein covered?',
+        a: `Yes. The Vaal, Welkom and Bloemfontein maps each cover part of it, and the open road between them carries ${ROUTE_RATING}.`,
+      },
+      {
+        q: 'Does Tsamaya cover Virginia and Odendaalsrus?',
+        a: 'Yes. Coverage is the whole municipality, so Virginia, Odendaalsrus, Allanridge, Hennenman and Ventersburg are all on the Welkom map.',
+      },
+    ],
+  },
+  {
+    key: 'klerksdorp',
+    slug: 'klerksdorp',
+    name: 'Klerksdorp',
+    region: 'North West',
+    blurb:
+      'Driving routes around Klerksdorp, Orkney, Stilfontein and Hartbeesfontein, covering the N12, the R30, the R502 and the R503.',
+    intro:
+      'Klerksdorp was added in December 2026. Coverage is the whole City of Matlosana: Klerksdorp and Jouberton, Orkney and Kanana, Stilfontein and Khuma, and Hartbeesfontein. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The N12 west of Klerksdorp carries no risk penalty for most of its length. The part past Stilfontein is marked for caution.',
+      'The R502 past the mines and the northern part of O.R. Tambo Street are rated higher after 17:30 than by day.',
+      'Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the N12 to Potchefstroom covered?',
+        a: `Partly. The N12 is rated as far as the edge of the municipality, and beyond it carries ${ROUTE_RATING}. Potchefstroom itself is not mapped yet.`,
+      },
+      {
+        q: 'Does Tsamaya cover Orkney and Stilfontein?',
+        a: 'Yes. Both are on the Klerksdorp map, with the roads that join them.',
+      },
+    ],
+  },
+  {
+    key: 'richards_bay',
+    slug: 'richards-bay-empangeni',
+    name: 'Richards Bay & Empangeni',
+    region: 'KwaZulu-Natal',
+    blurb:
+      'Driving routes around Richards Bay and Empangeni, covering the N2, the John Ross Highway, the R34 and the R102.',
+    intro:
+      'Richards Bay and Empangeni were added in December 2026 as one map. Coverage is the whole City of uMhlathuze: the port and its suburbs, Empangeni, Esikhawini, Ngwelezane, Nseleni and Felixton. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The N2 is rated in stretches. The part past Empangeni is marked for caution, and so are about 5 km near Mtunzini, where a truck was shot at in 2024.',
+      'The John Ross Highway between the two towns is marked for caution at every hour. The R34 through the centre of Empangeni is a step higher.',
+      'Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the N2 from Durban to Richards Bay covered?',
+        a: `Yes. Durban has its own map, the N2 in between carries ${ROUTE_RATING}, and the Richards Bay map takes over near Mtunzini.`,
+      },
+      {
+        q: 'Is the road to Hluhluwe and St Lucia covered?',
+        a: `The N2 north carries ${ROUTE_RATING}. The smaller roads to the coast and into the parks have no rating.`,
+      },
+    ],
+  },
+  {
     key: 'thohoyandou',
     slug: 'thohoyandou',
     name: 'Thohoyandou',

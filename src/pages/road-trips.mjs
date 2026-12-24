@@ -75,7 +75,7 @@ const places = (keys) => keys.map((k) => {
 }).join(', ');
 const ROADS = [
   ['Gauteng to Durban', 'N3', ['johannesburg', 'ekurhuleni', 'pietermaritzburg', 'durban']],
-  ['Gauteng to Cape Town', 'N1', ['johannesburg', 'vaal', 'bloemfontein', 'beaufort_west', 'paarl', 'cape_town']],
+  ['Gauteng to Cape Town', 'N1', ['johannesburg', 'vaal', 'welkom', 'bloemfontein', 'beaufort_west', 'paarl', 'cape_town']],
   ['Cape Town along the coast to the Eastern Cape', 'N2', ['cape_town', 'mossel_bay', 'george', 'gqeberha', 'east_london', 'mthatha']],
   ['Gauteng to the Kruger National Park', 'N4 and N12', ['pretoria', 'emalahleni', 'kruger']],
   ['Gauteng to Limpopo', 'N1', ['pretoria', 'polokwane', 'thohoyandou']],

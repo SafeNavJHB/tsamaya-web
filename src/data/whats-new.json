@@ -15,6 +15,24 @@
   ],
   "releases": [
     {
+      "version": "2026-12-24.146",
+      "date": "24 December 2026",
+      "items": [
+        {
+          "icon": "map-outline",
+          "title": "Newcastle, Welkom, Klerksdorp and Richards Bay",
+          "body": "Tsamaya now rates four more places: Newcastle, Welkom with Virginia and Odendaalsrus, Klerksdorp with Orkney and Stilfontein, and Richards Bay with Empangeni.",
+          "category": "feature"
+        },
+        {
+          "icon": "shield-checkmark-outline",
+          "title": "Ratings checked again for driving risk",
+          "body": "We reviewed more than 100 roads and areas on crime against drivers. The N3 between Barry Marais Road and Villiers now has a high-risk rating after dark, and some roads and areas got a milder one.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-24.145",
       "date": "24 December 2026",
       "items": [
