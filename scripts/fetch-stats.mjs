@@ -85,6 +85,7 @@ const METROS = [
   { key: 'vaal', name: 'The Vaal', slug: 'vaal' },
   { key: 'paarl', name: 'Paarl', slug: 'paarl' },
   { key: 'madibeng', name: 'Brits & Hartbeespoort', slug: 'brits-hartbeespoort' },
+  { key: 'thohoyandou', name: 'Thohoyandou', slug: 'thohoyandou' },
 ];
 
 const BANDS = ['red', 'orange', 'yellow', 'none'];

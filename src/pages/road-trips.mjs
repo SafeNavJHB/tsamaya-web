@@ -78,7 +78,7 @@ const ROADS = [
   ['Gauteng to Cape Town', 'N1', ['johannesburg', 'vaal', 'bloemfontein', 'beaufort_west', 'paarl', 'cape_town']],
   ['Cape Town along the coast to the Eastern Cape', 'N2', ['cape_town', 'mossel_bay', 'george', 'gqeberha', 'east_london', 'mthatha']],
   ['Gauteng to the Kruger National Park', 'N4 and N12', ['pretoria', 'emalahleni', 'kruger']],
-  ['Gauteng to Limpopo', 'N1', ['pretoria', 'polokwane']],
+  ['Gauteng to Limpopo', 'N1', ['pretoria', 'polokwane', 'thohoyandou']],
   ['Gauteng to Sun City and Pilanesberg', 'N4', ['pretoria', 'madibeng', 'rustenburg', 'pilanesberg']],
 ];
 

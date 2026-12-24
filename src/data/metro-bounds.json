@@ -351,6 +351,20 @@
         22.58,
         -32.36
       ]
+    },
+    {
+      "key": "thohoyandou",
+      "name": "Thohoyandou",
+      "bbox": {
+        "lngMin": 30.16,
+        "lngMax": 31.01,
+        "latMin": -23.1,
+        "latMax": -22.47
+      },
+      "center": [
+        30.46,
+        -22.97
+      ]
     }
   ]
 }

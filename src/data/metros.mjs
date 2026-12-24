@@ -654,6 +654,31 @@ export const metros = [
       },
     ],
   },
+  {
+    key: 'thohoyandou',
+    slug: 'thohoyandou',
+    name: 'Thohoyandou',
+    region: 'Limpopo',
+    blurb:
+      'Driving routes around Thohoyandou and the villages of Thulamela, covering the R524 through the town and towards the Punda Maria gate of the Kruger National Park, and the R523.',
+    intro:
+      'Thohoyandou was added in December 2026 and is the second Limpopo town on the map, after Polokwane. Coverage is the Thulamela municipality: Thohoyandou itself, Sibasa, Shayandima and Makwarela, Tshilamba in the north, and the villages around them. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The R524 is the main road east and west, and it is rated stretch by stretch. The part through Thohoyandou is rated higher at night than by day.',
+      'The R523 over Thathe Vondo is a checked road with no risk penalty. The rest of the R523 is marked for caution.',
+      'Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the road to the Punda Maria gate covered?',
+        a: 'Most of it. The R524 is rated through Thohoyandou and for about 23 km towards the park, and the Kruger map rates the last 27 km to the gate. About 11 km between the two has no rating yet.',
+      },
+      {
+        q: 'Is the drive from Polokwane covered?',
+        a: `Most of it. Polokwane has its own map, the N1 north to Makhado carries ${ROUTE_RATING}, and the R524 is rated from about 8 km before Thohoyandou. The rest of the R524 back to Makhado has no road rating yet.`,
+      },
+    ],
+  },
 ];
 
 // Look up the editorial entry for a metro key from stats.json.

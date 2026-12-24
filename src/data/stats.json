@@ -1,39 +1,39 @@
 {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-24",
   "generatedFrom": "uthvorhglqysehayyxzy",
   "totals": {
-    "metros": 25,
-    "zones": 7313,
-    "corridors": 9185,
-    "corridorsSafe": 2952,
-    "corridorsDanger": 6228,
-    "corridorsBlocked": 5,
+    "metros": 26,
+    "zones": 7598,
+    "corridors": 9216,
+    "corridorsSafe": 2957,
+    "corridorsDanger": 6257,
+    "corridorsBlocked": 2,
     "riskBands": 3
   },
   "bands": {
-    "yellow": 709,
-    "none": 470,
-    "orange": 3403,
-    "red": 2731
+    "none": 471,
+    "yellow": 918,
+    "red": 2731,
+    "orange": 3478
   },
   "byTime": {
     "day": {
-      "yellow": 2945,
-      "orange": 2245,
-      "none": 647,
-      "red": 1476
+      "red": 1476,
+      "none": 628,
+      "orange": 2246,
+      "yellow": 3248
     },
     "evening": {
-      "none": 584,
+      "orange": 2442,
+      "yellow": 2849,
       "red": 1732,
-      "orange": 2441,
-      "yellow": 2556
+      "none": 575
     },
     "night": {
-      "yellow": 709,
-      "none": 470,
-      "red": 2731,
-      "orange": 3403
+      "orange": 3478,
+      "none": 471,
+      "yellow": 918,
+      "red": 2731
     }
   },
   "metros": [
@@ -42,31 +42,31 @@
       "name": "Johannesburg",
       "slug": "johannesburg",
       "zones": 788,
-      "corridors": 4010,
+      "corridors": 4014,
       "bands": {
         "red": 323,
-        "yellow": 87,
         "none": 6,
+        "yellow": 87,
         "orange": 372
       },
       "byTime": {
         "day": {
           "red": 291,
           "orange": 257,
-          "yellow": 234,
-          "none": 6
+          "none": 6,
+          "yellow": 234
         },
         "evening": {
-          "red": 311,
+          "yellow": 227,
           "none": 6,
-          "orange": 244,
-          "yellow": 227
+          "red": 311,
+          "orange": 244
         },
         "night": {
-          "yellow": 87,
-          "none": 6,
           "red": 323,
-          "orange": 372
+          "orange": 372,
+          "yellow": 87,
+          "none": 6
         }
       }
     },
@@ -75,31 +75,31 @@
       "name": "Cape Town",
       "slug": "cape-town",
       "zones": 907,
-      "corridors": 1774,
+      "corridors": 1773,
       "bands": {
         "orange": 500,
-        "yellow": 40,
         "none": 43,
-        "red": 324
+        "red": 324,
+        "yellow": 40
       },
       "byTime": {
         "day": {
+          "yellow": 276,
           "red": 269,
           "none": 44,
-          "orange": 318,
-          "yellow": 276
+          "orange": 318
         },
         "evening": {
-          "none": 43,
-          "red": 293,
           "orange": 355,
-          "yellow": 216
+          "red": 293,
+          "yellow": 216,
+          "none": 43
         },
         "night": {
           "red": 324,
           "orange": 500,
-          "none": 43,
-          "yellow": 40
+          "yellow": 40,
+          "none": 43
         }
       }
     },
@@ -108,31 +108,31 @@
       "name": "Pretoria",
       "slug": "pretoria",
       "zones": 616,
-      "corridors": 920,
+      "corridors": 921,
       "bands": {
-        "orange": 181,
         "none": 58,
-        "red": 268,
-        "yellow": 109
+        "orange": 181,
+        "yellow": 109,
+        "red": 268
       },
       "byTime": {
         "day": {
           "orange": 167,
-          "yellow": 214,
           "none": 58,
+          "yellow": 214,
           "red": 177
         },
         "evening": {
           "red": 188,
           "orange": 160,
-          "yellow": 210,
-          "none": 58
+          "none": 58,
+          "yellow": 210
         },
         "night": {
-          "red": 268,
-          "orange": 181,
           "none": 58,
-          "yellow": 109
+          "red": 268,
+          "yellow": 109,
+          "orange": 181
         }
       }
     },
@@ -143,27 +143,27 @@
       "zones": 728,
       "corridors": 0,
       "bands": {
-        "orange": 181,
         "red": 455,
-        "yellow": 70,
-        "none": 22
+        "none": 22,
+        "orange": 181,
+        "yellow": 70
       },
       "byTime": {
         "day": {
-          "orange": 262,
           "red": 284,
+          "orange": 262,
           "none": 23,
           "yellow": 159
         },
         "evening": {
+          "none": 22,
           "yellow": 110,
           "red": 318,
-          "none": 22,
           "orange": 278
         },
         "night": {
-          "orange": 181,
           "red": 455,
+          "orange": 181,
           "yellow": 70,
           "none": 22
         }
@@ -174,31 +174,31 @@
       "name": "West Rand",
       "slug": "west-rand",
       "zones": 245,
-      "corridors": 159,
+      "corridors": 161,
       "bands": {
-        "yellow": 23,
-        "red": 92,
+        "orange": 81,
         "none": 49,
-        "orange": 81
+        "red": 92,
+        "yellow": 23
       },
       "byTime": {
         "day": {
-          "yellow": 90,
           "orange": 72,
           "red": 34,
-          "none": 49
+          "none": 49,
+          "yellow": 90
         },
         "evening": {
-          "yellow": 74,
-          "none": 49,
+          "red": 41,
           "orange": 81,
-          "red": 41
+          "none": 49,
+          "yellow": 74
         },
         "night": {
-          "red": 92,
-          "yellow": 23,
           "orange": 81,
-          "none": 49
+          "none": 49,
+          "yellow": 23,
+          "red": 92
         }
       }
     },
@@ -209,29 +209,29 @@
       "zones": 62,
       "corridors": 54,
       "bands": {
-        "yellow": 2,
         "red": 49,
+        "orange": 8,
         "none": 3,
-        "orange": 8
+        "yellow": 2
       },
       "byTime": {
         "day": {
-          "yellow": 8,
-          "orange": 23,
-          "red": 28,
-          "none": 3
-        },
-        "evening": {
           "none": 3,
           "orange": 23,
           "yellow": 8,
           "red": 28
         },
+        "evening": {
+          "orange": 23,
+          "none": 3,
+          "red": 28,
+          "yellow": 8
+        },
         "night": {
-          "red": 49,
-          "yellow": 2,
           "orange": 8,
-          "none": 3
+          "yellow": 2,
+          "none": 3,
+          "red": 49
         }
       }
     },
@@ -242,27 +242,27 @@
       "zones": 32,
       "corridors": 52,
       "bands": {
-        "orange": 6,
-        "yellow": 4,
+        "red": 22,
         "none": 0,
-        "red": 22
+        "orange": 6,
+        "yellow": 4
       },
       "byTime": {
         "day": {
-          "orange": 11,
           "yellow": 6,
           "red": 12,
-          "none": 3
+          "none": 3,
+          "orange": 11
         },
         "evening": {
           "none": 2,
           "red": 13,
-          "orange": 14,
-          "yellow": 3
+          "yellow": 3,
+          "orange": 14
         },
         "night": {
-          "red": 22,
           "orange": 6,
+          "red": 22,
           "none": 0,
           "yellow": 4
         }
@@ -275,10 +275,10 @@
       "zones": 125,
       "corridors": 67,
       "bands": {
-        "orange": 44,
-        "yellow": 26,
         "none": 3,
-        "red": 52
+        "red": 52,
+        "orange": 44,
+        "yellow": 26
       },
       "byTime": {
         "day": {
@@ -288,14 +288,14 @@
           "orange": 25
         },
         "evening": {
-          "yellow": 45,
           "orange": 33,
+          "none": 3,
           "red": 44,
-          "none": 3
+          "yellow": 45
         },
         "night": {
-          "orange": 44,
           "red": 52,
+          "orange": 44,
           "none": 3,
           "yellow": 26
         }
@@ -308,29 +308,29 @@
       "zones": 43,
       "corridors": 5,
       "bands": {
-        "yellow": 0,
-        "red": 17,
         "orange": 10,
-        "none": 16
+        "red": 17,
+        "none": 16,
+        "yellow": 0
       },
       "byTime": {
         "day": {
-          "orange": 17,
+          "yellow": 5,
           "red": 5,
           "none": 16,
-          "yellow": 5
+          "orange": 17
         },
         "evening": {
-          "orange": 16,
           "none": 16,
+          "yellow": 2,
           "red": 9,
-          "yellow": 2
+          "orange": 16
         },
         "night": {
           "orange": 10,
           "none": 16,
-          "yellow": 0,
-          "red": 17
+          "red": 17,
+          "yellow": 0
         }
       }
     },
@@ -341,29 +341,29 @@
       "zones": 54,
       "corridors": 39,
       "bands": {
+        "none": 9,
         "red": 16,
         "yellow": 17,
-        "orange": 12,
-        "none": 9
+        "orange": 12
       },
       "byTime": {
         "day": {
           "orange": 15,
+          "none": 12,
           "yellow": 17,
-          "red": 10,
-          "none": 12
+          "red": 10
         },
         "evening": {
           "none": 12,
+          "red": 12,
           "orange": 14,
-          "yellow": 16,
-          "red": 12
+          "yellow": 16
         },
         "night": {
-          "red": 16,
-          "yellow": 17,
+          "none": 9,
           "orange": 12,
-          "none": 9
+          "yellow": 17,
+          "red": 16
         }
       }
     },
@@ -374,29 +374,29 @@
       "zones": 791,
       "corridors": 426,
       "bands": {
-        "orange": 246,
-        "yellow": 16,
         "none": 65,
-        "red": 464
+        "red": 464,
+        "orange": 246,
+        "yellow": 16
       },
       "byTime": {
         "day": {
+          "none": 70,
           "red": 210,
           "orange": 352,
-          "none": 70,
           "yellow": 159
         },
         "evening": {
-          "orange": 336,
-          "yellow": 119,
+          "red": 268,
           "none": 68,
-          "red": 268
+          "orange": 336,
+          "yellow": 119
         },
         "night": {
-          "red": 464,
+          "orange": 246,
           "yellow": 16,
-          "none": 65,
-          "orange": 246
+          "red": 464,
+          "none": 65
         }
       }
     },
@@ -405,31 +405,31 @@
       "name": "Gqeberha",
       "slug": "gqeberha",
       "zones": 254,
-      "corridors": 177,
+      "corridors": 178,
       "bands": {
-        "yellow": 8,
         "red": 100,
         "none": 6,
-        "orange": 140
+        "orange": 140,
+        "yellow": 8
       },
       "byTime": {
         "day": {
-          "yellow": 119,
-          "orange": 100,
           "red": 29,
+          "orange": 100,
+          "yellow": 119,
           "none": 6
         },
         "evening": {
-          "none": 6,
-          "yellow": 93,
           "orange": 89,
-          "red": 66
+          "red": 66,
+          "yellow": 93,
+          "none": 6
         },
         "night": {
-          "red": 100,
+          "orange": 140,
           "yellow": 8,
           "none": 6,
-          "orange": 140
+          "red": 100
         }
       }
     },
@@ -440,27 +440,27 @@
       "zones": 445,
       "corridors": 169,
       "bands": {
-        "yellow": 88,
-        "red": 102,
         "orange": 232,
+        "red": 102,
+        "yellow": 88,
         "none": 23
       },
       "byTime": {
         "day": {
-          "yellow": 172,
-          "red": 11,
+          "yellow": 192,
           "orange": 195,
-          "none": 67
+          "none": 47,
+          "red": 11
         },
         "evening": {
           "red": 26,
-          "yellow": 128,
-          "none": 47,
-          "orange": 244
+          "yellow": 138,
+          "orange": 244,
+          "none": 37
         },
         "night": {
-          "yellow": 88,
           "red": 102,
+          "yellow": 88,
           "orange": 232,
           "none": 23
         }
@@ -473,23 +473,23 @@
       "zones": 174,
       "corridors": 152,
       "bands": {
-        "orange": 90,
-        "yellow": 26,
+        "red": 50,
         "none": 8,
-        "red": 50
+        "orange": 90,
+        "yellow": 26
       },
       "byTime": {
         "day": {
-          "red": 9,
+          "orange": 49,
           "none": 30,
-          "yellow": 86,
-          "orange": 49
+          "red": 9,
+          "yellow": 86
         },
         "evening": {
-          "yellow": 48,
-          "red": 14,
+          "none": 25,
           "orange": 87,
-          "none": 25
+          "red": 14,
+          "yellow": 48
         },
         "night": {
           "red": 50,
@@ -506,29 +506,29 @@
       "zones": 182,
       "corridors": 121,
       "bands": {
-        "red": 65,
-        "orange": 74,
         "none": 8,
-        "yellow": 35
+        "red": 65,
+        "yellow": 35,
+        "orange": 74
       },
       "byTime": {
         "day": {
-          "yellow": 88,
-          "orange": 55,
           "none": 26,
-          "red": 13
+          "orange": 55,
+          "red": 13,
+          "yellow": 88
         },
         "evening": {
-          "red": 19,
           "orange": 59,
           "yellow": 87,
-          "none": 17
+          "none": 17,
+          "red": 19
         },
         "night": {
-          "orange": 74,
+          "red": 65,
           "none": 8,
-          "yellow": 35,
-          "red": 65
+          "orange": 74,
+          "yellow": 35
         }
       }
     },
@@ -539,29 +539,29 @@
       "zones": 154,
       "corridors": 89,
       "bands": {
-        "orange": 84,
-        "yellow": 19,
+        "none": 10,
         "red": 41,
-        "none": 10
+        "orange": 84,
+        "yellow": 19
       },
       "byTime": {
         "day": {
+          "none": 17,
           "orange": 41,
-          "red": 7,
           "yellow": 89,
-          "none": 17
+          "red": 7
         },
         "evening": {
           "orange": 50,
-          "yellow": 71,
+          "none": 16,
           "red": 17,
-          "none": 16
+          "yellow": 71
         },
         "night": {
-          "red": 41,
-          "yellow": 19,
           "orange": 84,
-          "none": 10
+          "yellow": 19,
+          "none": 10,
+          "red": 41
         }
       }
     },
@@ -573,28 +573,28 @@
       "corridors": 87,
       "bands": {
         "red": 19,
-        "yellow": 75,
+        "orange": 215,
         "none": 3,
-        "orange": 215
+        "yellow": 75
       },
       "byTime": {
         "day": {
-          "red": 1,
-          "yellow": 209,
           "orange": 35,
-          "none": 67
+          "red": 1,
+          "none": 67,
+          "yellow": 209
         },
         "evening": {
           "none": 51,
           "red": 1,
-          "yellow": 168,
-          "orange": 92
+          "orange": 92,
+          "yellow": 168
         },
         "night": {
-          "red": 19,
-          "yellow": 75,
+          "none": 3,
           "orange": 215,
-          "none": 3
+          "yellow": 75,
+          "red": 19
         }
       }
     },
@@ -605,29 +605,29 @@
       "zones": 392,
       "corridors": 205,
       "bands": {
-        "yellow": 15,
-        "orange": 281,
         "red": 89,
-        "none": 7
+        "none": 7,
+        "orange": 281,
+        "yellow": 15
       },
       "byTime": {
         "day": {
-          "orange": 92,
           "none": 12,
-          "red": 14,
-          "yellow": 274
+          "orange": 92,
+          "yellow": 274,
+          "red": 14
         },
         "evening": {
-          "yellow": 272,
-          "none": 7,
+          "red": 23,
           "orange": 90,
-          "red": 23
+          "none": 7,
+          "yellow": 272
         },
         "night": {
           "red": 89,
+          "yellow": 15,
           "orange": 281,
-          "none": 7,
-          "yellow": 15
+          "none": 7
         }
       }
     },
@@ -638,28 +638,28 @@
       "zones": 56,
       "corridors": 72,
       "bands": {
-        "yellow": 14,
         "orange": 29,
+        "none": 9,
         "red": 4,
-        "none": 9
+        "yellow": 14
       },
       "byTime": {
         "day": {
           "red": 0,
+          "none": 12,
           "orange": 8,
-          "yellow": 36,
-          "none": 12
+          "yellow": 36
         },
         "evening": {
           "red": 0,
+          "none": 10,
           "orange": 10,
-          "yellow": 36,
-          "none": 10
+          "yellow": 36
         },
         "night": {
-          "orange": 29,
           "red": 4,
           "yellow": 14,
+          "orange": 29,
           "none": 9
         }
       }
@@ -671,29 +671,29 @@
       "zones": 20,
       "corridors": 13,
       "bands": {
+        "red": 4,
         "yellow": 0,
         "orange": 14,
-        "red": 4,
         "none": 2
       },
       "byTime": {
         "day": {
           "yellow": 14,
-          "none": 2,
           "orange": 4,
+          "none": 2,
           "red": 0
         },
         "evening": {
-          "yellow": 14,
-          "orange": 3,
           "none": 2,
-          "red": 1
+          "orange": 3,
+          "red": 1,
+          "yellow": 14
         },
         "night": {
           "yellow": 0,
-          "red": 4,
+          "none": 2,
           "orange": 14,
-          "none": 2
+          "red": 4
         }
       }
     },
@@ -704,28 +704,28 @@
       "zones": 529,
       "corridors": 14,
       "bands": {
+        "red": 71,
         "orange": 446,
         "yellow": 7,
-        "red": 71,
         "none": 5
       },
       "byTime": {
         "day": {
-          "none": 6,
-          "orange": 76,
           "yellow": 447,
-          "red": 0
+          "red": 0,
+          "none": 6,
+          "orange": 76
         },
         "evening": {
-          "orange": 88,
           "red": 6,
-          "yellow": 429,
-          "none": 6
+          "none": 6,
+          "orange": 88,
+          "yellow": 429
         },
         "night": {
           "red": 71,
-          "orange": 446,
           "none": 5,
+          "orange": 446,
           "yellow": 7
         }
       }
@@ -737,29 +737,29 @@
       "zones": 20,
       "corridors": 18,
       "bands": {
-        "orange": 16,
-        "yellow": 0,
         "red": 3,
-        "none": 1
+        "none": 1,
+        "yellow": 0,
+        "orange": 16
       },
       "byTime": {
         "day": {
-          "orange": 3,
+          "none": 1,
           "red": 0,
           "yellow": 16,
-          "none": 1
+          "orange": 3
         },
         "evening": {
           "orange": 7,
-          "yellow": 12,
+          "none": 1,
           "red": 0,
-          "none": 1
+          "yellow": 12
         },
         "night": {
           "none": 1,
+          "orange": 16,
           "yellow": 0,
-          "red": 3,
-          "orange": 16
+          "red": 3
         }
       }
     },
@@ -770,28 +770,28 @@
       "zones": 239,
       "corridors": 62,
       "bands": {
-        "orange": 87,
-        "yellow": 3,
         "red": 60,
-        "none": 89
+        "none": 89,
+        "orange": 87,
+        "yellow": 3
       },
       "byTime": {
         "day": {
-          "red": 17,
-          "orange": 44,
-          "none": 89,
-          "yellow": 89
-        },
-        "evening": {
           "yellow": 89,
           "red": 17,
-          "orange": 44,
-          "none": 89
+          "none": 89,
+          "orange": 44
+        },
+        "evening": {
+          "red": 17,
+          "none": 89,
+          "yellow": 89,
+          "orange": 44
         },
         "night": {
-          "none": 89,
           "red": 60,
           "orange": 87,
+          "none": 89,
           "yellow": 3
         }
       }
@@ -805,27 +805,27 @@
       "bands": {
         "orange": 27,
         "yellow": 2,
-        "red": 20,
-        "none": 4
+        "none": 4,
+        "red": 20
       },
       "byTime": {
         "day": {
-          "red": 10,
-          "yellow": 29,
           "none": 4,
-          "orange": 10
+          "orange": 10,
+          "yellow": 29,
+          "red": 10
         },
         "evening": {
-          "yellow": 29,
-          "orange": 10,
           "red": 10,
-          "none": 4
+          "orange": 10,
+          "none": 4,
+          "yellow": 29
         },
         "night": {
-          "orange": 27,
-          "none": 4,
           "yellow": 2,
-          "red": 20
+          "none": 4,
+          "red": 20,
+          "orange": 27
         }
       }
     },
@@ -836,29 +836,62 @@
       "zones": 92,
       "corridors": 25,
       "bands": {
-        "red": 21,
-        "yellow": 23,
+        "orange": 27,
         "none": 21,
-        "orange": 27
+        "red": 21,
+        "yellow": 23
       },
       "byTime": {
         "day": {
-          "yellow": 50,
           "none": 21,
           "orange": 14,
-          "red": 7
+          "red": 7,
+          "yellow": 50
         },
         "evening": {
           "red": 7,
-          "yellow": 50,
           "orange": 14,
-          "none": 21
+          "none": 21,
+          "yellow": 50
         },
         "night": {
+          "none": 21,
           "red": 21,
-          "orange": 27,
           "yellow": 23,
-          "none": 21
+          "orange": 27
+        }
+      }
+    },
+    {
+      "key": "thohoyandou",
+      "name": "Thohoyandou",
+      "slug": "thohoyandou",
+      "zones": 285,
+      "corridors": 24,
+      "bands": {
+        "none": 1,
+        "orange": 75,
+        "red": 0,
+        "yellow": 209
+      },
+      "byTime": {
+        "day": {
+          "orange": 1,
+          "yellow": 283,
+          "none": 1,
+          "red": 0
+        },
+        "evening": {
+          "red": 0,
+          "orange": 1,
+          "none": 1,
+          "yellow": 283
+        },
+        "night": {
+          "orange": 75,
+          "yellow": 209,
+          "red": 0,
+          "none": 1
         }
       }
     }
