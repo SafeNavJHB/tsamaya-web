@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { stats } from '../../site.config.mjs';
+import { stats, timeTag } from '../../site.config.mjs';
 import { metros } from '../data/metros.mjs';
 import { F } from '../faqs.mjs';
 import { sec } from '../kit.mjs';
@@ -28,7 +28,7 @@ const what = sec({
   lead: 'Off-ramps, intersections and stretches of road where hijackings and smash-and-grabs have been reported.',
   inner: prose(
     `<p>${data.attribution} Each hotspot is labelled by its road: Tsamaya names roads, never the neighbourhoods around them.</p>`,
-    `<p>There are ${total} on the map today, in ${rows.length} of the ${stats.totals.metros} places Tsamaya covers.</p>`,
+    `<p>There were ${total} on the list when this site last read it, on ${timeTag(data.asOf)}, in ${rows.length} of the ${stats.totals.metros} places Tsamaya covers. The app reads the list live, so it can show spots that are not counted here.</p>`,
   ),
 });
 

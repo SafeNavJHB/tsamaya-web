@@ -16,7 +16,8 @@
 //    areas: coverage, never risk.
 //
 // Everything that changes over the story is a uniform set by apply(state, x);
-// the chapter clock and the camera live in chapters.js.
+// the scroll clock and the camera live in the page's script (how.js). "Chapter"
+// below means a part of the story the first home page told, until 2026-12-23.
 //
 // FIGURES. Metro points and rated areas are read from the chapter 3 SVG in the
 // page (#sa-dots, written by the build from stats.json), and the country from
@@ -198,7 +199,7 @@ export function buildCity(engine, { tier, small }) {
     } else { tgt[i * 3] = P.pos[i * 3]; tgt[i * 3 + 1] = P.pos[i * 3 + 1]; tgt[i * 3 + 2] = P.pos[i * 3 + 2]; }
   }
   // every fifth coast point (Lesotho's outline included; a few pixels apart on
-  // screen), where the morph puts it: chapters.js fits the country beside the
+  // screen), where the morph puts it: that home page fitted the country beside the
   // chapter 3 text on wide screens
   const coast = [];
   sa.forEach((p, i) => { if (p[2] === 2 && i % 5 === 0) { const w = saW(p[0], p[1]); coast.push(new T.Vector3(w[0], 0, w[1])); } });
@@ -279,7 +280,7 @@ export function buildCity(engine, { tier, small }) {
   const pillars = buildPillars(T, scn, Array.from(document.querySelectorAll('#sa-dots circle')).map((c) => ({ k: c.dataset.k, x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), z: +c.dataset.z })));
   const { metros, mTop, pH, PU, aX, aXv } = pillars;
 
-  /* --- anchors for the callouts (chapters.js projects them) --- */
+  /* --- anchors for the callouts (how.js projects them) --- */
   const anchors = {
     a: v3(CITY.A, 0.6), b: v3(CITY.B, 0.6),
     hf: fastC.getPointAt(0.64), hl: lowC.getPointAt(0.36),
@@ -308,7 +309,7 @@ export function buildCity(engine, { tier, small }) {
     pillars.theme(isL);
   }
   const fu = fastM.uniforms, lu = lowM.uniforms, gu = glowM.uniforms, bu = bandM.uniforms;
-  // s: stateAt(c) from chapters.js. x: { c (smoothed clock), dist (camera
+  // s: stateAt(c), how.js. x: { c (smoothed clock), dist (camera
   // distance), phone, spot (the hero spotlight's eased values), sw (how much of
   // the spotlight still applies) }.
   function apply(s, x) {
@@ -348,7 +349,7 @@ export function buildCity(engine, { tier, small }) {
     apply,
     // Light metros' pillars: v maps a metro's key to 0..1 (1 is emerald, a
     // little taller and wider); dim (0..1) fades the others toward 55%. Used by
-    // chapter 3's list and labels (chapters.js), and by the explore map later.
+    // chapter 3's list and labels (that home page).
     highlight(v, dim) {
       metros.forEach((m, i) => { const h = v[m.k] || 0; aXv[i * 2] = h; aXv[i * 2 + 1] = 1 - 0.45 * dim * (1 - h); });
       aX.needsUpdate = true;

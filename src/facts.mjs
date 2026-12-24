@@ -14,6 +14,37 @@
 // dashes, straight quotes.
 import { stats, fmt } from '../site.config.mjs';
 
+// THE OPEN ROAD, written once. The national routes and the main regional routes have
+// been rated between the metros since 2026-11-03 (docs/N_ROAD_EVIDENCE_REGISTER.md in
+// the app repo, "Applied live": N1 to N12, N14, N17, N18 and 31 R routes, about
+// 17 100 km), while two pages and eight metro FAQs still said that ground was blank.
+// Say "most": a few pieces have no row (the N12 through Meiringspoort), and inside a
+// metro the metro's own ratings apply. Never imply that every R road is covered.
+export const OPEN_ROAD = {
+  outside: 'Outside the rated places, the main national and regional routes carry ratings of their own. Everywhere else Tsamaya is an ordinary map and navigator with no risk data.',
+  rated: 'Most of the national routes and the main regional routes are rated between the cities too, from police figures for crime against motorists in the precincts each road crosses.',
+  rest: 'Smaller roads between the rated places have no rating, and a blank map means no data, not no risk.',
+};
+// For one named road: "the N1 between them carries ${ROUTE_RATING}." Only for a road
+// that has route rows end to end between the two places.
+export const ROUTE_RATING = 'Tsamaya\'s route rating, which rates a road by the police precincts it crosses';
+
+// LIVE NOTICES FROM DRIVERS, written once: the home grid, the FAQ, the closures page,
+// the Waze page, the visitor guide and the technical page all said "police and
+// roadblock, for an hour" for a month after the app went to nine kinds (What's New,
+// 23 November 2026). Source: NOTICE_RULES in the app repo's src/lib/liveIncidents.ts
+// (kinds, ttlMin, capMin, review). `npm run check:facts` compares the kinds and the
+// lifetimes. Always say that a notice never changes a route or a rating.
+export const NOTICES = {
+  kinds: ['police', 'roadblock', 'crash', 'hazard', 'pothole', 'robot out', 'hijacking', 'smash and grab', 'spiking'],
+  list: 'police, a roadblock, a crash, a hazard, a pothole, a robot that is out, a hijacking, a smash-and-grab or spiking',
+  // minutes from the last report, for check:facts; the sentence below says them in words
+  minutes: { usual: 60, 'robot out': 180, pothole: 5760 },
+  life: 'Most last an hour, a robot out three hours and a pothole four days, and each new report keeps a notice up for a while longer.',
+  only: 'These are notices only: they never change your route or the risk ratings.',
+  review: 'Roadblock, hijacking, smash-and-grab and spiking reports also go to the review team.',
+};
+
 export const FEATURES = [
   // getSafeRoute + withOrderedOptions (src/services/routing.ts)
   ['Three options', 'Fastest, Balanced and Lower-risk, each with an A to E grade.'],
@@ -29,14 +60,14 @@ export const FEATURES = [
   // Guardian shield became an SOS button whose menu holds Guardian
   // (src/carplay/sosFlow.ts; Call 112 from the car screen from build 29).
   // Both public builds are 1.8 or later since 2026-10 (the App Store
-  // and Google Play production both serve 1.12.0), so the pre-1.8 caveat is gone. The text opens ready to send; the driver sends it. The
+  // and Google Play production both serve 1.13.0), so the pre-1.8 caveat is gone. The text opens ready to send; the driver sends it. The
   // link updates while the drive screen is open, then shows the last position
   // until it expires after 24 hours.
   ['SOS', 'One button on the phone\'s drive screen calls 10111 or 112, or opens a text to your emergency contact, ready to send, with where you are and a link that follows you live while you drive and stays up for 24 hours.'],
   // liveTrips.ts + the tracker page (track.html)
   ['Share a trip', 'Send someone a link and they follow your drive live in any browser, down to an Arrived screen. They need no app.'],
   // src/lib/liveIncidents.ts
-  ['Driver notices', 'Police and roadblock notices from other drivers, shown for an hour and spoken when they are ahead. They never change your route.'],
+  ['Driver notices', `Other drivers' reports of ${NOTICES.list} show on the map at once and are spoken when they are ahead. ${NOTICES.life} They never change your route.`],
   // speed cameras: assets/data/speed_cameras_v1.json plus the admin camera tool;
   // report flow (ReportSheet / reportFlow) files a fixed camera or a van.
   // The list is NOT exhaustive (the file says so): never promise coverage.
@@ -65,7 +96,7 @@ export const FEATURES = [
   ['Speed', 'A speed limit readout and a gentle over-speed chime.'],
   // ReportSheet.tsx
   ['Report a corner', 'Tell us where we got it wrong, from inside the app.'],
-  ['Outside the rated places', 'An ordinary map and navigator. It just has no risk data there.'],
+  ['Outside the rated places', 'The main national and regional routes carry ratings of their own. Everywhere else it is an ordinary map and navigator, with no risk data.'],
 ];
 
 // WHAT SETS IT APART (Kyle, 2026-10-28: "it needs to stand out"). Read by the
@@ -107,16 +138,16 @@ export const SUMMARY =
 // the stores, not the day the wording was written, so move it only after looking:
 // the Play listing and the App Store.
 // `npm run check:facts` compares these with the stores and fails when it has gone
-// more than 45 days without a check. iPhone 1.12.0 is the App Store release (6
-// November 2026); Android 1.12.0 (version code 32) is the Google Play production
-// release (9 December 2026), which replaced open testing as the public build.
+// more than 45 days without a check. iPhone 1.13.0 (build 50) and Android 1.13.0
+// (version code 36) are the public releases, seen live on both stores by Kyle on 18
+// December 2026 (docs/BUILD34_RECORD.md section 6 in the app repo).
 // Android 7.0 is the floor: the bundle's minimum API level is 24.
 export const AVAILABILITY = {
-  verified: '2026-12-09',
-  androidVersion: '1.12.0',
-  iphoneVersion: '1.12.0',
-  android: 'Android: Google Play, version 1.12.0, on Android 7.0 or later, with Android Auto.',
-  iphone: 'iPhone: the App Store, version 1.12.0, on iOS 16.4 or later.',
+  verified: '2026-12-18',
+  androidVersion: '1.13.0',
+  iphoneVersion: '1.13.0',
+  android: 'Android: Google Play, version 1.13.0, on Android 7.0 or later, with Android Auto.',
+  iphone: 'iPhone: the App Store, version 1.13.0, on iOS 16.4 or later.',
 };
 
 // HOW RATINGS AND GRADES WORK: the numbers the method section of the technical page
@@ -144,7 +175,7 @@ export const LIMITS = [
   ['History, not a forecast', 'Ratings describe the past, about a year of figures at best. A new pattern shows up late. Only closures and driver reports move faster.'],
   ['After dark is an estimate', 'SAPS does not publish crime by the hour, so evening and night ratings are not measured. They are a review\'s estimate of how a place changes after dark.'],
   ['Not every rating is read by a person', 'A person sense-checks the results and looks closely at what stands out, not at each of the thousands of ratings one by one.'],
-  ['Gaps in the map', 'Most side streets have no rating of their own. Outside the rated places there is no risk data at all, and a blank map means no data, not no risk.'],
+  ['Gaps in the map', 'Most side streets have no rating of their own. Outside the rated places only the main national and regional routes have one, and a blank map means no data, not no risk.'],
   ['Not a safety promise', 'Lower risk does not mean safe. No route is guaranteed crime-free, and every driving decision stays yours.'],
 ];
 

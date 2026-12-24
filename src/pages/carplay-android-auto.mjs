@@ -66,7 +66,7 @@ export default topicPage({
   slug: 'carplay-android-auto.html',
   title: 'CarPlay and Android Auto',
   headTitle: 'Lower-risk navigation on CarPlay and Android Auto · Tsamaya',
-  description: 'What Tsamaya does on Apple CarPlay: graded route options, risk border, speed camera and hotspot pins, closure notices, voice reports and Guardian, and the same on Android Auto.',
+  description: 'What Tsamaya does on the car screen: graded route options, spoken directions, voice reports and an SOS button on Apple CarPlay and Android Auto, and a coloured risk border on CarPlay.',
   meta: 'CarPlay · Android Auto',
   h1: 'Tsamaya on your car screen.',
   lead: 'Apple CarPlay shows the same lower-risk routes, voice guidance and alerts as the phone, and so does Android Auto.',

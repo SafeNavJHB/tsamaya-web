@@ -3,14 +3,14 @@ import { F } from '../faqs.mjs';
 import { sec } from '../kit.mjs';
 import { topicPage, prose, ul, grid, table } from '../topic.mjs';
 import { BANDS_LEAD, NIGHT_PAGES } from '../night.mjs';
-import { PREMIUM_NOTE } from '../facts.mjs';
+import { PREMIUM_NOTE, OPEN_ROAD } from '../facts.mjs';
 
 // Long drives and road trips (added 2026-11-29, for the December holiday
 // campaign: docs/growth/PLAN.md, experiment E5, in the app repo). The site had
 // no page for the three things the app does for a drive between cities: the
 // road trip planner (What's New 2026-10-23), the stretches-to-watch list on a
-// drive of over 150 km (2026-10-16) and the rated stretches on the national
-// roads (2026-11-02). The slug is not seasonal on purpose: the December section
+// drive of over 150 km (2026-10-16) and the rated national and regional
+// roads (2026-11-02 and 2026-11-03). The slug is not seasonal on purpose: the December section
 // is one section, so the page is not dead in January.
 //
 // Every claim about the app is taken from a released What's New entry or from
@@ -86,10 +86,11 @@ const openRoad = sec({
   id: 'open-road',
   kick: 'Between the cities',
   title: 'What is rated on the open road, and what is not',
-  lead: `Tsamaya has ratings in ${nMetros} places, and on some stretches of the national roads between them. The rest of the open road has none.`,
+  lead: `Tsamaya has ratings in ${nMetros} places, and on the main roads between them. Smaller roads have none.`,
   inner: `${prose(
-    `<p>The N1, N2, N3, N4 and N12 carry rated stretches where there is evidence of crime against motorists, such as the N3 between the De Hoek and Wilge toll plazas, which is rated high risk after dark. Each stretch is rated on its own evidence and checked twice, and your route list names it with the time of day you will reach it.</p>`,
-    `<p>Everywhere else between the cities, the map is blank. That is not a rating either way: a blank map means no data, not no risk. Tsamaya still gives turn-by-turn directions with voice anywhere in the country.</p>`,
+    `<p>${OPEN_ROAD.rated} That rating is the same at every hour, because the police figures carry no time of day. It describes a whole precinct, not one spot on the road.</p>`,
+    `<p>On top of it, some stretches of the N1, N2, N3, N4 and N12 are rated on evidence of their own, such as the N3 between the De Hoek and Wilge toll plazas, which is rated high risk after dark. Your route list names a stretch like that with the time of day you will reach it.</p>`,
+    `<p>${OPEN_ROAD.rest} Tsamaya still gives turn-by-turn directions with voice anywhere in the country.</p>`,
   )}
     ${table({
       label: 'Rated places along the main holiday routes',
@@ -147,7 +148,7 @@ const december = sec({
 const faqs = [
   {
     q: 'Does Tsamaya work for a long drive between cities?',
-    a: `Yes. It gives turn-by-turn directions with voice anywhere in South Africa. It has risk ratings in ${nMetros} places and on some stretches of the N1, N2, N3, N4 and N12 between them. On the rest of the open road it has no ratings, and a blank map means no data, not no risk.`,
+    a: `Yes. It gives turn-by-turn directions with voice anywhere in South Africa. It has risk ratings in ${nMetros} places. ${OPEN_ROAD.rated} ${OPEN_ROAD.rest}`,
   },
   {
     q: 'How does Tsamaya rate a drive that takes all day?',

@@ -20,6 +20,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import vm from 'node:vm';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, 'dist');
@@ -142,6 +143,56 @@ if (track) {
       if (g.rules.includes('disallow:/')) fail(`robots.txt shuts ${who} out of the whole site (Disallow: /)`);
       if (g.rules.join('\n') !== groups[0].rules.join('\n')) fail(`robots.txt group for ${who} has different rules from the first group`);
     }
+  }
+}
+
+// Its link must never ride a Referer header. Every page sends none, except the
+// tracker, which sends the bare site address so its Mapbox token can be locked to it.
+for (const p of pages) {
+  const policy = pick(p.html, /<meta name="referrer" content="([^"]*)"/);
+  const want = p.file === 'track.html' ? 'strict-origin' : 'no-referrer';
+  if (policy !== want) fail(`${p.file}: referrer policy is ${policy || 'missing'}, expected ${want}`);
+}
+
+// ---- 3b. The Founding 30 page stops when its links do -----------------------
+// Apple refuses the codes after 31 December 2026. The page had no end date, so it
+// would have gone on handing them out, and gone on showing a browser the dead link
+// it had saved. Runs the page's own script either side of the moment.
+{
+  const page = pages.find((p) => p.file === 'founding-30.html');
+  const script = page && [...page.html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('founding-claim'));
+  if (page && !script) fail('founding-30.html: its claim script was not found');
+  const LINK = 'https://apps.apple.com/redeem?code=TEST';
+  async function open({ at, saved, claim }) {
+    const els = {}, asked = [];
+    const now = { t: Date.parse(at) };
+    const el = (id) => (els[id] ||= { hidden: ['f30-got', 'f30-ios'].includes(id), disabled: id === 'f30-btn', textContent: '', href: '#', attrs: {}, on: {}, parentNode: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(k, f) { this.on[k] = f; } });
+    class FakeDate extends Date { static now() { return now.t; } }
+    vm.runInNewContext(script, {
+      document: { getElementById: el }, navigator: { userAgent: 'iPhone' }, window: {}, Promise, JSON, Date: FakeDate, setTimeout,
+      localStorage: { getItem: () => saved || null, setItem() {} },
+      fetch: async (url, o) => { const a = o ? JSON.parse(o.body).action : url; asked.push(a); return { json: async () => (a === 'status' ? { ok: true, left: 12, total: 30 } : a === 'claim' ? claim || { ok: true, link: LINK, left: 11, total: 30 } : { supabaseUrl: 'https://db.test' }) }; },
+    });
+    const settle = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
+    await settle();
+    return { el, asked, now, tap: async (id) => { let stopped = false; el(id).on.click?.({ preventDefault() { stopped = true; } }); await settle(); return stopped; } };
+  }
+  const isOver = (p) => /^This offer has ended/.test(p.el('f30-msg').textContent) && p.el('f30-btn').hidden && p.el('f30-got').hidden;
+  if (script) {
+    const say = (ok, what) => { if (!ok) fail(`founding-30.html: ${what}`); };
+    const LAST = '2026-12-31T23:59:00+02:00', AFTER = '2027-01-01T00:00:00+02:00';
+    const open1 = await open({ at: LAST });
+    say(!open1.el('f30-btn').disabled && open1.el('f30-left').textContent === 12, 'the offer is not open on its last evening');
+    await open1.tap('f30-btn');
+    say(!open1.el('f30-got').hidden && open1.el('f30-link').href === LINK, 'a claim on the last evening shows no link');
+    open1.now.t = Date.parse(AFTER);
+    say((await open1.tap('f30-link')) && isOver(open1), 'a page left open past the end still sends people to a dead link');
+    const late = await open({ at: AFTER });
+    say(isOver(late) && !late.asked.length, 'a visit after 31 December 2026 can still claim');
+    say(isOver(await open({ at: AFTER, saved: LINK })), 'a saved link is still shown as ready after 31 December 2026');
+    const refused = await open({ at: LAST, claim: { ok: false, reason: 'ended' } });
+    await refused.tap('f30-btn');
+    say(isOver(refused), "the server's 'ended' answer is not shown as the end of the offer");
   }
 }
 
@@ -315,6 +366,63 @@ if (home) {
       if (m[1].replace(/ /g, '') !== zonesTotal) fail(`${file}: says "${m[0]}" but the live total is ${zonesTotal} rated areas`);
     }
   }
+}
+
+// ---- 10c. No page rates a place where people live --------------------------
+// README rule 2: the ratings are drawn in the app, for the driver about to pass.
+// A permanent page that says which township or suburb carries the top rating is a
+// redline map, whatever it was written for. Three metro pages did exactly that
+// from 2026-11-10 to 2026-12-23, above a line saying Tsamaya never does. A
+// sentence that holds both a place from this list and rating words fails. Naming
+// a place as covered is fine, and so is rating a road. Add a new metro's
+// townships and suburbs here with its entry in src/data/metros.mjs. Botshabelo
+// and Thaba Nchu are left out: the N8 stretch beside them is described by name.
+{
+  const HOMES = ('townships?|informal settlements?|suburbs|estates|Soweto|Alexandra|Diepsloot|Hillbrow|Khayelitsha|Mitchells Plain|Cape Flats|Philippi|Nyanga|Gugulethu|Langa|Delft|' +
+    'Soshanguve|Mabopane|Winterveld|Hammanskraal|Temba|Mamelodi|Atteridgeville|Marabastad|Tembisa|Katlehong|Thokoza|Vosloorus|Daveyton|Munsieville|Kagiso|Khutsong|Phokeng|' +
+    'Umlazi|KwaMashu|Inanda|Phoenix|Motherwell|KwaNobuhle|Northern Areas|KwaGuqa|Mhluzi|Botleng|Edendale|Imbali|Vulindlela|Seshego|Mankweng|Turfloop|Sebayeng|' +
+    'Mdantsane|Zwelitsha|Dimbaza|Quigney|Southernwood|Pacaltsdorp|Thembalethu|Conville|Rosedale|Nemato|Sebokeng|Evaton|Sharpeville|Lakeside|Bophelong|Boipatong|Tshepiso|Ratanda|' +
+    "Mbekweni|Paarl East|Dalvale|Klein Nederburg|Groenheuwel|Amstelhof|Hillcrest|Van Wyks Vlei|Oukasie|Letlhabile|Mothutlung|Damonsville|Majakaneng|Lethabong|Mmakau");
+  const RATED = '(?:top|highest|lowest|low|high|higher|medium) (?:risk )?(?:rating|band|risk)|top-band|rated (?:a step )?(?:low|high|lower|higher|medium|as)|(?:a step|go(?:es)? up) (?:lower|higher|up|a step)|assessed clear|are marked|risky|dangerous|unsafe|hotspots?';
+  const home = new RegExp(`\\b(?:${HOMES})\\b(?!\\s+(?:Main )?(?:Road|Street|Drive|Avenue|Interchange))`), rated = new RegExp(`\\b(?:${RATED})\\b`, 'i');
+  const roadTo = new RegExp(`\\b[NMR]\\d+ (?:to|past|through) (?:${HOMES})\\b`, 'g'); // "the R71 to Mankweng" is a road
+  for (const p of pages) {
+    const blocks = p.html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').split(/<\/?(?:p|li|h[1-6]|dd|dt|td|th|span|figcaption|section|div)\b[^>]*>/);
+    const hits = new Set();
+    for (const s of [p.description || '', ...blocks].flatMap((b) => b.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').split(/(?<=[.?!])\s/))) {
+      if (home.test(s.replace(roadTo, ' ')) && rated.test(s)) hits.add(s.trim());
+    }
+    for (const s of hits) fail(`${p.file}: gives a rating beside a place where people live: "${s.slice(0, 160)}"`);
+  }
+}
+
+// ---- 10d. Claims this site has already had to take back --------------------
+// Each was published, contradicted another page or the app, and was corrected.
+// The words are matched as written, in the whole page (FAQ markup included).
+const RETRACTED = [
+  // A blank map means no data, never "checked and clear" (Cape Town's FAQ, to 2026-12-23).
+  [/nothing was flagged/i, 'a blank map means no data, not no risk'],
+  // The N routes and the main R routes are rated between the metros (OPEN_ROAD, src/facts.mjs).
+  [/rest of the open road has|only at the ends|without risk data|simply has no risk data|on some stretches of the (?:N1|national)/i, 'the main routes between the metros are rated (OPEN_ROAD in src/facts.mjs)'],
+];
+{
+  const llms = existsSync(join(dist, 'llms.txt')) ? await readFile(join(dist, 'llms.txt'), 'utf8') : '';
+  for (const [file, text] of [...pages.map((p) => [p.file, p.html]), ['llms.txt', llms]]) {
+    for (const [re, truth] of RETRACTED) {
+      const m = text.match(re);
+      if (m) fail(`${file}: says "${m[0]}", but ${truth}`);
+    }
+  }
+}
+
+// ---- 10e. The hotspot count carries the day it was read --------------------
+// The list is live in the app and a copy here, so "115 on the map today" was untrue
+// from the first change the team made after the copy.
+{
+  const { asOf } = JSON.parse(await readFile(join(root, 'src', 'data', 'hotspots.json'), 'utf8'));
+  const page = pages.find((p) => p.file === 'hijacking-hotspots.html');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf || '')) fail('src/data/hotspots.json has no asOf date');
+  else if (page && !page.html.includes(`on <time datetime="${asOf}">`)) fail('hijacking-hotspots.html does not say what day its hotspot count was read');
 }
 
 // ---- 11. No em dashes in published copy ------------------------------------

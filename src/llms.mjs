@@ -13,7 +13,7 @@
 // honesty rules as the pages apply: lower-risk language, no suburb named as risky.
 
 import { site, stats, fmt, canonicalFor, baseUrl, longDate } from '../site.config.mjs';
-import { FEATURES, SUMMARY, NOT_A, PREMIUM_FEATURES, PREMIUM_NOTE, POSITIONING, STANDOUT, AVAILABILITY, LIMITS } from './facts.mjs';
+import { FEATURES, OPEN_ROAD, SUMMARY, NOT_A, PREMIUM_FEATURES, PREMIUM_NOTE, POSITIONING, STANDOUT, AVAILABILITY, LIMITS } from './facts.mjs';
 import { metros } from './data/metros.mjs';
 import { FLIGHT_SLUGS } from './flight.mjs';
 
@@ -60,7 +60,7 @@ ${NOT_A}
 - Price: free, with no account and no ads. Routing around risk, the SOS button and trip sharing stay free. No trip history is kept on the server unless the driver shares a live trip.
 - Platforms and status, checked ${longDate(AVAILABILITY.verified)}: ${AVAILABILITY.iphone} ${site.appStoreLink} ${AVAILABILITY.android} ${site.androidPlayLink}
 - How ratings are made: ${baseUrl}/technical.html#ratings, with real example trips and limits on the same page.
-- Coverage: ${t.metros} places in South Africa with ${fmt(t.zones).replace(/ /g, ' ')} rated areas, ${fmt(t.corridorsSafe).replace(/ /g, ' ')} checked road stretches and ${fmt(t.corridorsDanger).replace(/ /g, ' ')} flagged road stretches (figures as of ${stats.asOf}): ${coverageList}. Outside them it works as an ordinary map and navigator with no risk data.
+- Coverage: ${t.metros} places in South Africa with ${fmt(t.zones).replace(/ /g, ' ')} rated areas, ${fmt(t.corridorsSafe).replace(/ /g, ' ')} checked road stretches and ${fmt(t.corridorsDanger).replace(/ /g, ' ')} flagged road stretches (figures as of ${stats.asOf}): ${coverageList}. ${OPEN_ROAD.outside}
 - Time of day: every area has three ratings, daytime 05:00 to 17:30, evening 17:30 to 19:30 and night 19:30 to 05:00, and the app uses the one for the hour you drive.
 - Route options: Fastest, Balanced and Lower-risk, each graded A (lowest risk) to E. A detour is only offered when it cuts exposure and stays within a distance limit; when there is no sensible way round, the app says so and marks the risky stretches.
 - Risk data: published South African Police Service crime statistics scored against OpenStreetMap roads, given an AI second opinion and sense-checked by a person (who looks closely at ratings that stand out) before going live, then refined from drivers' reports in the app, each read by a person before anything on the map changes.

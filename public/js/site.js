@@ -373,31 +373,28 @@
   /* ------------------------------------------------------------------------
    * 12. Questions (.qa) on the inner pages: every answer is open in the HTML,
    *     so the page reads without JavaScript; fold all but the one marked
-   *     data-open. The home page runs its own (home.js), which also keeps the
-   *     reader's place round its pinned scene.
+   *     data-open.
    * --------------------------------------------------------------------- */
-  if (!document.body.classList.contains('page-home')) {
-    var refresh = function () { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); };
-    $$('.qa').forEach(function (qa) {
-      var btn = $('button', qa), panel = $('.qa-a', qa);
-      if (!btn || !panel) return;
-      var open = qa.hasAttribute('data-open');
-      btn.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
-      btn.addEventListener('click', function () {
-        var now = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', String(now));
-        if (reduce || !gsap) { panel.hidden = !now; refresh(); return; }
-        gsap.killTweensOf(panel);
-        if (now) {
-          panel.hidden = false;
-          gsap.fromTo(panel, { height: 0 }, { height: 'auto', duration: 0.18, ease: 'power2.out', clearProps: 'height', onComplete: refresh });
-        } else {
-          gsap.to(panel, { height: 0, duration: 0.18, ease: 'power2.in', onComplete: function () { panel.hidden = true; gsap.set(panel, { clearProps: 'height' }); refresh(); } });
-        }
-      });
+  var refresh = function () { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); };
+  $$('.qa').forEach(function (qa) {
+    var btn = $('button', qa), panel = $('.qa-a', qa);
+    if (!btn || !panel) return;
+    var open = qa.hasAttribute('data-open');
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    btn.addEventListener('click', function () {
+      var now = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(now));
+      if (reduce || !gsap) { panel.hidden = !now; refresh(); return; }
+      gsap.killTweensOf(panel);
+      if (now) {
+        panel.hidden = false;
+        gsap.fromTo(panel, { height: 0 }, { height: 'auto', duration: 0.18, ease: 'power2.out', clearProps: 'height', onComplete: refresh });
+      } else {
+        gsap.to(panel, { height: 0, duration: 0.18, ease: 'power2.in', onComplete: function () { panel.hidden = true; gsap.set(panel, { clearProps: 'height' }); refresh(); } });
+      }
     });
-  }
+  });
 
   /* "Open every answer" / "Close every answer" on the FAQ page: one click for
      all of its questions, no animation (it is a reading aid, not a flourish). */

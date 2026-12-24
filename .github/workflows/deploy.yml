@@ -55,6 +55,10 @@ jobs:
       # data, or the token-bearing live-trip page losing its noindex.
       - name: Check SEO invariants
         run: node scripts/check-seo.mjs
+      # The live-trip page's own script against stubbed answers, offline: a lost
+      # request must never read as "Drive over", nor an old position as live.
+      - name: Check the live-trip page
+        run: node scripts/check-track.mjs
       # Which pages differ from the ones live right now, measured BEFORE the
       # deploy replaces them. The indexnow job below tells Bing (the index behind
       # Copilot) about exactly those, so unchanged pages are never re-pinged.

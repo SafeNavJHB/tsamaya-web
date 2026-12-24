@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { stats } from '../../site.config.mjs';
 import { F } from '../faqs.mjs';
+import { OPEN_ROAD } from '../facts.mjs';
 import { sec } from '../kit.mjs';
 import { topicPage, prose, ul, table } from '../topic.mjs';
 
@@ -49,7 +50,7 @@ const together = sec({
     ul([
       'Tsamaya can hand a route to Google Maps with up to eight points along the lower-risk route, so the same road is followed there.',
       'Locations shared to Tsamaya from other apps open in it, including Google Maps links.',
-      'Outside the rated places, Tsamaya is an ordinary map and navigator with no risk data.',
+      OPEN_ROAD.outside,
     ]),
     `<p>The primary action in Tsamaya is its own turn-by-turn navigation. The handoff is a fallback. Lower risk is not no risk.</p>`,
   ),

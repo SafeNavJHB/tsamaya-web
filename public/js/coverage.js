@@ -103,7 +103,7 @@ async function loadScene() {
   hook.ready = true;
 }
 
-// Run fn at idle once the first paint is on screen (as home.js does).
+// Run fn at idle once the first paint is on screen.
 function afterPaint(fn) {
   const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
   requestAnimationFrame(() => setTimeout(idle, 0));

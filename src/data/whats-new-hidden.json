@@ -64,6 +64,10 @@
     {
       "title": "Better counting of unfinished drives",
       "why": "internal usage measurement; nothing changes for drivers"
+    },
+    {
+      "title": "Four more hotspots",
+      "why": "names suburbs beside hotspots; this site labels a hotspot by its road only (README, rule 2)"
     }
   ]
 }

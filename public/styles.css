@@ -589,8 +589,6 @@ html.js:not(.site-ok) [data-reveal] { animation: ts-failsafe 0.01s 4s forwards; 
   .zamap { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 620px) {
-  
-  
   /* `img, svg, video { max-width: 100% }` up at the top of this file would
      otherwise cap the blow-up back to the frame and only the margins would
      apply, which crops the country instead of the empty margin. */
@@ -617,20 +615,13 @@ html.js:not(.site-ok) [data-reveal] { animation: ts-failsafe 0.01s 4s forwards; 
 .motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; background: none; border: 0; color: var(--fg-2); cursor: pointer; font: inherit; }
 .motion-toggle:hover { color: var(--ink); }
 
-/* ===== Home (Phase 1) ===== */
-/* The Sensor home page (src/pages/index.mjs, public/js/home.js, public/js/scene/).
- * Ported from proposals/redesign-2026-09/concept-4-sensor.html onto the tokens
- * above. Everything is scoped to body.page-home, and the classes that would
- * collide with the older components have home names (.home-hero, .home-cta,
- * .ch-steps, .ch-stat, .home-flow, .qs).
+/* ===== The Sensor pages ===== */
+/* Shared by every page with class .sn. The first home page of the redesign
+ * (body.page-home, public/js/home.js) had its own layer here until 2026-12-23;
+ * the home page since then is page-home2, further down.
  *
- * Layout states, set on <html> by home.js:
- *   (none)        no JavaScript: every section in normal flow, chapters as
- *                 text plus an SVG figure, the poster behind the hero
- *   .tier-static  the same layout, with the chips and spotlight working
- *   .is-cine      the 3D scene is live: the canvas is fixed, the chapters pin
- *                 over it as panels, and their figures give way to the scene
- * --edge lines the hero, the HUD and the chapter panels up with the header. */
+ * .tier-static on <html> (coverage.js, how.js): no 3D scene on this visit.
+ * --edge lines the full-width pieces up with the header. */
 .sn { --edge: max(var(--gutter), calc((100% - var(--maxw)) / 2)); }
 :where(.sn) main :where(h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote) { margin: 0; }
 :where(.sn) main :where(ol, ul) { list-style: none; padding: 0; }
@@ -656,329 +647,15 @@ html.js:not(.site-ok) [data-reveal] { animation: ts-failsafe 0.01s 4s forwards; 
 .tier-static .sn [data-reveal] { transform: none; transition: opacity 0.2s var(--ease-ui); }
 .tier-static .sn .cov-t .b i { transition-duration: 0.2s; transition-delay: 0s; }
 
-/* ---------- scene zone: stage, poster, callouts ---------- */
-/* The zone slides up under the transparent header, as the prototype's did. */
-.page-home .zone { position: relative; margin-top: calc(-1 * var(--head) - 1px); } /* the header and its 1px rule */
-.page-home .scene { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; z-index: 0; overflow: hidden; background: var(--night); pointer-events: none; }
-.is-cine .scene { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; }
-/* The largest viewport height, not inset: 0. On a phone, a fixed box pinned to
-   all four edges grows and shrinks as the address bar slides away while
-   scrolling; the canvas followed it, and every resize cleared it for a frame
-   (Kyle, iPhone, 2026/09/26: "the visuals flash black, or white"). At 100lvh
-   it keeps one size; with the bar showing, its foot is simply below the fold. */
+/* ---------- scene stage ---------- */
 .tier-static .scene > canvas { display: none; }
-.page-home .scene.is-live > .scene-poster { visibility: hidden; transition: opacity 0.6s var(--ease-ui), visibility 0s linear 0.6s; }
-.page-home .poster { overflow: hidden; }
-.page-home .poster-plane { position: absolute; left: 50%; top: 50%; width: min(118vw, 1180px); height: min(118vw, 1180px); transform: translate(-50%, -50%) translate(15vw, 4vh) perspective(1400px) rotateX(46deg) rotateZ(16deg); }
-.page-home .poster-plane svg { width: 100%; height: 100%; }
-.page-home .poster::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 52%, transparent 30%, rgba(10, 15, 28, 0.7) 78%); background: radial-gradient(ellipse at 62% 52%, transparent 30%, light-dark(rgba(244, 246, 249, 0.7), rgba(10, 15, 28, 0.7)) 78%); }
-.page-home .pa { position: absolute; width: 0; height: 0; }
-@media (max-width: 767px) {
-  .page-home .poster-plane { width: 175vw; height: 175vw; transform: translate(-50%, -50%) translate(0, -16vh) perspective(1000px) rotateX(48deg) rotateZ(45deg); }
-}
-.page-home .callouts { position: absolute; inset: 0; overflow: hidden; }
-.page-home .co { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
-.page-home .co-tag { position: relative; display: block; transform: translate(-50%, calc(-100% - 14px)); padding: 6px 9px; border: 1px solid rgba(201, 214, 227, 0.35); border: 1px solid light-dark(rgba(58, 71, 90, 0.39), rgba(201, 214, 227, 0.35)); background: rgba(10, 15, 28, 0.78); background: light-dark(rgba(244, 246, 249, 0.78), rgba(10, 15, 28, 0.78)); border-radius: 4px; white-space: nowrap; font-size: 11px; }
-.page-home .co-tag::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 13px; background: rgba(201, 214, 227, 0.5); background: light-dark(rgba(58, 71, 90, 0.55), rgba(201, 214, 227, 0.5)); }
-.page-home .co-go .co-tag { border-color: rgba(52, 211, 153, 0.6); color: #cffae6; color: light-dark(#065f46, #cffae6); }
-.page-home .co-go .co-tag::after { background: rgba(52, 211, 153, 0.7); }
-.page-home .co-pt .co-tag { transform: translate(-50%, -50%); padding: 3px 7px; }
-.page-home .co-pt .co-tag::after { display: none; }
-.page-home .co-wide .co-tag { white-space: normal; width: max-content; max-width: 300px; }
-.page-home .co-m .co-tag { transform: translate(14px, -50%); padding: 0 0 0 10px; border: 0; background: none; border-left: 1px solid rgba(201, 214, 227, 0.55); border-left: 1px solid light-dark(rgba(58, 71, 90, 0.61), rgba(201, 214, 227, 0.55)); }
-.page-home .co-m.l .co-tag { transform: translate(calc(-100% - 14px), -50%); padding: 0 10px 0 0; border-left: 0; border-right: 1px solid rgba(201, 214, 227, 0.55); border-right: 1px solid light-dark(rgba(58, 71, 90, 0.61), rgba(201, 214, 227, 0.55)); text-align: right; }
-.page-home .co-m .co-tag::after { display: none; }
-.page-home .co-m.l.up .co-tag { transform: translate(calc(-100% - 14px), calc(-100% + 2px)); }
-.page-home .co-m.l.dn .co-tag { transform: translate(calc(-100% - 14px), 2px); }
-.page-home .co-m b { display: block; font-family: var(--font); font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 650; color: var(--fg); transition: color 0.25s var(--ease-ui); }
-/* A metro label shows its name; the count opens under it while the label is
-   hovered or tapped, or the metro's row in the list is (chapters.js), so six
-   labels on a small map stay legible. The count sits outside the label's box,
-   so opening it never moves the label. */
-.page-home .co-m .co-n { position: absolute; top: 100%; left: 4px; margin-top: 2px; padding: 2px 6px; border-radius: 3px; background: rgba(10, 15, 28, 0.9); background: light-dark(rgba(244, 246, 249, 0.9), rgba(10, 15, 28, 0.9)); white-space: nowrap; opacity: 0; transition: opacity 0.25s var(--ease-ui); }
-.page-home .co-m.l .co-n { left: auto; right: 4px; }
-.page-home .co-m.up-n .co-n { top: auto; bottom: 100%; margin: 0 0 2px; } /* near the bottom corner it opens above */
-.page-home .co-m.show { z-index: 2; }
-.page-home .co-m.show .co-n { opacity: 1; }
-.page-home .co-m.show b { color: var(--go); }
-/* The labels live in the scene, under the pinned chapter: its empty space lets
-   the pointer through to them, and its panel keeps its own. */
-.is-cine .ch-3 { pointer-events: none; }
-.is-cine .pin-spacer:has(> .ch-3) { pointer-events: none; } /* on its own: a browser without :has() drops only this rule */
-.is-cine .ch-3 .ch-panel { pointer-events: auto; }
-.is-cine .co-m .co-tag { pointer-events: auto; cursor: pointer; }
-@media (max-width: 767px) {
-  .page-home .co-wide .co-tag { max-width: 210px; font-size: 10px; }
-  .page-home .co-m { display: none; }
-}
 
-/* ---------- HUD corners ---------- */
-.page-home .hud-layer { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; z-index: 3; pointer-events: none; }
-.is-cine .hud-layer { position: fixed; inset: 0; height: auto; }
-.page-home .hud-c { position: absolute; display: flex; align-items: center; gap: 10px; }
-.page-home .hud-frame { position: absolute; top: calc(var(--head) + 6px); left: calc(var(--edge) - 14px); right: calc(var(--edge) - 14px); bottom: 36px; --k: rgba(201, 214, 227, 0.3);
-  background: linear-gradient(var(--k), var(--k)) 0 0 / 16px 1px no-repeat, linear-gradient(var(--k), var(--k)) 0 0 / 1px 16px no-repeat,
-    linear-gradient(var(--k), var(--k)) 100% 0 / 16px 1px no-repeat, linear-gradient(var(--k), var(--k)) 100% 0 / 1px 16px no-repeat,
-    linear-gradient(var(--k), var(--k)) 0 100% / 16px 1px no-repeat, linear-gradient(var(--k), var(--k)) 0 100% / 1px 16px no-repeat,
-    linear-gradient(var(--k), var(--k)) 100% 100% / 16px 1px no-repeat, linear-gradient(var(--k), var(--k)) 100% 100% / 1px 16px no-repeat; }
-.page-home .hud-c.tl { top: calc(var(--head) + 18px); left: var(--edge); }
-.page-home .hud-c.tr { top: calc(var(--head) + 18px); right: var(--edge); flex-direction: column; align-items: flex-end; gap: 2px; }
-.page-home .hud-c.bl { bottom: 52px; left: var(--edge); }
-.page-home .hud-c.br { bottom: 52px; right: var(--edge); }
-.page-home .hud-c i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
-.page-home .hud-now { display: flex; align-items: center; gap: 10px; }
-.page-home .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--hud); opacity: 0.8; }
-.js .page-home .hud-nojs, html:not(.js) .page-home .hud-clock { display: none; }
-.page-home .pause { pointer-events: auto; gap: 8px; margin-right: -12px; padding: 0 12px; color: var(--hud); border-radius: 6px; font-size: inherit; }
-.page-home .pause .pi { width: 10px; height: 10px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
-.page-home .pause[aria-pressed='true'] .pi { border: 0; width: 0; height: 0; border-left: 9px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
-.page-home .pause:hover { color: var(--ink); }
-html:not(.is-cine) .page-home .pause { display: none; }
-.page-home .bchips { display: flex; margin-right: -4px; pointer-events: auto; }
-.page-home .bchip { min-height: 44px; padding: 0 2px; display: inline-flex; align-items: center; color: var(--fg-2); letter-spacing: inherit; text-transform: inherit; }
-.page-home .bchip span { display: block; padding: 5px 10px; border: 1px solid rgba(201, 214, 227, 0.26); border: 1px solid light-dark(rgba(58, 71, 90, 0.29), rgba(201, 214, 227, 0.26)); border-radius: 999px; transition: color 0.18s var(--ease-ui), border-color 0.18s var(--ease-ui), background-color 0.18s var(--ease-ui); }
-.page-home .bchip:hover span { color: var(--ink); border-color: rgba(201, 214, 227, 0.6); border-color: light-dark(rgba(58, 71, 90, 0.66), rgba(201, 214, 227, 0.6)); }
-.page-home .bchip[aria-pressed='true'] span { color: var(--ink); border-color: var(--hud); background: rgba(201, 214, 227, 0.14); background: light-dark(rgba(58, 71, 90, 0.15), rgba(201, 214, 227, 0.14)); }
-.page-home .bchip.lv span { border-style: dashed; color: var(--hud); }
-.page-home .bchip[hidden], html:not(.js) .page-home .bchips { display: none; }
-@media (max-width: 767px) {
-  .page-home .hud-c.bl, .page-home .hud-c.tl, .page-home .hud-frame { display: none; }
-  .page-home .hud-c.tr { top: calc(var(--head) + 10px); }
-  .page-home .hud-long { display: none; }
-  .page-home .hud-c.br { bottom: auto; right: auto; top: calc(var(--head) + 10px); left: var(--edge); gap: 4px; }
-  .page-home .hud-c.br .pause { margin-right: 0; padding: 0 10px; min-width: 44px; justify-content: center; }
-  .page-home .hud-c.br .motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .page-home .hud-c.tr, .page-home .hud-c.br { font-size: 10px; }
-  .page-home .bchips { flex-wrap: wrap; justify-content: flex-end; max-width: 200px; }
-  .pv .page-home .hud-c.br .hud-txt { visibility: hidden; }
-}
-
-/* ---------- hero ---------- */
-.page-home .home-hero { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: flex; }
-.page-home .home-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(10, 15, 28, 0.88) 0%, rgba(10, 15, 28, 0.62) 34%, rgba(10, 15, 28, 0) 60%), linear-gradient(0deg, rgba(10, 15, 28, 0.92) 0%, rgba(10, 15, 28, 0) 34%); background: linear-gradient(90deg, light-dark(rgba(244, 246, 249, 0.88), rgba(10, 15, 28, 0.88)) 0%, light-dark(rgba(244, 246, 249, 0.62), rgba(10, 15, 28, 0.62)) 34%, light-dark(rgba(244, 246, 249, 0), rgba(10, 15, 28, 0)) 60%), linear-gradient(0deg, light-dark(rgba(244, 246, 249, 0.92), rgba(10, 15, 28, 0.92)) 0%, light-dark(rgba(244, 246, 249, 0), rgba(10, 15, 28, 0)) 34%); }
-.page-home .home-hero-in { position: relative; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--head) + 72px) var(--edge) 108px; }
-.page-home .say { margin-bottom: 22px; max-width: 40rem; text-wrap: balance; }
-@media (min-width: 768px) { .page-home .say br { display: none; } } /* one line on wide screens */
-.page-home .hero-h { max-width: 7.2em; font-size: clamp(2.7rem, 10.6vw, 8rem); font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; line-height: 0.92; color: var(--ink); }
-.page-home .hero-sub { margin-top: 26px; max-width: 34rem; font-size: clamp(1.06rem, 1.35vw, 1.22rem); color: var(--fg); }
-.page-home .home-cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
-.page-home .hero-note { margin-top: 22px; color: var(--hud); } /* the disclaimer: brighter than the prototype, for contrast over the scene */
-/* Short desktop windows (under 880 px tall: a 1366 x 768 laptop's browser shows
-   about 625 to 660): the 128 px headline and the text under it need about 880
-   px, so the buttons ran into the fixed HUD line at the bottom left (the
-   prototype has the same collision). Tighter padding, and the headline sized by
-   the height as well as the width, keep the whole hero, disclaimer included, on
-   the first screen and 18 px clear of that line. The budget (measured with
-   handoff/tools/p1/herobudget.mjs): 112 px above, 84 below and at most 290 of
-   other text, beside 2.76 headline heights (three lines at 0.92), so
-   2.76 F <= 100vh - 486px. */
-@media (min-width: 768px) and (max-height: 880px) {
-  .page-home .home-hero-in { padding-top: calc(var(--head) + 44px); padding-bottom: 84px; }
-  .page-home .hero-h { font-size: max(2.7rem, min(clamp(2.7rem, 10.6vw, 8rem), calc(36.2vh - 176px))); }
-}
-/* Below 1024 px wide the disclaimer runs under the bottom-right corner (its
-   place label and Pause motion button end 340 px from the right once the scene
-   is live), which needs 108 px below; the other text is shorter there (248 px). */
-@media (min-width: 768px) and (max-width: 1023px) and (max-height: 880px) {
-  .page-home .home-hero-in { padding-bottom: 108px; }
-  .page-home .hero-h { font-size: max(2.7rem, min(10.6vw, calc(36.2vh - 171px))); }
-}
-/* At 660 px and under, the headline meets its floor: close up the gaps instead. */
-@media (min-width: 768px) and (max-height: 660px) {
-  .page-home .say { margin-bottom: 12px; }
-  .page-home .hero-sub { margin-top: 16px; }
-  .page-home .home-cta { margin-top: 20px; }
-  .page-home .hero-note { margin-top: 14px; }
-}
-.page-home .spots { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; z-index: 2; pointer-events: none; overflow: hidden; overflow: clip; }
-.is-cine .spots { position: fixed; inset: 0; height: auto; }
-.page-home .spot { visibility: hidden; }
-.page-home .spot .co-tag { pointer-events: auto; color: var(--hud); letter-spacing: 0.08em; transition: border-color 0.18s var(--ease-ui), background-color 0.18s var(--ease-ui); }
-.page-home .spot.co-go .co-tag { color: #cffae6; color: light-dark(#065f46, #cffae6); }
-.page-home .spot .co-tag::before { content: ''; position: absolute; inset: -9px -6px; }
-.page-home .spot .co-tag:hover, .page-home .spot.open .co-tag { border-color: var(--fg); background: rgba(10, 15, 28, 0.95); background: light-dark(rgba(244, 246, 249, 0.95), rgba(10, 15, 28, 0.95)); }
-.page-home .spot.co-go .co-tag:hover, .page-home .spot.co-go.open .co-tag { border-color: var(--go); }
-.page-home .spot .co-tag i { display: inline-block; width: 5px; height: 5px; margin-left: 7px; border: 1px solid currentColor; border-radius: 50%; vertical-align: 1px; }
-.page-home .sp-card { position: absolute; left: 0; top: 0; width: 244px; padding: 12px 14px 13px; font-size: 14px; line-height: 1.45; border: 1px solid rgba(201, 214, 227, 0.3); border: 1px solid light-dark(rgba(58, 71, 90, 0.33), rgba(201, 214, 227, 0.3)); border-radius: 12px; background: rgba(10, 15, 28, 0.93); background: light-dark(rgba(244, 246, 249, 0.93), rgba(10, 15, 28, 0.93)); box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.9); box-shadow: 0 18px 44px -18px light-dark(rgba(15, 23, 42, 0.18), rgba(0, 0, 0, 0.9)); opacity: 0; visibility: hidden; transition: opacity 0.18s var(--ease-ui), visibility 0s linear 0.18s; }
-.page-home .spot.open .sp-card { opacity: 1; visibility: visible; transition-delay: 0s; }
-.page-home .sp-card b { font-weight: 650; color: var(--ink); }
-.page-home .sp-card .hud { color: var(--fg-2); margin-bottom: 4px; }
-.page-home .sp-card .go { margin-top: 6px; color: #a7f3d0; color: light-dark(#047857, #a7f3d0); }
-.page-home .co-go .sp-card { border-color: rgba(52, 211, 153, 0.45); }
-@media (max-width: 767px) {
-  .page-home .home-hero::before { background: linear-gradient(0deg, rgba(10, 15, 28, 0.97) 0%, rgba(10, 15, 28, 0.9) 44%, rgba(10, 15, 28, 0) 70%); background: linear-gradient(0deg, light-dark(rgba(244, 246, 249, 0.97), rgba(10, 15, 28, 0.97)) 0%, light-dark(rgba(244, 246, 249, 0.9), rgba(10, 15, 28, 0.9)) 44%, light-dark(rgba(244, 246, 249, 0), rgba(10, 15, 28, 0)) 70%); }
-  .page-home .home-hero-in { padding-top: calc(var(--head) + 90px); padding-bottom: 36px; } /* 12 px under the band chips (on their plates) when the hero outgrows a short phone */
-  .page-home .hero-sub { font-size: 1rem; margin-top: 18px; }
-  .page-home .home-cta { margin-top: 22px; }
-  .page-home .say { margin-bottom: 14px; font-size: 10px; }
-  .page-home .sp-card { width: min(320px, calc(100vw - 24px)); }
-}
-/* The button and the link share a row from 345 px wide in Archivo but from 336
-   in the fallback (the button is set 6% wide), so in between the row would
-   re-wrap when the font lands. Below 350 they always stack. */
-@media (max-width: 349px) { .page-home .home-cta { flex-direction: column; align-items: flex-start; } }
-
-/* ---------- chapters, in normal flow (no JavaScript, static tier) ---------- */
-.page-home .ch { position: relative; z-index: 1; border-top: 1px solid var(--hairline); background: var(--night); }
-.page-home .ch-in { padding-top: clamp(72px, 10vw, 136px); padding-bottom: clamp(72px, 10vw, 136px); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-.page-home .ch-panel { position: relative; }
-.page-home .ch-h { margin-top: 18px; font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 750; font-stretch: 116%; letter-spacing: -0.02em; line-height: 1; }
-.page-home .ch-p { margin-top: 18px; max-width: 32rem; }
-.page-home .ch-steps { margin-top: 26px; display: grid; gap: 14px; }
-.page-home .ch-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; max-width: 32rem; transition: opacity 0.3s var(--ease-ui); }
-.page-home .ch-steps .hud { padding-top: 4px; }
-.page-home .ch-steps b { font-weight: 650; color: var(--ink); }
-.page-home .ch-stat { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--hairline); }
-.page-home .stat-big { display: flex; align-items: baseline; gap: 14px; font-size: clamp(2.8rem, 5vw, 4.4rem); font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
-.page-home .stat-big .arr { font-weight: 400; color: var(--fg-2); font-size: 0.6em; }
-.page-home .stat-big .to { color: var(--go); }
-.page-home .stat-big small { font-size: 16px; font-weight: 500; letter-spacing: 0; font-stretch: 100%; color: var(--fg-2); align-self: center; }
-.page-home .stat-p { margin-top: 12px; font-size: 1.06rem; }
-.page-home .stat-f { margin-top: 10px; color: var(--fg-2); }
-/* A number that changes flips from one true value to the next (never counts
-   through the values between): the old one rises out as ::before, the new one
-   rises in. Its text is only ever the true value. */
-.page-home .flip { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; }
-.page-home .flip > span { display: inline-block; }
-.page-home .flip::before { content: attr(data-old); position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
-.page-home .flip.is-flip > span { animation: home-flip-in 0.25s var(--ease-out); }
-.page-home .flip.is-flip::before { animation: home-flip-out 0.25s var(--ease-out); }
-@keyframes home-flip-in { from { transform: translateY(100%); } to { transform: none; } }
-@keyframes home-flip-out { from { transform: none; opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
-.page-home .rail { margin-top: 26px; display: none; }
-.page-home .rail-t { position: relative; height: 2px; background: var(--road); overflow: hidden; }
-.page-home .rail-f { position: absolute; inset: 0; background: var(--hud); transform-origin: 0 50%; transform: scaleX(0); }
-.page-home .rail-l { margin-top: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.page-home .rail-l button { position: relative; text-align: left; color: var(--fg-2); letter-spacing: inherit; text-transform: inherit; transition: color 0.18s var(--ease-ui); }
-.page-home .rail-l button::before { content: ''; position: absolute; inset: -16px -4px -16px; } /* a 44px target round small labels */
-.page-home .rail-l button:hover, .page-home .rail-l button.on { color: var(--hud); }
-.page-home .fig { position: relative; }
-.page-home .fig svg { width: 100%; height: auto; }
-.page-home .fig-cap { margin-top: 12px; color: var(--fg-2); }
-.page-home .plan-fig { border: 1px solid var(--hairline); border-radius: 12px; background: var(--night-2); overflow: hidden; }
-.page-home .plan-lbl { font-family: var(--mono); font-size: 2.4px; letter-spacing: 0.08em; }
-.page-home .tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.page-home .tri figure { border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden; background: var(--night-2); }
-.page-home .tri figcaption { padding: 10px 12px 12px; border-top: 1px solid var(--hairline); }
-.page-home .tri figcaption b { display: block; font-family: var(--font); font-size: 1.5rem; font-weight: 750; font-stretch: 112%; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
-.page-home .clock { margin-top: 26px; display: none; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-.page-home .clock-t { font-family: var(--mono); font-weight: 300; font-size: clamp(3rem, 6.4vw, 5.8rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
-.page-home .dayline { margin-top: 18px; display: none; }
-.page-home .dl-track { position: relative; height: 10px; display: flex; }
-.page-home .dl-track i { height: 100%; }
-.page-home .dl-n { background: rgba(65, 71, 88, 0.9); background: light-dark(rgba(163, 172, 186, 0.9), rgba(65, 71, 88, 0.9)); }
-.page-home .dl-d { background: rgba(201, 214, 227, 0.5); background: light-dark(rgba(58, 71, 90, 0.55), rgba(201, 214, 227, 0.5)); }
-.page-home .dl-e { background: rgba(201, 214, 227, 0.26); background: light-dark(rgba(58, 71, 90, 0.29), rgba(201, 214, 227, 0.26)); }
-.page-home .dl-cur { position: absolute; top: -6px; bottom: -6px; left: 0; width: 2px; background: var(--fg); transform: translateX(-1px); }
-.page-home .dl-ticks { position: relative; height: 18px; margin-top: 8px; color: var(--fg-2); }
-.page-home .dl-ticks span { position: absolute; top: 0; transform: translateX(-50%); font-size: 10px; }
-.page-home .dl-ticks span:first-child { transform: none; }
-.page-home .dl-ticks span:last-child { transform: translateX(-100%); }
-.page-home .dl-ticks .tk-r { transform: translateX(calc(-100% - 3px)); }
-.page-home .dl-ticks .tk-l { transform: translateX(3px); }
-.page-home .cnt { margin-top: 22px; display: none; align-items: flex-end; gap: 16px; }
-.page-home .cnt-n { font-size: clamp(2.8rem, 5vw, 4.4rem); font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; line-height: 0.9; font-variant-numeric: tabular-nums; color: var(--ink); }
-.page-home .cnt-l { font-size: 15px; line-height: 1.35; color: var(--fg-2); padding-bottom: 4px; }
-.page-home .cnt-l .hud { display: block; margin-top: 4px; }
-.page-home .bands { margin-top: 24px; display: grid; border-top: 1px solid var(--hairline); max-width: 30rem; }
-.page-home .bands li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--hairline); transition: opacity 0.3s var(--ease-ui); }
-.page-home .bands b { font-size: 1.35rem; font-weight: 750; font-stretch: 112%; font-variant-numeric: tabular-nums; color: var(--ink); }
-.page-home .bands .muted { font-size: 14px; }
-.page-home .bands .bb { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; width: 100%; min-height: 44px; padding: 10px 0; text-align: left; }
-.page-home .bands li.hb { display: block; padding: 0; }
-.page-home .bands .bb:hover .muted { color: var(--fg); }
-.page-home .m-list { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; max-width: 26rem; }
-.page-home .m-list li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--hairline); padding: 6px 0; }
-/* With the scene live, each row is a button that shows its metro on the map. */
-.page-home .m-list li.hm { display: block; padding: 0; }
-.page-home .m-list .mb { position: relative; display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 6px 0; text-align: left; letter-spacing: inherit; text-transform: inherit; transition: color 0.18s var(--ease-ui); }
-.page-home .m-list .mb::before { content: ''; position: absolute; inset: -6px 0; } /* a taller target, over the gap between rows */
-.page-home .m-list .mb:hover, .page-home .m-list .mb.on { color: var(--ink); }
-.page-home .m-list .mb[aria-pressed='true'] { color: var(--go); }
-.page-home .ch-note { margin-top: 16px; color: var(--fg-2); max-width: 30rem; }
-.page-home .sa-fig path.land { fill: url(#sadots); stroke: #5d667a; stroke: light-dark(#9aa3b2, #5d667a); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.page-home .sa-fig path.brd { fill: none; stroke: var(--road); stroke-width: 0.9; vector-effect: non-scaling-stroke; }
-.page-home .sa-fig text { font-family: var(--mono); font-size: 15px; fill: var(--hud); letter-spacing: 0.06em; }
-@media (max-width: 900px) {
-  .page-home .ch-in { grid-template-columns: minmax(0, 1fr); }
-  .page-home .ch-r .ch-panel { order: -1; }
-}
-@media (max-width: 560px) { .page-home .tri { grid-template-columns: minmax(0, 1fr); } .page-home .tri svg { max-height: 240px; margin-inline: auto; } }
-/* Map labels would be about 6px on a phone; the list above carries the same figures. */
-@media (max-width: 620px) { .page-home .sa-fig .sa-lbl { display: none; } }
-
-/* ---------- chapters, pinned over the live scene (.is-cine) ---------- */
-.is-cine .ch { height: 100vh; border-top: 0; background: none; }
-.is-cine .ch-in { position: absolute; inset: 0; width: auto; max-width: none; margin: 0; padding: 0; display: block; }
-.is-cine .ch .fig { display: none; }
-.is-cine .ch { --pw: min(33rem, 40vw); } /* the panel's width */
-.is-cine .ch-3 { --pw: min(30rem, 40vw); } /* its text is no wider, so the rail stops where the text does, clear of the country (chapters.js saFit) */
-/* The scrim keeps text over the city readable: dark across the whole panel,
-   fading out beyond it. Keyed to the panel, which sits at the header's edge. */
-.is-cine .ch::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--sc, 1); --dir: 90deg;
-  background: linear-gradient(var(--dir), rgba(10, 15, 28, 0.92) 0%, rgba(10, 15, 28, 0.84) calc(var(--edge) + var(--pw) * 0.7), rgba(10, 15, 28, 0.6) calc(var(--edge) + var(--pw)), rgba(10, 15, 28, 0) calc(var(--edge) + var(--pw) + 16%)); background: linear-gradient(var(--dir), light-dark(rgba(244, 246, 249, 0.92), rgba(10, 15, 28, 0.92)) 0%, light-dark(rgba(244, 246, 249, 0.84), rgba(10, 15, 28, 0.84)) calc(var(--edge) + var(--pw) * 0.7), light-dark(rgba(244, 246, 249, 0.6), rgba(10, 15, 28, 0.6)) calc(var(--edge) + var(--pw)), light-dark(rgba(244, 246, 249, 0), rgba(10, 15, 28, 0)) calc(var(--edge) + var(--pw) + 16%)); }
-.is-cine .ch-r::before { --dir: 270deg; }
-/* Chapter 3 has little text and the country's west coast under it: a lighter scrim. */
-.is-cine .ch-3::before { background: linear-gradient(90deg, rgba(10, 15, 28, 0.92) 0%, rgba(10, 15, 28, 0.7) calc(var(--edge) + var(--pw) * 0.6), rgba(10, 15, 28, 0) calc(var(--edge) + var(--pw) + 2%)); background: linear-gradient(90deg, light-dark(rgba(244, 246, 249, 0.92), rgba(10, 15, 28, 0.92)) 0%, light-dark(rgba(244, 246, 249, 0.7), rgba(10, 15, 28, 0.7)) calc(var(--edge) + var(--pw) * 0.6), light-dark(rgba(244, 246, 249, 0), rgba(10, 15, 28, 0)) calc(var(--edge) + var(--pw) + 2%)); }
-.is-cine .ch-panel { position: absolute; left: var(--edge); top: calc(var(--head) + 52px); bottom: 104px; width: var(--pw); display: flex; flex-direction: column; justify-content: center; }
-.is-cine .ch-r .ch-panel { left: auto; right: var(--edge); }
-.is-cine .rail, .is-cine .dayline { display: block; }
-.is-cine .clock, .is-cine .cnt { display: flex; }
-.is-cine .ch-h { font-size: clamp(2rem, 3.3vw, 3rem); }
-.is-cine .ch-steps li { font-size: 16px; line-height: 1.5; opacity: 0.34; }
-.is-cine .ch-steps li.on { opacity: 1; }
-.is-cine .ch-stat { opacity: 0.25; transition: opacity 0.4s var(--ease-ui); }
-.is-cine .ch-stat.on { opacity: 1; }
-.is-cine .bands li { opacity: 0.4; }
-.is-cine .bands li.on { opacity: 1; }
-/* the list shows the figures the map's labels keep closed */
-.is-cine .ch-3 .m-list { margin-top: 18px; font-size: 11px; }
-.is-cine .dayline { position: relative; cursor: pointer; border-radius: 4px; }
-.is-cine .dayline::before { content: ''; position: absolute; inset: -14px 0 -2px; }
-@media (max-width: 1100px) and (min-width: 768px) { .is-cine .ch { --pw: 44vw; } }
-@media (min-width: 768px) and (max-height: 820px) {
-  .is-cine .ch-h { font-size: clamp(1.8rem, 3vw, 2.7rem); }
-  .is-cine .ch-steps { display: grid; }
-  .is-cine .ch-steps li { grid-area: 1 / 1; opacity: 0; }
-  .is-cine .ch-steps li.on { opacity: 1; }
-  .is-cine .bands { display: none; }
-  .is-cine .clock-t { font-size: clamp(2.8rem, 5vw, 4.4rem); }
-}
-@media (max-width: 767px) {
-  .is-cine .ch::before, .is-cine .ch-r::before { background: linear-gradient(0deg, rgba(10, 15, 28, 0.98) 0%, rgba(10, 15, 28, 0.93) 46%, rgba(10, 15, 28, 0) 64%); background: linear-gradient(0deg, light-dark(rgba(244, 246, 249, 0.98), rgba(10, 15, 28, 0.98)) 0%, light-dark(rgba(244, 246, 249, 0.93), rgba(10, 15, 28, 0.93)) 46%, light-dark(rgba(244, 246, 249, 0), rgba(10, 15, 28, 0)) 64%); }
-  .is-cine .ch-panel, .is-cine .ch-r .ch-panel { left: 16px; right: 16px; top: auto; bottom: 20px; width: auto; display: block; }
-  .is-cine .ch-h { font-size: 1.85rem; margin-top: 10px; }
-  .is-cine .ch-p { font-size: 15px; margin-top: 10px; line-height: 1.5; }
-  .is-cine .ch-steps { margin-top: 14px; display: grid; }
-  .is-cine .ch-steps li { grid-area: 1 / 1; opacity: 0; font-size: 15px; line-height: 1.5; }
-  .is-cine .ch-steps li.on { opacity: 1; }
-  .is-cine .ch-stat { margin-top: 14px; padding-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; }
-  .is-cine .stat-big { font-size: 2.3rem; grid-row: span 2; }
-  .is-cine .stat-big small { display: none; }
-  .is-cine .stat-p { margin: 0; font-size: 14px; line-height: 1.4; }
-  .is-cine .stat-f { margin: 2px 0 0; font-size: 9.5px; }
-  .is-cine .rail { margin-top: 14px; }
-  .is-cine .rail-l { font-size: 9px; }
-  .is-cine .clock { margin-top: 12px; }
-  .is-cine .clock-t { font-size: 3rem; }
-  .is-cine .dayline { margin-top: 10px; }
-  .is-cine .dl-ticks span { font-size: 9px; }
-  .is-cine .cnt { margin-top: 12px; }
-  .is-cine .cnt-n { font-size: 2.4rem; }
-  .is-cine .bands { display: none; }
-  .is-cine .ch-3 .m-list { margin-top: 12px; font-size: 10px; }
-  .is-cine .ch-note { font-size: 10px; margin-top: 10px; }
-}
-
-/* ---------- chapter 4: explore the metros ----------
+/* ---------- explore the metros (the coverage page) ----------
  * Without JavaScript: the heading, a line and the metros as links to their
  * pages. Static tier (reduced motion, no WebGL, a lost context): the band
  * switch, an SVG map in the stage (explore.js builds it) and the card over its
- * corner. With the scene on its way or live (.cine, set by home.js as soon as
- * it knows the tier, so the layout never changes when the scene arrives): the
- * map is the 3D scene behind the page, framed into the stage, and the card
- * follows the metro. */
+ * corner. With the scene live, the map is the 3D scene and the card follows the
+ * metro. */
 .ex { position: relative; z-index: 2; border-top: 1px solid var(--hairline); background: var(--night); }
 .ex-in { display: grid; grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); grid-template-areas: "head stage" "body stage"; column-gap: clamp(32px, 5vw, 80px); align-content: center; padding: clamp(72px, 10vw, 136px) var(--gutter); }
 .ex-head, .ex-body, .ex-stage { position: relative; min-width: 0; }
@@ -1041,24 +718,9 @@ html:not(.js) .ex-stage, html:not(.js) .ex-card { display: none; }
 .exc-sc { margin-top: 2px; color: var(--fg-2); font-size: 9px; }
 .exc-l { margin-top: 10px; border-top: 1px solid var(--hairline); min-height: 44px; display: flex; align-items: center; font-size: 14px; }
 .exc-l a { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-/* the scene live: the map is drawn behind, the card follows the metro */
-.ex.cine { border-top: 0; background: none; }
-.ex.cine::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10, 15, 28, 0.92) 0%, rgba(10, 15, 28, 0.7) calc(var(--edge) + 26rem), rgba(10, 15, 28, 0) calc(var(--edge) + 34rem)); background: linear-gradient(90deg, light-dark(rgba(244, 246, 249, 0.92), rgba(10, 15, 28, 0.92)) 0%, light-dark(rgba(244, 246, 249, 0.7), rgba(10, 15, 28, 0.7)) calc(var(--edge) + 26rem), light-dark(rgba(244, 246, 249, 0), rgba(10, 15, 28, 0)) calc(var(--edge) + 34rem)); }
-.ex.cine .ex-in { min-height: 100vh; min-height: 100svh; padding: calc(var(--head) + 40px) var(--edge) clamp(96px, 15vh, 150px); max-width: none; }
-.ex.cine .ex-map { display: none; }
-.ex.cine .ex-stage { align-self: stretch; }
-.ex.cine .ex-card { position: fixed; left: 0; top: 0; z-index: 6; pointer-events: none; }
-.ex.cine .ex-card.is-pin { pointer-events: auto; }
-.ex.cine.gl:not(.act) .ex-card, .ex.cine.gl:not(.act) .ex-hint, .ex.cine.gl:not(.act) .ex-back { opacity: 0; visibility: hidden; }
-/* the scene's layout before its map is built (.gl), or with no map at all (the
-   data file failed): the card sits in the stage's corner and shows a pick, and
-   there is nothing to go back from or to pause */
-.ex.cine .ex-in { position: relative; }
-.ex.cine:not(.gl) .ex-card { position: absolute; grid-area: stage; left: 0; top: 0; pointer-events: auto; }
-.ex.cine:not(.gl) .ex-back, .ex.cine:not(.gl) .ex-pause { display: none; }
+
 /* stacked, under 1024 wide (phones and tablets; the same query as
-   scene/explore.js): the map on top, the card under it (docked over the map's
-   foot on the home page), then the heading and the list. Beside the list, a
+   scene/explore.js): the map on top, the card under it, then the heading and the list. Beside the list, a
    narrower map had no room left for its card. */
 @media (max-width: 1023px) {
   .ex-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stage" "card" "body"; }
@@ -1068,35 +730,22 @@ html:not(.js) .ex-stage, html:not(.js) .ex-card { display: none; }
   .ex:not(.cine):not(.ex-page) .ex-map svg { height: 100%; }
   .ex:not(.cine):not(.ex-page) .ex-card { grid-area: card; margin-top: 12px; width: auto; justify-self: stretch; }
   .ex-back { top: auto; bottom: 8px; }
-  .ex.cine .ex-back { transition: transform 0.25s var(--ease-out); }
-  /* the HUD's bottom corner gives way to the list (chapters.js): Pause motion moves under the map */
-  .ex.cine .ex-pause { display: inline-flex; bottom: 8px; margin-right: 0; transition: transform 0.25s var(--ease-out); }
-  .ex.cine .ex-in { grid-template-areas: "stage" "head" "body"; padding: 0 var(--edge) 72px; min-height: 0; }
-  .ex.cine .ex-stage { height: 52vh; height: 52svh; margin-top: var(--head); }
-  .ex.cine::before { background: linear-gradient(180deg, rgba(10, 15, 28, 0) calc(var(--head) + 48svh), var(--night) calc(var(--head) + 56svh)); background: linear-gradient(180deg, light-dark(rgba(244, 246, 249, 0), rgba(10, 15, 28, 0)) calc(var(--head) + 48svh), var(--night) calc(var(--head) + 56svh)); }
-  .ex.cine .ex-card { left: var(--edge); width: min(calc(100% - 2 * var(--edge)), 560px); }
-  .ex.cine:not(.gl) .ex-card { left: 0; top: auto; bottom: 8px; width: min(100%, 560px); }
-  .ex.cine .ex-card, .ex-page .ex-card { padding: 10px 14px 0; }
-  .ex.cine .exc-sc, .ex-page .exc-sc { display: none; }
-  .ex.cine .exc-k, .ex-page .exc-k { margin-top: 8px; }
-  .ex.cine .exc-rows, .ex-page .exc-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 4px; }
-  .ex.cine .exc-rows li, .ex-page .exc-rows li { grid-template-columns: 1fr auto; gap: 2px 6px; min-height: 0; }
-  .ex.cine .exc-rows i, .ex-page .exc-rows i { grid-column: 1 / -1; order: 3; }
-  .ex.cine .exc-rows b, .ex-page .exc-rows b { font-size: 14px; }
+  .ex-page .ex-card { padding: 10px 14px 0; }
+  .ex-page .exc-sc { display: none; }
+  .ex-page .exc-k { margin-top: 8px; }
+  .ex-page .exc-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 4px; }
+  .ex-page .exc-rows li { grid-template-columns: 1fr auto; gap: 2px 6px; min-height: 0; }
+  .ex-page .exc-rows i { grid-column: 1 / -1; order: 3; }
+  .ex-page .exc-rows b { font-size: 14px; }
   /* "Now" and "Selected" on a line of their own, kept for all three, so a
      narrow column never runs into the next and the card never changes height */
-  .ex.cine .exc-rows em, .ex-page .exc-rows em { min-height: 1.3em; line-height: 1.3; }
-  .ex.cine .exc-l, .ex-page .exc-l { margin-top: 8px; }
+  .ex-page .exc-rows em { min-height: 1.3em; line-height: 1.3; }
+  .ex-page .exc-l { margin-top: 8px; }
 }
-/* the Gauteng data file missing on the home page: the list, and the card in its place, no map */
 @media (max-width: 767px) {
   .ex .ch-h { font-size: 1.85rem; }
   .ex-pause { min-width: 44px; justify-content: center; margin-right: 0; padding: 0 10px; }
   .ex-pause .motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  /* the pinned chapters' phone text (.is-cine .ch-h, .ch-p) reaches this
-     heading too once the scene is up: the same from the start, so it never moves */
-  .ex.cine .ch-h { margin-top: 10px; }
-  .ex.cine .ch-p { font-size: 15px; line-height: 1.5; }
   .ex-list { column-gap: 16px; margin-top: 18px; }
   .ex-bands { margin-top: 14px; }
   .ex-cap { margin-top: 12px; font-size: 10px; }
@@ -1155,9 +804,7 @@ html:not(.js) .ex-page .ex-in { min-height: 0; }
 }
 
 /* ---------- the flow sections ---------- */
-.page-home .home-flow { position: relative; z-index: 4; background: var(--night); }
-.is-cine .home-flow > .sec:first-child { border-top-color: transparent; }
-.is-cine .home-flow::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 14vh; background: linear-gradient(to bottom, rgba(10, 15, 28, 0), var(--night)); background: linear-gradient(to bottom, light-dark(rgba(244, 246, 249, 0), rgba(10, 15, 28, 0)), var(--night)); pointer-events: none; }
+
 .sn .sec { padding: clamp(72px, 8.5vw, 124px) 0; border-top: 1px solid var(--hairline); }
 .sn .sec-h { max-width: 52rem; }
 .sn .sec-h .h2 { margin-top: 18px; }
@@ -1168,14 +815,6 @@ html:not(.js) .ex-page .ex-in { min-height: 0; }
 .sn .how-h { grid-column: 1 / -1; max-width: 44rem; }
 .sn .seq-wrap { position: relative; margin-top: 44px; }
 .sn .seq { border-top: 1px solid var(--hairline); }
-.sn .seq-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--hairline); display: none; }
-.sn .seq-rail i { position: absolute; inset: 0; background: var(--hud); transform-origin: 50% 0; transform: scaleY(0); }
-/* With motion (home.js adds .has-seq): a rail fills as you read, and each
-   step's number lights as the rail reaches it. */
-.has-seq .sn .seq-rail { display: block; }
-.has-seq .sn .seq li { padding-left: 22px; }
-.has-seq .sn .seq li > .hud { color: var(--fg-2); transition: color 0.3s var(--ease-ui); }
-.has-seq .sn .seq li.on > .hud { color: var(--ink); }
 .sn .seq li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--hairline); }
 .sn .seq h3 { font-size: 1.25rem; font-weight: 700; font-stretch: 110%; letter-spacing: -0.01em; line-height: 1.25; }
 .sn .seq p { margin-top: 6px; color: var(--fg-2); max-width: 36rem; }
@@ -1733,47 +1372,6 @@ html:not(.js) .try { display: none; }
 :root[data-theme='light']:not([data-scenes='dark']) #sa-dots { fill: #334155; }
 /* the explore card's other bands fade less on a light ground, or their small type drops under AA */
 :root[data-theme='light']:not([data-scenes='dark']) .exc-rows li:not(.sel) { opacity: 0.8; }
-
-/* ---------- Home hero: phones on their side ----------
-   Wide but under 500 px tall, the desktop hero cannot fit: its text outgrew the
-   window and ran into the HUD corners, which sit on the window's edges. Here
-   the HUD is laid out as on a phone (the corner labels and the stats line go;
-   the clock, the band chips and Pause sit at the top), and the headline is
-   sized to the height, in the left part of the screen beside the city. */
-@media (min-width: 768px) and (max-height: 500px) {
-  .page-home .hud-c.bl, .page-home .hud-c.tl, .page-home .hud-frame, .page-home .hud-long { display: none; }
-  .page-home .hud-c.tr { top: calc(var(--head) + 10px); }
-  .page-home .hud-c.br { bottom: auto; right: auto; top: calc(var(--head) + 10px); left: var(--edge); gap: 4px; }
-  .page-home .hud-c.br .pause { margin-right: 0; padding: 0 10px; min-width: 44px; justify-content: center; }
-  .page-home .hud-c.br .motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .page-home .hud-c.tr, .page-home .hud-c.br { font-size: 10px; }
-  .pv .page-home .hud-c.br .hud-txt { visibility: hidden; }
-  .page-home .home-hero-in { max-width: 60%; padding-top: calc(var(--head) + 84px); padding-bottom: 28px; }
-  .page-home .hero-h { font-size: clamp(2rem, 13vh, 3.4rem); }
-  .page-home .say { margin-bottom: 10px; font-size: 10px; }
-  .page-home .hero-sub { margin-top: 14px; font-size: 0.98rem; }
-  .page-home .home-cta { margin-top: 16px; }
-  .page-home .hero-note { margin-top: 12px; }
-}
-/* chapter 1's flat figure labels its routes in the dark scene's colours; ink and deep emerald on the light ground */
-:root[data-theme='light']:not([data-scenes='dark']) .page-home .plan-lbl { fill: #3a475a; }
-:root[data-theme='light']:not([data-scenes='dark']) .page-home .plan-lbl text[fill='#E6EDF5'] { fill: #1c2533; }
-:root[data-theme='light']:not([data-scenes='dark']) .page-home .plan-lbl text[fill='#34D399'] { fill: #047857; }
-
-/* ---------- Home HUD: readouts on a plate ----------
-   The clock, the place label, Pause and the band chips sit over the moving
-   city. On a phone, and most of all over the light city, dots and roads ran
-   behind the letters (Kyle, iPhone, 2026/09/26), and the route's end tag could
-   show through a chip. Each readout now has its own plate. */
-.page-home .hud-now, .page-home .hud-txt { padding: 3px 7px; border-radius: 5px; background: var(--hud-plate); }
-.page-home .pause { background: var(--hud-plate); }
-.page-home .bchip span { background: var(--hud-plate); }
-.page-home .bchip[aria-pressed='true'] span { background-color: var(--hud-plate); background-image: linear-gradient(rgba(201, 214, 227, 0.14), rgba(201, 214, 227, 0.14)); background-image: linear-gradient(light-dark(rgba(58, 71, 90, 0.15), rgba(201, 214, 227, 0.14)), light-dark(rgba(58, 71, 90, 0.15), rgba(201, 214, 227, 0.14))); }
-/* on phones Pause is an icon in a 44 px target: the plate goes round the icon, not the target */
-@media (max-width: 767px), (min-width: 768px) and (max-height: 500px) {
-  .page-home .hud-c.br .pause { background: none; }
-  .page-home .hud-c.br .pause .pi { box-shadow: 0 0 0 7px var(--hud-plate); border-radius: 1px; }
-}
 
 /* Pages with the "On this page" bar: the sticky pieces stop under it, not behind it
    (--jump-h is the bar's height: one row of 36px chips, 8px above and below, 1px rule). */

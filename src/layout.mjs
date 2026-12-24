@@ -167,7 +167,7 @@ function jumpBar(items) {
 const toTop = `  <button class="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 `;
 
-// page: { slug, title, description, body, heroClass, hud, scripts, noindex, root }
+// page: { slug, title, description, body, heroClass, hud, scripts, noindex, referrer, root }
 //   hud: false hides the telemetry strip (pages with their own scene HUD).
 //   scripts: extra ES modules for this page only (the 3D scene, the map).
 //   root: write every relative URL from this root instead (the 404 page, which
@@ -209,6 +209,9 @@ function pageHtml(page) {
   const ogAlt = standalone ? 'Book A Flight app: your flying school’s bookings on your phone' : flight ? 'Tsamaya flight apps: Logbook² and Short Finals, for pilots in South Africa' : 'Tsamaya: lower-risk driving routes for South African drivers';
   // The live-trip tracker is a token-bearing page and must never be indexed.
   const noindex = page.noindex === true;
+  // Only these two: neither can put a path or a query in a Referer header.
+  const referrer = page.referrer || 'no-referrer';
+  if (!['no-referrer', 'strict-origin'].includes(referrer)) throw new Error(`${page.slug}: referrer policy "${referrer}" could send a trip link's ?id= token to another site`);
   // iOS Safari's Smart App Banner: a native "Open / Get" strip for the driving
   // app on every driver page (the live-trip tracker too: whoever follows a
   // trip is the next driver). The id comes from the App Store link in
@@ -239,8 +242,9 @@ function pageHtml(page) {
   <script>(function(){var d=document.documentElement,t,s;try{t=localStorage.getItem('ts-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(!(window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#000,#fff)')))t='dark';d.setAttribute('data-theme',t);['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){window.__tsMoved=1},{once:true,passive:true})});try{s=new URLSearchParams(location.search).get('scenes');if(s)sessionStorage.setItem('ts-scenes',s);s=sessionStorage.getItem('ts-scenes')}catch(e){}if(s==='dark')d.setAttribute('data-scenes','dark')})();</script>
   <meta name="color-scheme" content="dark light"/>
   <!-- Never leak the URL (the live-trip tracker carries a bearer ?id= token) in
-       the Referer header to Mapbox or any cross-origin request. -->
-  <meta name="referrer" content="no-referrer"/>
+       the Referer header to Mapbox or any cross-origin request. The tracker
+       itself says strict-origin: the bare site address, never the path or id. -->
+  <meta name="referrer" content="${referrer}"/>
   <title>${titleFull}</title>
   <meta name="description" content="${desc}"/>
   <meta name="theme-color" content="#0A0F1C" media="(prefers-color-scheme: dark)"/>

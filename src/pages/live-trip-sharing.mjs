@@ -45,7 +45,7 @@ const privacy = sec({
     ul([
       'There is no account, and no trip history is kept on our servers unless you choose to share a live trip.',
       'The link is the only key. Anyone who has it can see the trip while it is live, so send it only to people you trust.',
-      'Sharing ends when you arrive or stop the share, and the link then shows the Arrived screen instead of your position.',
+      'Sharing ends when you arrive or stop the share. The page then shows an Arrived or a Sharing ended screen instead of your position.',
     ]),
     `<p>The full detail is in the <a href="privacy.html">privacy policy</a>. Trip sharing needs a data connection. Tsamaya is not an emergency response service: it does not dispatch anyone itself.</p>`,
   ),

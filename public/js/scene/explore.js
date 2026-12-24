@@ -17,8 +17,8 @@
 //
 // THE CAMERA. viewCam() frames a box (all of them, the Gauteng cluster, or one
 // metro) into the section's stage; a flight eases the target, zooms in log
-// space and lifts a little on long hops. chapters.js blends the chapter camera
-// into this one as the section comes up (ew) and hands over the frame.
+// space and lifts a little on long hops. ew is how much of this camera is
+// in force; coverage.js, the one page that draws this map, keeps it full.
 
 import { uLight, glow } from './theme.js';
 
@@ -312,7 +312,7 @@ export function buildExplore({ engine, city, ex, geo, root, inv, paused, mulberr
   }
   function band(b) { G.to(RB, { v: b, duration: paused() ? 0.01 : 0.7, ease: 'expo.out', overwrite: 'auto', onUpdate: bump }); }
 
-  /* --- per frame (chapters.js): the uniforms before render, the card and hint after --- */
+  /* --- per frame (coverage.js): the uniforms before render, the card and hint after --- */
   // e: how far the section has taken over (0 to 1); grow: the pillars' growth;
   // dist: the camera's distance; tk: how far the map has scrolled with the section
   function uniforms(e, grow, dist, tk) {

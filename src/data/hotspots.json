@@ -2,6 +2,7 @@
   "_generated": "scripts/sync-hotspots.mjs, do not hand-edit",
   "_source": "SafeNav app, assets/data/hotspots_v1.json (2026-06-26)",
   "_positions": "bundled seed (no Supabase credentials, admin moves not applied)",
+  "asOf": "2026-09-28",
   "attribution": "Compiled from public reporting (SAPS, NHPA/Arrive Alive, regional news). Approximate and not a complete list.",
   "hotspots": [
     {

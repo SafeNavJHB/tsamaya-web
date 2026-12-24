@@ -12,6 +12,15 @@ import { pageHead, sec, M } from '../kit.mjs';
 // redeemed). This browser keeps the link it claimed (localStorage) and shows it
 // again instead of claiming another. Kept out of search (noindex): the offer
 // ends, and a stale search result would promise months that are gone.
+//
+// THE END: Apple's codes expire at the end of 31 December 2026. From that moment
+// (South African time) the page says the offer has ended, asks the server for
+// nothing and stops showing a link this browser saved, because the App Store
+// refuses it. An answer of 'ended' from the server does the same. check-seo.mjs
+// runs this script on both sides of the moment. A new batch of codes needs a new
+// date here.
+const LAST_DAY = '31 December 2026';
+const ENDS = Date.parse('2027-01-01T00:00:00+02:00');
 
 const how = sec({
   id: 'how',
@@ -22,7 +31,7 @@ const how = sec({
       <li>One free month of Tsamaya Premium on the monthly plan: toll and fuel costs for each trip, fuel price alerts, the SARS-ready logbook and your full trip history.</li>
       <li>For iPhone, on a South African App Store account that has not had Premium before, or whose Premium has ended.</li>
       <li>After the free month it renews at the normal App Store price unless you cancel. To cancel, open Settings on your iPhone, tap your name, then Subscriptions.</li>
-      <li>Each link works once, and the links stop working after 31 December 2026.</li>
+      <li>Each link works once, and the links stop working after ${LAST_DAY}. Redeem yours before then.</li>
       <li>Routing around risk, SOS and trip sharing are free for everyone, with or without Premium.</li>
       <li>We keep nothing about you when you claim: only the time, and whether it was from an iPhone.</li>
     </ul>
@@ -45,6 +54,7 @@ export default {
       after: `
     <div class="f30" id="f30" data-state="load">
       <p class="f30-count"><span class="f30-n" id="f30-left">&hellip;</span> <span id="f30-of">of 30 left</span></p>
+      <p class="f30-note" id="f30-by">Claim and redeem by ${LAST_DAY}. After that the App Store refuses the link.</p>
       <div class="f30-claim">
         <button class="btn btn-primary btn-lg" id="f30-btn" type="button" disabled>Claim my free month</button>
         <p class="f30-msg" id="f30-msg" role="status" aria-live="polite"></p>
@@ -74,10 +84,19 @@ export default {
   var btn=document.getElementById('f30-btn'), msg=document.getElementById('f30-msg'), ios=document.getElementById('f30-ios');
   var got=document.getElementById('f30-got'), link=document.getElementById('f30-link'), copy=document.getElementById('f30-copy');
   var isIphone=/iPhone|iPod/.test(navigator.userAgent);
-  var url=null;
+  var by=document.getElementById('f30-by');
+  var url=null, ENDS=${ENDS}, over=false;
   function say(t){ msg.textContent=t||''; }
+  // Past the last day: nothing to claim, and a saved link is one Apple refuses.
+  function ended(d){
+    if(!over&&Date.now()<ENDS&&!(d&&(d.ended||d.reason==='ended'))) return false;
+    over=true; box.setAttribute('data-state','ended');
+    left.parentNode.hidden=true; by.hidden=true; got.hidden=true; ios.hidden=true; btn.hidden=true; btn.disabled=true;
+    say('This offer has ended. The free month links stopped working after ${LAST_DAY}. Thank you to everyone who took one.');
+    return true;
+  }
   function count(d){
-    if(!d||typeof d.left!=='number') return;
+    if(ended(d)||!d||typeof d.left!=='number') return;
     left.textContent=d.left; of.textContent='of '+(d.total||30)+' left';
     if(d.left<=0&&got.hidden){ box.setAttribute('data-state','gone'); btn.disabled=true; ios.hidden=true; btn.textContent='All claimed'; say('All '+(d.total||30)+' free months have been claimed. Thank you to everyone who took one.'); }
   }
@@ -88,6 +107,8 @@ export default {
     return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); });
   }
   var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  if(ended()) return;
+  link.addEventListener('click',function(e){ if(ended()) e.preventDefault(); });
   if(saved&&saved.indexOf('https://apps.apple.com/redeem?')===0) show(saved);
   else if(!isIphone) ios.hidden=false;
   copy.addEventListener('click',function(){
@@ -97,7 +118,7 @@ export default {
     else window.prompt('Copy your link',t);
   });
   btn.addEventListener('click',function(){
-    if(!url) return;
+    if(ended()||!url) return;
     btn.disabled=true; say('Getting your link\\u2026');
     call({action:'claim',device:isIphone?'iphone':'other'}).then(function(d){
       if(d&&d.ok&&d.link&&d.link.indexOf('https://apps.apple.com/redeem?')===0){
@@ -105,21 +126,22 @@ export default {
         show(d.link); count(d); return;
       }
       count(d);
-      if(d&&d.reason==='gone') return;
+      if(over||d&&d.reason==='gone') return;
       btn.disabled=false;
       say(d&&d.reason==='busy' ? 'A lot of people are claiming right now. Please try again in a few minutes.' : 'That did not work just now. Please try again in a moment.');
-    }).catch(function(){ btn.disabled=false; say('That did not work just now. Please check your connection and try again.'); });
+    }).catch(function(){ if(ended()) return; btn.disabled=false; say('That did not work just now. Please check your connection and try again.'); });
   });
   fetch('/config.json').then(function(r){ return r.json(); }).then(function(c){
     if(!c||!c.supabaseUrl){ say('The claim page is being set up. Please check back soon.'); return; }
     url=c.supabaseUrl+'/functions/v1/founding-claim';
     return call({action:'status'}).then(function(d){
+      if(ended(d)) return;
       if(!d||!d.ok){ say('Could not load the count right now. Please refresh in a moment.'); return; }
       box.setAttribute('data-state', got.hidden ? 'open' : 'got');
       if(got.hidden){ btn.disabled=false; }
       count(d);
     });
-  }).catch(function(){ say('Could not load the count right now. Please refresh in a moment.'); });
+  }).catch(function(){ if(!ended()) say('Could not load the count right now. Please refresh in a moment.'); });
 })();
 </script>
 `,

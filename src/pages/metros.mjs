@@ -220,7 +220,6 @@ const NIGHT_FOR = { Gauteng: 'night-driving-gauteng.html', 'Western Cape': 'nigh
 // whole map interaction, with the page's h1 as its heading and its own scene.
 const coverageMapSection = exploreSection({
   kick: 'Where Tsamaya works',
-  canvas: true,
   h: 'h1',
   lede: `Every one of the ${fmt(stats.totals.zones)} mapped areas is rated for daytime, evening and night, and every figure here comes straight from the live database.`,
 });
@@ -264,7 +263,7 @@ const coverageChart = sec({
 const coverageFaqs = [
   {
     q: 'What happens if I drive outside a mapped metro?',
-    a: 'The app still works as a normal map and turn-by-turn navigator anywhere. It simply has no risk data to apply, and it tells you that rather than implying an unmapped road has been checked and found safe.',
+    a: 'The app still works as a normal map and turn-by-turn navigator anywhere. The main national and regional routes carry ratings of their own. On any other road it has no risk data to apply, and it tells you that rather than implying an unmapped road has been checked and found safe.',
   },
   {
     q: 'Does a blank map mean an area is safe?',
