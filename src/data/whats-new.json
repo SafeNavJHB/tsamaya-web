@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-24.145",
+      "date": "24 December 2026",
+      "items": [
+        {
+          "icon": "cash-outline",
+          "title": "Toll prices say when they are due to change",
+          "body": "Toll prices change once a year. If the new prices are not in yet, the app now says so from the day they are due.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-24.144",
       "date": "24 December 2026",
       "items": [
