@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-24.148",
+      "date": "24 December 2026",
+      "items": [
+        {
+          "icon": "medkit-outline",
+          "title": "Find police and hospitals without signal",
+          "body": "Tap Nearby, then Police or Hospital. With no connection, Tsamaya now shows places from a list saved on your phone, with how far each one is and in which direction. Not every place is on the list. In an emergency, call 10111 or 112.",
+          "category": "feature"
+        }
+      ]
+    },
+    {
       "version": "2026-12-24.147",
       "date": "24 December 2026",
       "items": [
