@@ -15,6 +15,24 @@
   ],
   "releases": [
     {
+      "version": "2026-12-26.149",
+      "date": "26 December 2026",
+      "items": [
+        {
+          "icon": "git-branch-outline",
+          "title": "More ways around high-risk roads",
+          "body": "When a trip of up to 150 km meets several high-risk roads, Balanced and Lower-risk now look for one more way around the worst of them. Planning such a trip can take a moment longer.",
+          "category": "tweak"
+        },
+        {
+          "icon": "shield-checkmark-outline",
+          "title": "Two parts of the R21 have a new rating",
+          "body": "The R21 near Olifantsfontein, and between OR Tambo and Griffiths Road, is now yellow (low risk) at all hours, after reports of hijackings there. Both parts were green before.",
+          "category": "tweak"
+        }
+      ]
+    },
+    {
       "version": "2026-12-24.148",
       "date": "24 December 2026",
       "items": [
