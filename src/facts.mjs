@@ -12,7 +12,7 @@
 // claim against the app repo before adding it (the source is named beside each
 // one). Brand rules apply: lower-risk language, never "safe" as a promise, no em
 // dashes, straight quotes.
-import { stats, fmt } from '../site.config.mjs';
+import { stats, fmt, longDate } from '../site.config.mjs';
 
 // THE OPEN ROAD, written once. The national routes and the main regional routes have
 // been rated between the metros since 2026-11-03 (docs/N_ROAD_EVIDENCE_REGISTER.md in
@@ -64,6 +64,8 @@ export const FEATURES = [
   // link updates while the drive screen is open, then shows the last position
   // until it expires after 24 hours.
   ['SOS', 'One button on the phone\'s drive screen calls 10111 or 112, or opens a text to your emergency contact, ready to send, with where you are and a link that follows you live while you drive and stays up for 24 hours.'],
+  // the saved police and hospital list (24 Dec 2026): from OpenStreetMap, on the phone
+  ['Police and hospitals nearby', 'Tap Nearby, then Police or Hospital. With no connection, Tsamaya shows places from a list saved on your phone, with how far each one is and in which direction. Not every place is on the list, so in an emergency call 10111 or 112.'],
   // liveTrips.ts + the tracker page (track.html)
   ['Share a trip', 'Send someone a link and they follow your drive live in any browser, down to an Arrived screen. They need no app.'],
   // src/lib/liveIncidents.ts
@@ -72,6 +74,16 @@ export const FEATURES = [
   // report flow (ReportSheet / reportFlow) files a fixed camera or a van.
   // The list is NOT exhaustive (the file says so): never promise coverage.
   ['Speed cameras', 'Known fixed speed cameras show on the map with a spoken heads-up. Drivers can report permanent cameras and camera vans. It is a list of the cameras we know about, not a complete one.'],
+  // averageSpeed.ts + assets/data/average_speed_sections_v1.json (8 Dec 2026): nine
+  // sections, NOT exhaustive; the limit is spoken only where it is official.
+  ['Average speed checks', 'On the average speed sections it knows, on the N1 through the Karoo, the R61, the N2 over Sir Lowry\'s Pass and Houwhoek, the R27 and Cape Town\'s M3 and M5, Tsamaya tells you when one starts, how far it runs and when it ends, with the limit where it is published. Your average between the cameras is what counts. It is not a complete list, and some sections may no longer be operating.'],
+  // unpaved.ts (route screen), unpavedAvoid.ts (tar roads only), unpavedAhead.ts
+  // (the heads-up while driving), 20 Dec 2026
+  ['Gravel roads', 'The route screen says when a route has a known gravel or dirt road, and can plan the trip again on tar roads only, where a tar road goes there. As you drive, you hear about it roughly a kilometre and a half before the tar ends. It comes from map data, which does not mark every gravel road.'],
+  // breakReminder.ts: BREAK_AFTER_MS 3 h, REST_MIN_MS 15 min (18 Dec 2026)
+  ['Break reminder', 'After three hours of driving without a stop of 15 minutes or more, Tsamaya reminds you to take a break while it guides you.'],
+  // the sound button's four modes (18 Dec 2026)
+  ['Sound', 'Four settings on the drive screen: Voice, Navigation, Alerts and Muted. Navigation speaks only the directions and your arrival, while the map and the screen warnings still show every alert.'],
   // assets/data/hotspots_v1.json; awareness only, no routing impact
   ['Hotspots', 'Reported hijacking and smash-and-grab spots show on the map, with a spoken heads-up as you approach one. They are awareness only and never change your route.'],
   // NavReportSheet + reportFlow + src/lib/voiceReport.ts (26 Sep 2026)
@@ -92,6 +104,8 @@ export const FEATURES = [
   // (approved by Google 2026-10-09), and in the production release since 1.12.0
   // (2026-12-09).
   ['CarPlay', 'The same routes, voice guidance and alerts on the car\'s own screen, with Apple CarPlay or Android Auto.'],
+  // src/carplay/searchFlow.ts (10 Dec 2026); it needs a connection
+  ['Fuel nearby', 'On CarPlay and Android Auto, Where to? lists the closest petrol stations in one tap, with nothing to type. During a drive you can add one as a stop. It needs a data connection.'],
   // speedLimitHold.ts + overspeedCadence.ts
   ['Speed', 'A speed limit readout and a gentle over-speed chime.'],
   // ReportSheet.tsx
@@ -118,7 +132,7 @@ export const STANDOUT = [
   // useNavSession drives the phone and the car (src/hooks/useNavSession.ts)
   ['A full navigator, in the car too', 'Turn-by-turn voice on the phone, Apple CarPlay and Android Auto, from the same routing. It guides the whole drive, not only the plan before you leave.'],
   // protest watch + blocked corridors
-  ['Closures and protests, daily', 'Road closures and protest reports are picked up every day, and the Balanced and Lower-risk routes go around them while they last.'],
+  ['Closures and protests, daily', 'Road closures and protest reports are picked up every day, and the Balanced and Lower-risk routes go around them while they last, where there is a way round.'],
   // SosSheet, liveTrips, Guardian (src/carplay/sosFlow.ts)
   ['Help if it goes wrong', 'An SOS button that calls 10111 or 112 or texts your emergency contact, and live trip links anyone can follow in a browser.'],
   // the pipeline's review stage and the report review queue
@@ -188,8 +202,8 @@ export const NOT_A =
 // through the App Store since 1.12.0 (6 November 2026) and on Android through
 // Google Play (premium_config.sales_android on, December 2026). Kept OUT of FEATURES (the home grid,
 // the app's featureList) because those list what is free. The features page and
-// llms.txt show it in its own Premium section, with no prices (the App Store
-// shows them). Still to come (Kyle, 2026-10-01): "a premium tab/comparison".
+// llms.txt show it in its own Premium section, with its price since 2026-12-27
+// (PREMIUM_PRICES below). Still to come (Kyle, 2026-10-01): "a premium tab/comparison".
 // Keep routing, SOS and trip sharing listed as free. Source for each line is
 // named beside it.
 export const PREMIUM_FEATURES = [
@@ -212,3 +226,23 @@ export const PREMIUM_FEATURES = [
 ];
 export const PREMIUM_NOTE =
   'Tsamaya Premium is an optional subscription, on sale on iPhone through the App Store and on Android through Google Play. It is not needed for anything listed above: routing around risk, the SOS button and trip sharing stay free.';
+
+// WHAT PREMIUM COSTS IN SOUTH AFRICA, read from both stores on the day named (the
+// monthly price differs between them on purpose: Kyle, 2026-11-08). Until 2026-12-27
+// the site gave no price, so nobody, and no assistant, could answer "what does it
+// cost?" from it. `npm run check:facts` compares the iPhone prices with the App Store
+// page; the Play page shows only a range, so read Play with the app repo's
+// `node scripts/premium-store-setup.mjs play --check`. After ANY price change edit
+// this and the store texts together.
+export const PREMIUM_PRICES = {
+  verified: '2026-12-27',
+  iphone: { month: 'R49.99', year: 'R399.99', week: 'R19.99' },
+  android: { month: 'R39.99', year: 'R399.99', week: 'R19.99' },
+};
+const { iphone: ip, android: an } = PREMIUM_PRICES;
+export const PREMIUM_COST =
+  `In South Africa, Tsamaya Premium costs ${ip.month} a month on iPhone and ${an.month} a month on Android, or ${ip.year} a year on both, with a 7-day free trial for new subscribers.`;
+// iPhone: an auto-renewing weekly plan. Android: a prepaid pass that never renews.
+export const PREMIUM_WEEK =
+  `For a short visit there is a week for ${ip.week}, with no trial: on iPhone it renews each week until you cancel, and on Android it is a pass that ends by itself.`;
+export const PREMIUM_CHECKED = `Prices checked ${longDate(PREMIUM_PRICES.verified)}. The store shows the price where you are before you pay.`;

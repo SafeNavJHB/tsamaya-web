@@ -13,7 +13,7 @@
 // honesty rules as the pages apply: lower-risk language, no suburb named as risky.
 
 import { site, stats, fmt, canonicalFor, baseUrl, longDate } from '../site.config.mjs';
-import { FEATURES, OPEN_ROAD, SUMMARY, NOT_A, PREMIUM_FEATURES, PREMIUM_NOTE, POSITIONING, STANDOUT, AVAILABILITY, LIMITS } from './facts.mjs';
+import { FEATURES, OPEN_ROAD, SUMMARY, NOT_A, PREMIUM_FEATURES, PREMIUM_NOTE, PREMIUM_COST, PREMIUM_WEEK, PREMIUM_CHECKED, POSITIONING, STANDOUT, AVAILABILITY, LIMITS } from './facts.mjs';
 import { metros } from './data/metros.mjs';
 import { FLIGHT_SLUGS } from './flight.mjs';
 
@@ -57,7 +57,7 @@ ${NOT_A}
 - Positioning: ${POSITIONING} A risk-aware navigation app designed, built and run in Johannesburg by a South African company.
 - What it is: a navigation app for drivers in South Africa that plans lower-risk routes around areas with a history of vehicle crime, then guides you turn by turn with voice, on the phone, Apple CarPlay or Android Auto.
 - Safety tools: an SOS button on the phone's drive screen (it calls 10111 or 112, or opens a text to an emergency contact, ready to send, with your location and a link that follows you live while you drive and stays up for 24 hours; it stays on the phone during a CarPlay or Android Auto drive and the car map gets its own SOS button), live trip sharing that anyone can follow in a web browser, and Guardian, a standing link for an emergency contact that the driver switches on from the CarPlay screen (from version 1.8, in the car's SOS menu).
-- Price: free, with no account and no ads. Routing around risk, the SOS button and trip sharing stay free. No trip history is kept on the server unless the driver shares a live trip.
+- Price: free, with no account and no ads. Routing around risk, the SOS button and trip sharing stay free. ${PREMIUM_COST} No trip history is kept on the server unless the driver shares a live trip.
 - Platforms and status, checked ${longDate(AVAILABILITY.verified)}: ${AVAILABILITY.iphone} ${site.appStoreLink} ${AVAILABILITY.android} ${site.androidPlayLink}
 - How ratings are made: ${baseUrl}/technical.html#ratings, with real example trips and limits on the same page.
 - Coverage: ${t.metros} places in South Africa with ${fmt(t.zones).replace(/ /g, ' ')} rated areas, ${fmt(t.corridorsSafe).replace(/ /g, ' ')} checked road stretches and ${fmt(t.corridorsDanger).replace(/ /g, ' ')} flagged road stretches (figures as of ${stats.asOf}): ${coverageList}. ${OPEN_ROAD.outside}
@@ -81,7 +81,7 @@ ${FEATURES.map(([title, body]) => `- ${title}: ${body}`).join('\n')}
 
 ## Tsamaya Premium
 
-${PREMIUM_NOTE} Premium features:
+${PREMIUM_NOTE} ${PREMIUM_COST} ${PREMIUM_WEEK} ${PREMIUM_CHECKED} Premium features:
 
 ${PREMIUM_FEATURES.map(([title, body]) => `- ${title}: ${body}`).join('\n')}
 

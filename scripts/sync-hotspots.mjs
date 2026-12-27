@@ -90,6 +90,16 @@ const LABELS = {
   'seed-cnr-king-dinuzulu-road-cleaver-road-berea': 'cnr King Dinuzulu Road & Cleaver Road',
   'seed-hendrik-potgieter-road-furrow-road-pinehaven-intersection-mu': 'Hendrik Potgieter Road & Furrow Road',
   'seed-r28-main-reef-road-n12-four-way-stop-westonaria': 'R28 (Main Reef Road) & N12 four-way stop',
+  'seed-r300-under-n1-bridges-bishop-lavis': 'R300 under the N1 bridges',
+  'seed-roger-dyson-eeufees-road-traffic-lights-pretoria': 'Roger Dyason Road & Eeufees Road traffic lights',
+  'seed-william-nicol-drive-off-ramp-n1-fourways': 'Winnie Mandela Drive (William Nicol) off-ramp, N1',
+  // added by drivers and the team, read here on 2026-12-27: road names in full, and
+  // no house number, which would point at one property
+  'drv-6b70eb8e-47de-4288-8c5c-2100df46ab15': 'Bompas Road & Jan Smuts Avenue',
+  'drv-ad6072bc-e3bf-48db-93ed-dc4be77ff482': 'Jan Smuts Avenue',
+  'drv-de73aada-5215-4053-8e74-7646c1a0812c': 'North Way & Marlboro Drive',
+  'drv-f424eb9d-c92e-4147-a458-d2b037181a43': 'Newmarket Street',
+  'drv-f5feac6b-5a1a-468e-8568-5649e9d4de84': 'Witkoppen Road & Main Road',
 };
 
 function roadLabel(name) {
@@ -159,7 +169,7 @@ const payload = {
   _source: 'the live list (hotspot_list), the one phones read',
   // the day it was read, in South Africa (UTC+2): the hotspot page prints it
   asOf: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10),
-  attribution: 'Compiled from public reporting (SAPS, NHPA/Arrive Alive, regional news). Approximate and not a complete list.',
+  attribution: 'Compiled from public reporting (SAPS, NHPA/Arrive Alive, regional news), with spots added by our team or reported by drivers. Approximate and not a complete list.',
   hotspots,
 };
 

@@ -9,7 +9,7 @@
 // where each claim is checked). Lower-risk language, no suburb as risky, no em
 // dashes, other apps named only by the kind of app they are.
 import { stats, fmt } from '../site.config.mjs';
-import { SUMMARY, OPEN_ROAD, NOTICES } from './facts.mjs';
+import { SUMMARY, OPEN_ROAD, NOTICES, PREMIUM_COST, PREMIUM_WEEK, PREMIUM_CHECKED } from './facts.mjs';
 import { metros } from './data/metros.mjs';
 
 const nMetros = stats.totals.metros;
@@ -56,6 +56,10 @@ export const F = {
     q: 'Is Tsamaya free?',
     a: 'Yes. Everything that routes you around risk, the SOS button and trip sharing included, is free and stays free. There is no account and there are no ads, and we do not sell anything about you. An optional Premium subscription adds extras such as trip history, a SARS logbook and toll prices. It is on sale on iPhone through the App Store and on Android through Google Play, and nothing free depends on it.',
   },
+  premium: {
+    q: 'How much does Tsamaya Premium cost?',
+    a: `${PREMIUM_COST} ${PREMIUM_WEEK} Routing around risk, the SOS button and trip sharing are free without it. ${PREMIUM_CHECKED}`,
+  },
   guarantee: {
     q: 'Does it guarantee I will be safe?',
     a: 'No, and we will never tell you otherwise. Tsamaya cuts your exposure to areas with a history of vehicle crime. Crime is not predictable, and no route is safe. Lower risk is not no risk: treat it as better information for the choice you were going to make anyway.',
@@ -88,9 +92,17 @@ export const F = {
     q: 'Does Tsamaya show speed cameras?',
     a: 'Yes. Known fixed speed cameras show on the map and you hear a heads-up as one comes up. It is a list of the cameras we know about, not a complete one, and coverage is better in some places than others. The pins and the spoken alerts each have a switch in Settings.',
   },
+  average: {
+    q: 'Does Tsamaya warn about average speed cameras?',
+    a: 'On the average speed sections it knows, on the N1 through the Karoo, the R61, the N2 over Sir Lowry\'s Pass and Houwhoek, the R27 and Cape Town\'s M3 and M5, Tsamaya tells you when one starts, how far it runs and when it ends, with the limit where it is published. Your average speed between the cameras is what counts. It is not a complete list, and some sections may no longer be operating, so keep to the limit everywhere.',
+  },
   vans: {
     q: 'Can I report speed traps and camera vans?',
     a: 'Yes. When you report a speed camera you say whether it is a permanent camera or a camera van. A van shows in amber for about three hours, and other drivers can confirm it is still there or not there. Tsamaya cannot see a van nobody has reported.',
+  },
+  gravel: {
+    q: 'Can Tsamaya avoid gravel roads?',
+    a: 'Mostly. It can keep off the gravel roads it knows about where a tar road goes there. When a route has a known gravel or dirt road, the route screen says so and offers to plan the trip again on tar roads only, or you can switch that on for every trip in Settings, under Routes. It can make a trip much longer. It comes from map data, which does not mark every gravel road.',
   },
   protests: {
     q: 'Does Tsamaya avoid protests and road closures?',
@@ -118,7 +130,7 @@ export const F = {
   },
   offline: {
     q: 'Does Tsamaya work without mobile data?',
-    a: 'Partly. Download offline maps for an area and the map keeps drawing where the signal drops, and the risk ratings are kept on your phone once loaded. Planning a new route, sharing a trip and the live link in an SOS text need data.',
+    a: 'Partly. Download offline maps for an area and the map keeps drawing where the signal drops, and the risk ratings are kept on your phone once loaded. Nearby can still show police stations and hospitals from a list saved on the phone, though not every one is on it. Planning a new route, sharing a trip and the live link in an SOS text need data.',
   },
   share: {
     q: 'Can someone at home follow my drive?',

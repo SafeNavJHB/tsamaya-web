@@ -20,6 +20,7 @@ const carplay = sec({
     ['Risk border', 'The screen edge takes the colour of the area you are in. Turn cards show orange and red whenever they apply, and calmer colours only near the turn.'],
     ['Pins and notices', 'Speed camera and hotspot pins, road closure and reroute notices, and traffic notices, with a spoken heads-up for cameras and hotspots.'],
     ['Report and Search', 'A Report button for police, roadblocks, speed cameras and crashes, by tap or by voice, with a few seconds to Undo. Search and Settings stay on the car screen during a drive.'],
+    ['Fuel nearby', 'Where to? lists the closest petrol stations in one tap, with nothing to type. During a drive you can add one as a stop. It needs a data connection.'],
     ['Mini map', 'The CarPlay dashboard shows a live mini map with your speed, the road and the area\'s risk, even when Tsamaya is not open on the main car screen.'],
     ['Day and night', 'The map follows the car\'s own day or night appearance. Satellite imagery and an optional full 3D map are in Settings.'],
     ['Turns over other apps', 'With music or another app full screen, the next turn appears as a banner as it comes up and again just before you reach it.'],
@@ -33,7 +34,7 @@ const aa = sec({
   title: 'On Android phones',
   lead: 'From version 1.8 on Google Play, Tsamaya runs on Android Auto. The app runs on your phone and the car shows it.',
   inner: prose(
-    `<p>The Android Auto screen has the same route list with grades, turn cards, a speed dial, Report and Settings buttons, voice reports, an SOS button, and spoken directions on the car's navigation volume.</p>`,
+    `<p>The Android Auto screen has the same route list with grades, turn cards, a speed dial, Report and Settings buttons, voice reports, Fuel nearby, an SOS button, and spoken directions on the car's navigation volume.</p>`,
   ),
 });
 

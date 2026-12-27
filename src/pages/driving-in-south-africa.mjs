@@ -1,7 +1,7 @@
 import { site, stats, fmt } from '../../site.config.mjs';
 import { metros } from '../data/metros.mjs';
 import { faqNode, breadcrumbNode } from '../seo.mjs';
-import { NOT_A, OPEN_ROAD } from '../facts.mjs';
+import { NOT_A, OPEN_ROAD, PREMIUM_WEEK, PREMIUM_CHECKED } from '../facts.mjs';
 import { pageHead, sec, faqSec, getSec, linkQ, M } from '../kit.mjs';
 
 // The visitor's guide (added 2026-09-28). It exists for one question people put
@@ -28,7 +28,7 @@ const DOES = [
   ['Any car', 'It is a phone app, so it works in a rental. If the car has Apple CarPlay or Android Auto, Tsamaya runs on the car\'s screen as well.'],
   ['No account', 'Nothing to sign up for. Routing, SOS and trip sharing are free, and your trips are not kept on our servers unless you choose to share one.'],
   ['Offline maps', 'Download the map around where you are staying for the places where the signal drops. Planning a new route needs a connection.'],
-  ['Closures and notices', 'Road closures and protests are picked up daily, and the Balanced and Lower-risk routes go around them. Other drivers\' live notices, such as police, a crash or a pothole, are spoken when they are ahead of you.'],
+  ['Closures and notices', 'Road closures and protests are picked up daily, and the Balanced and Lower-risk routes go around them where there is a way round. Other drivers\' live notices, such as police, a crash or a pothole, are spoken when they are ahead of you.'],
 ];
 
 const does = sec({
@@ -46,6 +46,8 @@ const STEPS = [
   ['Install it', `Free on the App Store for iPhone and on Google Play for Android. Both links are on the <a href="get-app.html">get the app</a> page.`],
   ['Add an emergency contact', 'In Settings, under Sharing &amp; privacy. The SOS button can then text them your location and a live link. If you drive with CarPlay, share your Guardian link with them once too; switching Guardian on from the car screen then lets them follow that drive.'],
   ['Save a map for where you are staying', 'In Settings, under Places, then Offline maps. Frame the area and download it, on Wi-Fi if you can.'],
+  // What's New, 2 December 2026: outside South Africa the app opens ready to plan ahead
+  ['Try your first drive from home', 'Before you fly, pick a destination, then set From to where the trip will start, such as the airport or your hotel. You see the route options before you land. Grades follow the time on your phone, so check again before you set off.'],
   ['Look before you leave', 'Check the route card before you set off, especially late in the day. It shows each option with its grade and what it goes around, and warns when a trip will land after dark.'],
 ];
 
@@ -112,6 +114,10 @@ const faqs = [
   {
     q: 'Can I use Tsamaya as a tourist in South Africa?',
     a: `Yes. It is free, there is no account to create, and it works in any car, including a rental. Install it on Android from Google Play or on iPhone from the App Store, add an emergency contact, and it is ready. It has ratings in ${nMetros} places and on the main roads between them, and works as an ordinary navigator everywhere else.`,
+  },
+  {
+    q: 'Do visitors need Tsamaya Premium?',
+    a: `No. Routes around risk, the SOS button and trip sharing are free. Premium adds extras such as more detailed place searches, toll prices and fuel cost. ${PREMIUM_WEEK} ${PREMIUM_CHECKED}`,
   },
   {
     q: 'Can my family at home follow my drive?',

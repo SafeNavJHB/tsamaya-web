@@ -65,7 +65,7 @@ const exampleTable = `
         </tbody>
       </table>
     </div></div>
-    <p class="fine" data-reveal>Planned by the app's own planner against the live ratings at ${examples.capturedSast} on ${timeTag(examples.capturedIso)}, with the traffic at that moment. Night plans use the night ratings; they show no minutes, because morning traffic says nothing about a night drive. Balanced and Lower-risk came out as the same route on all five. These trips were picked from our test list to show a spread, so they are not an average, and ratings change, so the same trips may read differently today.</p>`;
+    <p class="fine" data-reveal>Planned by the app's own planner against the live ratings at ${examples.capturedSast} on ${timeTag(examples.capturedIso)}, with the traffic at that moment, a Sunday in the school holidays. Day plans leave at 09:00 and night plans at 21:00 the next day, each on the ratings for that hour. Night plans show no minutes, because afternoon traffic says nothing about a night drive. These trips were picked from our test list to show a spread, so they are not an average, and ratings change, so the same trips may read differently today.</p>`;
 
 const RULES = [
   ['What triggers a detour', 'Balanced goes around red ground, and Lower-risk around red and orange. Yellow ground counts toward the grade and is never avoided outright.'],
@@ -117,7 +117,7 @@ export default {
       title: 'What the ratings cannot tell you',
       inner: `${spec(LIMITS)}\n    <p class="fine" data-reveal>Think a rating is wrong? Report it from inside the app, or write to <a href="mailto:${site.contactEmail}">${site.contactEmail}</a>. How reports and your data are handled is in the <a href="privacy.html">Privacy Policy</a>.</p>`,
     }),
-    sec({ id: 'examples', kick: 'Real trips', title: 'Five trips, by day and at night', lead: 'The first shows the price of a lower letter: twice the distance and 14 more minutes, and only you can say if that is worth it. On the last, the planner found no other road within its limits, and the letter shows what that road carries.', inner: exampleTable }),
+    sec({ id: 'examples', kick: 'Real trips', title: 'Five trips, by day and at night', lead: 'The first shows the price of a lower letter: by day, almost twice the distance and 7 more minutes, and only you can say if that is worth it. In Pretoria and Durban every option came out as the same road, and the letter shows what that road carries.', inner: exampleTable }),
     sec({ id: 'stack', kick: 'The stack', title: 'Proven tools, boring in a good way', inner: spec(STACK) }),
     sec({ id: 'pipeline', kick: 'Three repos, one system', title: 'How data becomes a route', lead: 'Crime and map data flow through a pipeline, get reviewed, then go live for the app to read.', inner: pipeline }),
     sec({ id: 'routing', kick: 'The routing model', title: 'How a detour gets decided', lead: 'A small set of deliberate rules, tuned over real South African routes, that decide when a detour is worth it and when it is not.', inner: `${spec(RULES)}\n    <p class="more" data-reveal>${linkQ('Walk through the steps', 'how-it-works.html')}</p>` }),
