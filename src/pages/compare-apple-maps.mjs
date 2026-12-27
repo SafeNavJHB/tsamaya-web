@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { stats } from '../../site.config.mjs';
 import { F } from '../faqs.mjs';
+import { OPEN_ROAD } from '../facts.mjs';
 import { sec } from '../kit.mjs';
 import { topicPage, prose, ul, table } from '../topic.mjs';
 
@@ -53,7 +54,7 @@ const together = sec({
     ul([
       'Share a place from Apple Maps to Tsamaya and it opens there, ready to plan the trip.',
       'On Apple CarPlay, Tsamaya shows its own map with the route options and their grades, the coloured risk border, and its alerts.',
-      'Outside the rated places, Tsamaya is an ordinary map and navigator with no risk data, so for a trip with no rated ground either app will do.',
+      `${OPEN_ROAD.outside} For a trip with no rated ground, either app will do.`,
     ]),
     `<p>Lower risk is not no risk. Tsamaya cuts your exposure to areas with a history of vehicle crime; it cannot make a drive safe.</p>`,
   ),

@@ -1,7 +1,7 @@
 import { site, stats, fmt } from '../../site.config.mjs';
 import { metros } from '../data/metros.mjs';
 import { faqNode, breadcrumbNode } from '../seo.mjs';
-import { NOT_A } from '../facts.mjs';
+import { NOT_A, OPEN_ROAD } from '../facts.mjs';
 import { pageHead, sec, faqSec, getSec, linkQ, M } from '../kit.mjs';
 
 // The visitor's guide (added 2026-09-28). It exists for one question people put
@@ -28,7 +28,7 @@ const DOES = [
   ['Any car', 'It is a phone app, so it works in a rental. If the car has Apple CarPlay or Android Auto, Tsamaya runs on the car\'s screen as well.'],
   ['No account', 'Nothing to sign up for. Routing, SOS and trip sharing are free, and your trips are not kept on our servers unless you choose to share one.'],
   ['Offline maps', 'Download the map around where you are staying for the places where the signal drops. Planning a new route needs a connection.'],
-  ['Closures and notices', 'Road closures and protests are picked up daily, and the Balanced and Lower-risk routes go around them. Police and roadblock notices from other drivers are spoken when they are ahead of you.'],
+  ['Closures and notices', 'Road closures and protests are picked up daily, and the Balanced and Lower-risk routes go around them. Other drivers\' live notices, such as police, a crash or a pothole, are spoken when they are ahead of you.'],
 ];
 
 const does = sec({
@@ -70,7 +70,7 @@ const where = sec({
   id: 'where',
   kick: 'Where it has ratings',
   title: `${nMetros} places, including the ones visitors drive`,
-  lead: 'The big cities, the Kruger National Park area, Pilanesberg and the start of the Garden Route. Some stretches of the N1, N2, N3, N4 and N12 between them are rated too (see <a href="road-trips.html">long drives and road trips</a>). The rest of the open road has no risk data: Tsamaya is an ordinary navigator there, and a blank map means no data, not no risk.',
+  lead: `The big cities, the Kruger National Park area, Pilanesberg and the start of the Garden Route. ${OPEN_ROAD.rated} ${OPEN_ROAD.rest} See <a href="road-trips.html">long drives and road trips</a>.`,
   inner: `
     <div class="prose" data-reveal>
       <ul>
@@ -111,7 +111,7 @@ const which = sec({
 const faqs = [
   {
     q: 'Can I use Tsamaya as a tourist in South Africa?',
-    a: `Yes. It is free, there is no account to create, and it works in any car, including a rental. Install it on Android from Google Play or on iPhone from the App Store, add an emergency contact, and it is ready. It has ratings in ${nMetros} places and works as an ordinary navigator everywhere else.`,
+    a: `Yes. It is free, there is no account to create, and it works in any car, including a rental. Install it on Android from Google Play or on iPhone from the App Store, add an emergency contact, and it is ready. It has ratings in ${nMetros} places and on the main roads between them, and works as an ordinary navigator everywhere else.`,
   },
   {
     q: 'Can my family at home follow my drive?',

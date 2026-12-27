@@ -16,6 +16,8 @@
     "images": "node scripts/optimise-images.mjs",
     "vendor": "node scripts/vendor.mjs",
     "check": "node scripts/check-seo.mjs",
+    "check:track": "node scripts/check-track.mjs",
+    "check:hotspots": "node scripts/check-hotspots.mjs",
     "check:facts": "node scripts/check-facts.mjs",
     "check:js": "node scripts/strip-js-check.mjs"
   },

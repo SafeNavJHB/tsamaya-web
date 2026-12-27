@@ -1,8 +1,9 @@
 import { F } from '../faqs.mjs';
+import { NOTICES } from '../facts.mjs';
 import { sec } from '../kit.mjs';
 import { topicPage, prose, ul, grid } from '../topic.mjs';
 
-// Protests, closures, gated roads and the Police / Roadblock notices (added
+// Protests, closures, gated roads and drivers' live notices (added
 // 2026-10-01). Facts: the protest watch and closed-road rules are in the app's
 // CLAUDE.md and the changelog entries of 1, 6, 9, 14 and 16 August and 23
 // September 2026; the Fastest option still drives a closure and marks it
@@ -38,10 +39,10 @@ const closed = sec({
 const notices = sec({
   id: 'notices',
   kick: 'Driver notices',
-  title: 'Police and roadblocks, from drivers nearby',
+  title: 'What drivers nearby have just reported',
   inner: prose(
-    `<p>While driving, tap <strong>Police</strong> or <strong>Roadblock</strong> and every driver nearby sees it on the map for the next hour. On a drive, Tsamaya says "Police reported ahead" as you approach one on your route, on the phone and in the car. You can also say it: tap Report, then Speak.</p>`,
-    `<p>These are notices only. They never change your route or the risk ratings. A roadblock report is also sent to the review team, because a roadblock can be a protest blockade.</p>`,
+    `<p>While driving, tap <strong>Report</strong> and pick what you see, or tap Speak and say it. You can report ${NOTICES.list}. Drivers nearby see it on the map at once, and Tsamaya says so, for example "Police reported ahead", as they approach one on their route, on the phone and in the car. ${NOTICES.life}</p>`,
+    `<p>${NOTICES.only} ${NOTICES.review} A roadblock can be a protest blockade, and a hijacking spot may be marked on the map for good.</p>`,
   ),
 });
 
@@ -64,10 +65,10 @@ export default topicPage({
   slug: 'closures-and-protests.html',
   title: 'Protests and road closures',
   headTitle: 'Protest and road closure alerts in South Africa · Tsamaya',
-  description: 'How Tsamaya finds protests, strikes, blockades and road closures each morning and routes around them, plus closed roads and Police and Roadblock notices from drivers.',
+  description: 'How Tsamaya finds protests, strikes, blockades and road closures each morning and routes around them, plus closed roads and live notices from drivers nearby.',
   meta: `Closures${' · '}protests${' · '}roadblocks`,
   h1: 'Protests, closures and roadblocks, routed around.',
-  lead: 'Tsamaya searches the news every morning for protests, strikes and blockades in the metros it maps, keeps its own record of closed roads, and shows police and roadblock notices from drivers nearby.',
+  lead: 'Tsamaya searches the news every morning for protests, strikes and blockades in the metros it maps, keeps its own record of closed roads, and shows what drivers nearby have just reported, such as police, a crash or a roadblock.',
   sections: [watch, closed, notices, limits],
   faqs,
   links: [['Features', 'features.html'], ['Speed cameras', 'speed-cameras.html'], ['How routing works', 'how-it-works.html'], ['Every update', 'updates.html']],

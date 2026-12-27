@@ -9,7 +9,7 @@
 // where each claim is checked). Lower-risk language, no suburb as risky, no em
 // dashes, other apps named only by the kind of app they are.
 import { stats, fmt } from '../site.config.mjs';
-import { SUMMARY } from './facts.mjs';
+import { SUMMARY, OPEN_ROAD, NOTICES } from './facts.mjs';
 import { metros } from './data/metros.mjs';
 
 const nMetros = stats.totals.metros;
@@ -66,7 +66,7 @@ export const F = {
   },
   cities: {
     q: 'Which cities does it cover?',
-    a: `${nMetros} places: ${stats.metros.map((m) => m.name).join(', ')}. Outside them Tsamaya is an ordinary map and turn-by-turn navigator with no risk data, and a blank map means no data, not no risk.`,
+    a: `${nMetros} places: ${stats.metros.map((m) => m.name).join(', ')}. ${OPEN_ROAD.outside} A blank map means no data, not no risk.`,
   },
   longer: {
     q: 'Does a lower-risk route take much longer?',
@@ -97,8 +97,8 @@ export const F = {
     a: 'Each morning Tsamaya searches the news for planned protests, strikes and road blockades in the places it covers. The Balanced and Lower-risk routes go around them for as long as they last, where there is a way round. A road the search cannot pin down is held for a person to review rather than guessed at. Tsamaya only knows what has been reported, so it can miss a blockade that has not been.',
   },
   notices: {
-    q: 'What do the Police and Roadblock buttons do?',
-    a: 'Tap either while driving and every driver nearby sees it on the map for the next hour. On a drive, Tsamaya says "Police reported ahead" as you approach one on your route. These are notices only: they never change your route or the risk ratings.',
+    q: 'What happens when I report police, a crash or a pothole?',
+    a: `Drivers nearby see it on the map at once, and hear it when it is ahead of them, for example "Police reported ahead". You can report ${NOTICES.list}. ${NOTICES.life} ${NOTICES.only} ${NOTICES.review}`,
   },
   hotspots: {
     q: 'Does Tsamaya warn about hijacking hotspots?',

@@ -20,7 +20,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { stats, site } from '../site.config.mjs';
-import { AVAILABILITY, METHOD } from '../src/facts.mjs';
+import { AVAILABILITY, METHOD, NOTICES } from '../src/facts.mjs';
 
 const results = [];
 const pass = (msg) => results.push(['ok', msg]);
@@ -91,6 +91,20 @@ if (!existsSync(join(app, 'src', 'constants', 'routingTunables.ts'))) {
   if (missing.length) fail(`time bands differ from timeBandClock.ts: ${missing.join('; ')}`);
   else pass('time bands match the app');
 }
+
+// The live notices: the kinds, how long each lasts, and which also go to review.
+if (existsSync(join(app, 'src', 'lib', 'liveIncidents.ts'))) {
+  const src = read('src/lib/liveIncidents.ts');
+  const mins = (expr) => expr.replace(/LIVE_NOTICE_TTL_MIN/, '60').replace(/POTHOLE_NOTICE_TTL_MIN/, String(4 * 24 * 60)).split('*').reduce((a, b) => a * Number(b), 1);
+  const table = src.slice(src.indexOf('export const NOTICE_RULES'), src.indexOf('export const LIVE_NOTICE_KINDS'));
+  const rules = [...table.matchAll(/incident: '([^']+)'([\s\S]*?)voice:/g)].map(([, kind, rest]) => ({
+    kind, min: /\.\.\.HOUR/.test(rest) ? 60 : mins((rest.match(/ttlMin: ([^,]+),/) || [])[1] || 'NaN'), review: !/review: null/.test(rest),
+  }));
+  const ours = NOTICES.kinds.map((kind) => ({ kind, min: NOTICES.minutes[kind] || NOTICES.minutes.usual, review: NOTICES.review.toLowerCase().replace(/-/g, ' ').includes(kind) }));
+  const line = (list) => list.map((r) => `${r.kind} ${r.min} min${r.review ? ' + review' : ''}`).sort().join(', ');
+  if (line(rules) === line(ours)) pass(`the ${ours.length} live notices match the app`);
+  else fail(`the live notices differ: app ${line(rules)}; NOTICES ${line(ours)}`);
+} else skip('no liveIncidents.ts in the app repo: live notices not compared');
 
 // ---- 3. The App Store listing (live since 2026-11-06) --------------------------
 try {

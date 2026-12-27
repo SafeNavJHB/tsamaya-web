@@ -13,11 +13,13 @@ tsamaya-web/  (this repo — site lives at the root)
 ├── scripts/
 │   ├── fetch-stats.mjs   ← pulls live coverage figures from Supabase
 │   ├── sync-metro-bounds.mjs ← copies the app's metro bounding boxes over
-│   ├── sync-hotspots.mjs ← copies the app's hijacking / smash-and-grab hotspots over
+│   ├── sync-hotspots.mjs ← reads the live hijacking / smash-and-grab hotspots, labelled by road
 │   ├── make-coverage-shapes.py ← dissolves each metro's live risk zones into one outline
 │   ├── make-land-outline.py  ← regenerates the country outline (run once, ever)
 │   ├── optimise-images.mjs ← screenshots → AVIF/WebP/JPEG at three widths
 │   ├── check-seo.mjs     ← guards the SEO invariants (runs in CI, gates deploy)
+│   ├── check-hotspots.mjs ← tries sync-hotspots.mjs offline against made-up answers
+│   ├── check-track.mjs   ← runs the live-trip page's script against stubbed answers (runs in CI, gates deploy)
 │   └── indexnow.mjs      ← tells Bing which pages changed after each deploy (runs in CI)
 ├── src/
 │   ├── layout.mjs        ← the shared page shell (header + footer + meta + JSON-LD)
@@ -62,6 +64,10 @@ it and GitHub Pages cannot redirect.
 npm run stats
 ```
 
+```bash
+npm run hotspots
+```
+
 Then eyeball the diff and commit the JSON. The site build itself never touches the
 network, so it still works offline and in CI without secrets.
 
@@ -92,17 +98,22 @@ settlements. Showing a driver a risk overlay for the road ahead is the product;
 publishing a permanent, indexable list of those place names is a redline map. The
 metro pages carry counts, band distributions, roads and driving context — never a
 list of neighbourhoods. See the editorial note at the top of `src/data/metros.mjs`.
+`npm run check` fails when a sentence on any page gives a rating beside a township or
+suburb it knows (check 10c in `scripts/check-seo.mjs`): add a new metro's names there.
 
 The **hotspot markers** on the metro maps follow the same rule. They are the app's own
-list of reported hijacking and smash-and-grab spots (`assets/data/hotspots_v1.json` in
-the app repo), copied by `npm run hotspots`. The app's names carry a locality
+live list of reported hijacking and smash-and-grab spots, read by `npm run hotspots`
+with the same two variables as `npm run stats`. The app's names carry a locality
 ("..., Philippi"); the site labels each hotspot by its road only. The script strips
 place names, takes hand-written labels for the few that need one (`LABELS` in
-`scripts/sync-hotspots.mjs`), and refuses to write a label that still names a place.
-Run it whenever the app's hotspot list changes, then commit `src/data/hotspots.json`.
-With `SUPABASE_URL` and `SUPABASE_ANON_KEY` set it also applies the positions admins
-have moved in the app (`hotspot_overrides`). Hotspots are awareness only: the copy says
-so, as the app does, and they never feed a figure.
+`scripts/sync-hotspots.mjs`), and refuses to write a label that still names a place, or
+any label it has not published before until a person has added it to `LABELS`. A spot
+added in the web admin or from a driver's report has no city in the database, so the
+script finds its metro from where it is. After changing it, run
+`npm run check:hotspots` (offline). Run the sync
+with the figures, then commit `src/data/hotspots.json`: the hotspot page prints the day
+the list was read. Hotspots are awareness only: the copy says so, as the app does, and
+they never feed a figure.
 
 ## Before you push
 
@@ -115,6 +126,18 @@ page has no structured data, if two pages share a title, if an image is referenc
 missing, or if the token-bearing live-trip page loses its `noindex`. The same check
 runs in CI and blocks the deploy — every one of those rules exists because something
 was actually broken in production.
+
+After any change to the live-trip page (`src/pages/track.mjs`), also run:
+
+```bash
+npm run check:track
+```
+
+It runs that page's own script offline against stubbed answers and reads what a watcher
+would read: a lost request is never "Drive over", an old position is never called live, a
+stopped share leaves no position on the page, and the words and the Google Maps link
+survive a map that cannot load. It runs in CI and blocks the deploy too, because someone
+may be following an SOS link on that page.
 
 ## Build it locally
 
@@ -208,7 +231,8 @@ Then `npm run build && npm run check`. The metro gets a landing page, a card on 
 coverage page, a block on the map and a footer link, all at once.
 
 Then `npm run check:facts`, which compares the site with the app repo and the store
-listings. The stores do not update themselves: it fails until the Play listing names
+listings. Run it on the day a new app version goes live too: it fails until
+`AVAILABILITY` in `src/facts.mjs` names the version the stores serve. The stores do not update themselves: it fails until the Play listing names
 the new place. It is not a deploy gate, and a Play listing edit is a review
 submission, so time it around any release in review. The full release checklist is in
 `docs/audits/2026-11-05-seo-geo-audit.md`.

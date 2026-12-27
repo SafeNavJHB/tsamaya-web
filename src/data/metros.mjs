@@ -13,6 +13,8 @@
 // actually searches for); naming *where people live* is not. The app shows a
 // driver their surroundings in context; a marketing page is a different act.
 
+import { ROUTE_RATING } from '../facts.mjs';
+
 export const metros = [
   {
     key: 'johannesburg',
@@ -21,7 +23,7 @@ export const metros = [
     region: 'Gauteng',
     // Short, keyword-honest description used in <meta> and the coverage grid.
     blurb:
-      'Driving routes around the risky parts of Johannesburg: the CBD, the northern suburbs, and the M1 and M2.',
+      'Driving routes around risk in Johannesburg, covering the M1 and M2, the N1, N3 and N12, and the main roads through the city centre.',
     // The opening paragraph. Written for a driver, not a search engine, because
     // pages written for search engines now rank worse than pages written for people.
     intro:
@@ -72,7 +74,7 @@ export const metros = [
       },
       {
         q: 'Why does the Cape Town map look emptier than Johannesburg?',
-        a: 'Because the risk here clusters tightly rather than smearing across the metro. A blank map is real information: it means nothing was flagged, not that we never looked.',
+        a: 'Because the rated areas here cluster in parts of the metro instead of running into one another. The blank ground between them means no data, not no risk. An area that was checked and carries no penalty has a rating of its own, the lowest one, and the app shows it differently from a blank.',
       },
     ],
   },
@@ -89,7 +91,7 @@ export const metros = [
       'The Ben Schoeman and the N4 both carry protective ratings. An early version of the data flagged a stretch of the Ben Schoeman badly enough that it would have pushed traffic onto side roads. A validation check caught it before it shipped.',
       'Most of Pretoria\'s flagged areas sit in the middle and caution bands rather than the top one, so a lot of what you see on the map is marked without changing your route.',
       'The CBD and the areas immediately around it change rating between the daytime and evening bands more often than the outer suburbs do.',
-      'Since November 2026 the map reaches north to Soshanguve, Mabopane, Winterveld, Hammanskraal and Temba. Each area there is rated on its own crime figures, so quiet farm holdings stay clear while the busy townships are marked.',
+      'Since November 2026 the map reaches north to Soshanguve, Mabopane, Winterveld, Hammanskraal and Temba. Each area there is rated on its own crime figures, not just on the busiest police station nearby.',
     ],
     faqs: [
       {
@@ -139,7 +141,7 @@ export const metros = [
       'The N14 and the R28 are the two routes most West Rand driving depends on, and both are mapped end to end.',
       'Plenty of the West Rand has been checked and found to carry no penalty. That is different from having no data at all. One means we looked, the other means we have not got there yet.',
       'The run into Johannesburg on the N1 and the M5 is covered the whole way, since both metros are live.',
-      'Since November 2026 the map covers all of Mogale City, Rand West City and Merafong City: Munsieville, Kagiso and Krugersdorp, and Carletonville, Khutsong and Fochville in the south-west. Each area is rated on its own crime figures, so quiet farm holdings stay clear while the busy townships are marked.',
+      'Since November 2026 the map covers all of Mogale City, Rand West City and Merafong City: Munsieville, Kagiso and Krugersdorp, and Carletonville, Khutsong and Fochville in the south-west. Each area is rated on its own crime figures, not just on the busiest police station nearby.',
     ],
     faqs: [
       {
@@ -223,7 +225,7 @@ export const metros = [
       },
       {
         q: 'Is the N4 covered outside the town?',
-        a: 'The N4 is mapped through Rustenburg and the approaches on both sides of it. Beyond the mapped area the app still navigates normally; it simply has no risk data to apply.',
+        a: `Yes. The N4 is mapped through Rustenburg and the approaches on both sides of it, and beyond them it carries ${ROUTE_RATING}.`,
       },
     ],
   },
@@ -244,7 +246,7 @@ export const metros = [
     faqs: [
       {
         q: 'Does Tsamaya cover the drive from Johannesburg to Sun City?',
-        a: 'The Johannesburg, Rustenburg and Pilanesberg maps cover the start and the end of that trip and the roads on either side of the N4. The open stretches between mapped areas are driven as normal navigation.',
+        a: `Yes. The Johannesburg, Rustenburg and Pilanesberg maps cover the start and the end of that trip, and the open N4 between them carries ${ROUTE_RATING}. A smaller road outside the maps has no rating.`,
       },
       {
         q: 'Why is a game reserve on the map at all?',
@@ -298,7 +300,7 @@ export const metros = [
       },
       {
         q: 'How far south and inland does coverage go?',
-        a: 'South to Umkomaas and inland to Cato Ridge, which is the municipal boundary. Beyond that the app still navigates normally; it simply has no risk data to apply.',
+        a: `South to Umkomaas and inland to Cato Ridge, which is the municipal boundary. Beyond that the N2 and the N3 carry ${ROUTE_RATING}. Smaller roads there have no rating.`,
       },
     ],
   },
@@ -402,7 +404,7 @@ export const metros = [
       },
       {
         q: 'Is the drive to Pretoria or Johannesburg covered?',
-        a: 'Most of it. The Gauteng metros are mapped as well, but about 20 km of the N4 and N12 between them and eMalahleni sits outside both. There the app navigates as normal, without risk data, and picks the ratings up again on the other side.',
+        a: `Yes. The Gauteng metros are mapped as well, and the stretches of the N4 and the N12 between them and eMalahleni carry ${ROUTE_RATING}.`,
       },
     ],
   },
@@ -427,7 +429,7 @@ export const metros = [
       },
       {
         q: 'Is the N3 to Durban covered?',
-        a: 'The N3 is rated through Pietermaritzburg, and Durban is mapped as its own metro. Any stretch outside both is navigated as normal, without risk data, and the ratings pick up again on the other side.',
+        a: `Yes. The N3 is rated through Pietermaritzburg, Durban is mapped as its own metro, and the N3 between the two carries ${ROUTE_RATING}.`,
       },
     ],
   },
@@ -452,7 +454,7 @@ export const metros = [
       },
       {
         q: 'Is the N1 to Gauteng covered?',
-        a: 'Only at the ends. The N1 round Polokwane is mapped, and so are the Gauteng metros, but the long stretch between them runs outside both. There the app navigates as normal, without risk data.',
+        a: `Yes. The N1 round Polokwane is mapped, and so are the Gauteng metros. The long stretch between them carries ${ROUTE_RATING}.`,
       },
     ],
   },
@@ -477,7 +479,7 @@ export const metros = [
       },
       {
         q: 'Is the drive to Gqeberha covered?',
-        a: 'Only at the ends. Buffalo City is mapped, and so is Gqeberha, but most of the road between them runs outside both. There the app navigates as normal, without risk data, and picks the ratings up again on the other side.',
+        a: `Yes. Buffalo City is mapped, and so is Gqeberha. The N2 and the R72 between them carry ${ROUTE_RATING}.`,
       },
     ],
   },
@@ -502,7 +504,7 @@ export const metros = [
       },
       {
         q: 'Is the drive on to Knysna or Plettenberg Bay covered?',
-        a: 'The George end is. The N2 east of Wilderness runs outside the mapped area, so there the app navigates as normal, without risk data.',
+        a: `The road is. The N2 east of Wilderness carries ${ROUTE_RATING}. The streets of Knysna and Plettenberg Bay have no ratings yet, and a blank map means no data, not no risk.`,
       },
     ],
   },
@@ -526,7 +528,7 @@ export const metros = [
       },
       {
         q: 'Is the drive to East London or Gqeberha covered?',
-        a: 'The Port Alfred end of the R72 is, and so is the East London or Gqeberha end. The open road between them runs outside the mapped areas, so there the app navigates as normal, without risk data.',
+        a: `Yes. Port Alfred, East London and Gqeberha are mapped, and the R72 and the N2 between them carry ${ROUTE_RATING}.`,
       },
     ],
   },
@@ -589,8 +591,8 @@ export const metros = [
     intro:
       'The Vaal was added in November 2026. It covers the whole of Sedibeng: Emfuleni (Vereeniging, Vanderbijlpark, Sebokeng, Evaton, Sharpeville, Boipatong and Bophelong), Midvaal (Meyerton and the farms along the river) and Lesedi (Heidelberg and Ratanda). Every area is rated on its own crime figures from SAPS and on local news reports, not just on the busiest police station nearby.',
     context: [
-      'Several Sebokeng units, Lakeside, Bophelong, Sharpeville and Ratanda carry the top rating on their own figures. Evaton, Tshepiso and Boipatong are a step lower and go up to the top rating at night.',
-      'The Vereeniging and Vanderbijlpark town centres go up a step at night, so the same drive can grade differently late in the evening.',
+      'Three roads tie the Vaal to Johannesburg: the N1 on the western side, the R59 through Meyerton to Vereeniging, and the N3 past Heidelberg in the east. All three are rated.',
+      'Areas and local roads here are rated separately for day, evening and night, so the same drive can grade differently late in the evening.',
     ],
     faqs: [
       {
@@ -613,8 +615,9 @@ export const metros = [
     intro:
       'Paarl was added in November 2026. It covers the Drakenstein municipality: Paarl, Mbekweni, Wellington and the farmland and passes around them. Every area is rated on its own crime figures from SAPS and on local news reports.',
     context: [
-      'Mbekweni and parts of Paarl East (Dalvale, Klein Nederburg, Groenheuwel and Amstelhof) and of Wellington (Hillcrest and Van Wyks Vlei) carry the top rating on their own figures.',
-      'The N1 past Paarl carries Tsamaya\'s national route rating, which rates the road by the police precincts it crosses.',
+      'The N1 past Paarl carries Tsamaya\'s national route rating, which rates the road by the police precincts it crosses. That rating is the same at every hour.',
+      'Apart from the N1, the main roads in and out are the R45 to Franschhoek and Malmesbury, the R44 towards Stellenbosch and the R301 through Wellington.',
+      'Areas and local roads here are rated separately for day, evening and night, so the same trip can grade differently after dark.',
     ],
     faqs: [
       {
@@ -637,8 +640,8 @@ export const metros = [
     intro:
       'Brits and Hartbeespoort were added in November 2026. Coverage is the whole Madibeng municipality: Brits with Oukasie and Mothutlung, Letlhabile, Mmakau, Hartbeespoort and the dam, and the farmland north towards Jericho. Every area is rated on its own crime figures from SAPS and on local news reports, not just on the busiest police station nearby.',
     context: [
-      'Oukasie and parts of Letlhabile carry the top rating on their own figures. Mothutlung, Damonsville, Majakaneng and Lethabong are a step lower by day and go up a step at night.',
-      'Hartbeespoort and the estates round the dam, and most of the farmland, are rated low or assessed clear.',
+      'The N4 is the main road east and west, and the R511 and R512 are the roads south past the dam towards Pretoria and Johannesburg.',
+      'The dam is a day out for many drivers, and the drive home is often at dusk or later. Areas and local roads here are rated separately for day, evening and night, so the way back can grade differently from the way out.',
     ],
     faqs: [
       {
@@ -648,6 +651,131 @@ export const metros = [
       {
         q: 'Is the N4 past Brits covered?',
         a: 'Yes. The N4 carries Tsamaya\'s national route rating, which rates the road by the police precincts it crosses.',
+      },
+    ],
+  },
+  {
+    key: 'newcastle',
+    slug: 'newcastle',
+    name: 'Newcastle',
+    region: 'KwaZulu-Natal',
+    blurb:
+      'Driving routes around Newcastle and the whole municipality, covering the N11 from the Dannhauser side to Volksrust, Allen Street, Memel Road and the R34.',
+    intro:
+      'Newcastle was added in December 2026. Coverage is the whole Newcastle municipality: the town and its suburbs, Madadeni, Osizweni and Blaauwbosch, Kilbarchan, Ingogo and Charlestown. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The N11 is rated stretch by stretch. South of the town it carries a higher rating than it does through the town and north to Ingogo.',
+      'The N11 between Ingogo and Volksrust, over the pass, is marked for caution. In 2023 trucks were burnt and cars were stoned there during protests.',
+      'Memel Road is a checked road with no risk penalty. Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the N11 to Volksrust covered?',
+        a: `Yes. The Newcastle map covers the N11 as far as the municipality reaches near Volksrust, and beyond that it carries ${ROUTE_RATING}.`,
+      },
+      {
+        q: 'Is the drive from Newcastle to the N3 covered?',
+        a: `The N11 south carries ${ROUTE_RATING} outside the municipality, and so does the N3. Smaller roads between the two have no rating.`,
+      },
+    ],
+  },
+  {
+    key: 'welkom',
+    slug: 'welkom',
+    name: 'Welkom',
+    region: 'Free State',
+    blurb:
+      'Driving routes around Welkom, Virginia, Odendaalsrus, Allanridge, Hennenman and Ventersburg, covering the N1 past Ventersburg, the R30, the R70, the R73 and Stateway.',
+    intro:
+      'Welkom was added in December 2026. Coverage is the whole Matjhabeng municipality: Welkom, Thabong and Bronville, Odendaalsrus and Allanridge, Virginia, Hennenman, and Ventersburg on the N1. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The N1 past Ventersburg is rated in stretches. The part around the town is marked for caution, and the open road towards Winburg carries no risk penalty.',
+      'Stateway and Athea Road are rated higher after 17:30 than by day.',
+      'Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the N1 between Johannesburg and Bloemfontein covered?',
+        a: `Yes. The Vaal, Welkom and Bloemfontein maps each cover part of it, and the open road between them carries ${ROUTE_RATING}.`,
+      },
+      {
+        q: 'Does Tsamaya cover Virginia and Odendaalsrus?',
+        a: 'Yes. Coverage is the whole municipality, so Virginia, Odendaalsrus, Allanridge, Hennenman and Ventersburg are all on the Welkom map.',
+      },
+    ],
+  },
+  {
+    key: 'klerksdorp',
+    slug: 'klerksdorp',
+    name: 'Klerksdorp',
+    region: 'North West',
+    blurb:
+      'Driving routes around Klerksdorp, Orkney, Stilfontein and Hartbeesfontein, covering the N12, the R30, the R502 and the R503.',
+    intro:
+      'Klerksdorp was added in December 2026. Coverage is the whole City of Matlosana: Klerksdorp and Jouberton, Orkney and Kanana, Stilfontein and Khuma, and Hartbeesfontein. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The N12 west of Klerksdorp carries no risk penalty for most of its length. The part past Stilfontein is marked for caution.',
+      'The R502 past the mines and the northern part of O.R. Tambo Street are rated higher after 17:30 than by day.',
+      'Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the N12 to Potchefstroom covered?',
+        a: `Partly. The N12 is rated as far as the edge of the municipality, and beyond it carries ${ROUTE_RATING}. Potchefstroom itself is not mapped yet.`,
+      },
+      {
+        q: 'Does Tsamaya cover Orkney and Stilfontein?',
+        a: 'Yes. Both are on the Klerksdorp map, with the roads that join them.',
+      },
+    ],
+  },
+  {
+    key: 'richards_bay',
+    slug: 'richards-bay-empangeni',
+    name: 'Richards Bay & Empangeni',
+    region: 'KwaZulu-Natal',
+    blurb:
+      'Driving routes around Richards Bay and Empangeni, covering the N2, the John Ross Highway, the R34 and the R102.',
+    intro:
+      'Richards Bay and Empangeni were added in December 2026 as one map. Coverage is the whole City of uMhlathuze: the port and its suburbs, Empangeni, Esikhawini, Ngwelezane, Nseleni and Felixton. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The N2 is rated in stretches. The part past Empangeni is marked for caution, and so are about 5 km near Mtunzini, where a truck was shot at in 2024.',
+      'The John Ross Highway between the two towns is marked for caution at every hour. The R34 through the centre of Empangeni is a step higher.',
+      'Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the N2 from Durban to Richards Bay covered?',
+        a: `Yes. Durban has its own map, the N2 in between carries ${ROUTE_RATING}, and the Richards Bay map takes over near Mtunzini.`,
+      },
+      {
+        q: 'Is the road to Hluhluwe and St Lucia covered?',
+        a: `The N2 north carries ${ROUTE_RATING}. The smaller roads to the coast and into the parks have no rating.`,
+      },
+    ],
+  },
+  {
+    key: 'thohoyandou',
+    slug: 'thohoyandou',
+    name: 'Thohoyandou',
+    region: 'Limpopo',
+    blurb:
+      'Driving routes around Thohoyandou and the villages of Thulamela, covering the R524 through the town and towards the Punda Maria gate of the Kruger National Park, and the R523.',
+    intro:
+      'Thohoyandou was added in December 2026 and is the second Limpopo town on the map, after Polokwane. Coverage is the Thulamela municipality: Thohoyandou itself, Sibasa, Shayandima and Makwarela, Tshilamba in the north, and the villages around them. Every area and main road is rated against SAPS figures for the police stations that serve it, and checked a second time.',
+    context: [
+      'The R524 is the main road east and west, and it is rated stretch by stretch. The part through Thohoyandou is rated higher at night than by day.',
+      'The R523 over Thathe Vondo is a checked road with no risk penalty. The rest of the R523 is marked for caution.',
+      'Every road and area is rated separately for day, evening and night, so the same trip can grade differently after dark.',
+    ],
+    faqs: [
+      {
+        q: 'Is the road to the Punda Maria gate covered?',
+        a: 'Most of it. The R524 is rated through Thohoyandou and for about 23 km towards the park, and the Kruger map rates the last 27 km to the gate. About 11 km between the two has no rating yet.',
+      },
+      {
+        q: 'Is the drive from Polokwane covered?',
+        a: `Most of it. Polokwane has its own map, the N1 north to Makhado carries ${ROUTE_RATING}, and the R524 is rated from about 8 km before Thohoyandou. The rest of the R524 back to Makhado has no road rating yet.`,
       },
     ],
   },

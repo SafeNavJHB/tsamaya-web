@@ -1,5 +1,6 @@
 import { stats } from '../../site.config.mjs';
 import { F } from '../faqs.mjs';
+import { OPEN_ROAD, NOTICES } from '../facts.mjs';
 import { sec } from '../kit.mjs';
 import { topicPage, prose, ul, table } from '../topic.mjs';
 
@@ -34,7 +35,7 @@ const jobs = sec({
       ['Get there quickly', 'A Fastest option with traffic-aware arrival times, alongside the others. This is also the job a general-purpose navigator is built for.'],
       ['Avoid areas with a history of vehicle crime', `Routes around rated areas, with separate ratings for day, evening and night, in ${nMetros} places.`],
       ['Go around protests and closures', 'Searched for each morning and routed around while they last. Gated and closed roads are kept in a record of their own.'],
-      ['Know about police, roadblocks and cameras', 'Police and roadblock notices from nearby drivers for an hour, known fixed speed cameras, camera vans for about three hours, and hijacking hotspots.'],
+      ['Know about police, crashes and cameras', `Live notices from drivers nearby: ${NOTICES.list}. Also known fixed speed cameras, camera vans for about three hours, and hijacking hotspots.`],
       ['See that a trip will end after dark', 'The route card warns, and says how soon to leave to arrive in daylight.'],
       ['Call for help or let someone follow you', 'An SOS button that calls 10111 or 112 or texts your emergency contact, and live trip links that open in any browser.'],
     ],
@@ -49,7 +50,7 @@ const both = sec({
     ul([
       'Use Tsamaya for trips to somewhere unfamiliar, late in the day, or through a place with ratings. Keep whatever else you use for the rest.',
       'Tsamaya can hand a route to Google Maps with the detour points already in place, and it opens locations shared to it from other apps.',
-      'Outside the rated places Tsamaya is an ordinary map and navigator with no risk data.',
+      OPEN_ROAD.outside,
     ]),
     `<p>Tsamaya is free, and lower risk is not no risk.</p>`,
   ),

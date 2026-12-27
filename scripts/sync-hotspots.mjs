@@ -1,40 +1,38 @@
 #!/usr/bin/env node
 // sync-hotspots.mjs: copies the app's hijacking and smash-and-grab hotspots into
-// src/data/hotspots.json, which the metro page maps draw.
+// src/data/hotspots.json, which the metro page maps and hijacking-hotspots.html draw.
 //
 // WHY
-// The app keeps a curated list of point hotspots (named off-ramps and
-// intersections, compiled from public reporting) in assets/data/hotspots_v1.json.
-// That list is the app's to define. A hand-typed copy on the website would drift
-// from what drivers are warned about, so it is copied by a script and the copy
-// is committed. The build reads the committed JSON and never needs the app repo.
+// Every hotspot lives in the database (since 2026-10-11): the team adds, moves,
+// renames and removes them in the web admin, and phones read the list live through
+// the hotspot_list() function. This reads the same function, with the public key.
+// It used to copy the list bundled in the app repo, which is now only a first-install
+// fallback, so the site missed every change made since. The copy is committed with
+// the day it was read, and the build never needs the network.
 //
 // THE EDITORIAL RULE STILL HOLDS (README, src/data/metros.mjs)
 // The app's hotspot names carry a locality ("..., Philippi", "near Good Hope
 // informal settlement"). On the public site a hotspot is labelled by its ROAD
 // only: roads and routes are public infrastructure, where people live is not.
 // roadLabel() below keeps the road parts of a name and drops the place parts;
-// LABELS overrides the few names whose road part itself names a place. The
-// guard after that refuses to write a label that still carries a place name
-// dropped from any other hotspot, so a new hotspot with an awkward name fails
-// here, loudly, instead of publishing a suburb.
+// LABELS overrides the names whose road part itself names a place. Two guards
+// follow. A label that still carries a place name dropped from any other hotspot is
+// refused. And a label the committed file does not already hold is refused until it
+// is in LABELS: names are typed by people now, so a person reads each new or renamed
+// one here once, before it is public.
 //
-// POSITIONS
-// Admins can move a hotspot in the app (Supabase `hotspot_overrides`, readable
-// with the anon key). With SUPABASE_URL + SUPABASE_ANON_KEY set (the same pair
-// `npm run stats` uses) those moves are applied; without them the bundled
-// positions are used and the script says so.
+//   npm run hotspots             (needs SUPABASE_URL + SUPABASE_ANON_KEY, the same
+//                                pair `npm run stats` uses; see fetch-stats.mjs)
+//   npm run hotspots -- --dry    (print, don't write)
 //
-//   npm run hotspots                 (reads ~/Projects/SafeNav by default)
-//   TSAMAYA_APP_DIR=/path npm run hotspots
-//   npm run hotspots -- --dry        (print, don't write)
+// A spot the team or a driver added has no city in the database (nothing in the app
+// reads it), so its metro is worked out here from where it is: the coverage outlines
+// first, then the smallest service-area box. `npm run check:hotspots` tries this
+// script offline against made-up answers.
 //
-// Run it whenever the app's hotspot list changes, then commit
-// src/data/hotspots.json.
+// Run it with `npm run stats`, then commit src/data/hotspots.json.
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -42,27 +40,29 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outPath = join(root, 'src', 'data', 'hotspots.json');
 const dryRun = process.argv.includes('--dry');
 
-const sourceIn = (dir) => join(dir, 'assets', 'data', 'hotspots_v1.json');
-const defaultAppDirs = [
-  join(homedir(), 'Projects', 'SafeNav'),
-  join(homedir(), 'Desktop', 'SafeNav'), // the repo's home before 2026-08-19
-];
-const appDir =
-  process.env.TSAMAYA_APP_DIR ||
-  defaultAppDirs.find((dir) => existsSync(sourceIn(dir))) ||
-  defaultAppDirs[0];
-const sourceFile = sourceIn(appDir);
-
-if (!existsSync(sourceFile)) {
-  console.error(
-    `Could not find the app's hotspot list at:\n  ${sourceFile}\n\n` +
-      `Point TSAMAYA_APP_DIR at the app repo if it lives elsewhere:\n` +
-      `  TSAMAYA_APP_DIR=/path/to/SafeNav npm run hotspots\n`,
-  );
+const URL_BASE = (process.env.SUPABASE_URL || process.env.EXPO_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
+const KEY = process.env.SUPABASE_ANON_KEY || process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '';
+if (!URL_BASE || !KEY) {
+  console.error('Missing credentials. Set SUPABASE_URL and SUPABASE_ANON_KEY, as for `npm run stats` (scripts/fetch-stats.mjs says how).');
   process.exit(1);
 }
+async function api(path, init = {}) {
+  const res = await fetch(`${URL_BASE}/rest/v1/${path}`, { ...init, headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' } });
+  if (!res.ok) { console.error(`  ${path}: HTTP ${res.status} ${await res.text()}\n`); process.exit(1); }
+  return res.json();
+}
 
-const src = JSON.parse(await readFile(sourceFile, 'utf8'));
+const live = await api('rpc/hotspot_list', { method: 'POST', body: '{}' });
+if (!Array.isArray(live?.rows) || !live.rows.length) {
+  console.error('  hotspot_list answered with no rows. Nothing written.\n');
+  process.exit(1);
+}
+const committed = new Map(JSON.parse(await readFile(outPath, 'utf8')).hotspots.map((h) => [h.id, h.label]));
+const data = async (file) => JSON.parse(await readFile(join(root, 'src', 'data', file), 'utf8'));
+const cities = new Set((await data('stats.json')).metros.map((m) => m.key));
+const shapes = (await data('metro-shapes.json')).metros;
+const area = ({ bbox: b }) => (b.lngMax - b.lngMin) * (b.latMax - b.latMin);
+const boxes = (await data('metro-bounds.json')).metros.filter((m) => cities.has(m.key)).sort((a, b) => area(a) - area(b));
 const TYPES = ['hijacking', 'smash_and_grab', 'both'];
 
 /* ---------------------------------------------------------------------------
@@ -85,6 +85,11 @@ const LABELS = {
   "seed-e-skia-mphahlele-drive-near-marabastad": "E'skia Mphahlele Drive",
   'seed-n2-hell-run-between-jakes-gerwel-and-baden-powell-interchanges-cape-town':
     'N2 between the Jakes Gerwel and Baden Powell interchanges',
+  // read and approved here (the second guard below)
+  'seed-cnr-palmview-drive-jg-champion-drive-phoenix': 'cnr Palmview Drive & JG Champion Drive',
+  'seed-cnr-king-dinuzulu-road-cleaver-road-berea': 'cnr King Dinuzulu Road & Cleaver Road',
+  'seed-hendrik-potgieter-road-furrow-road-pinehaven-intersection-mu': 'Hendrik Potgieter Road & Furrow Road',
+  'seed-r28-main-reef-road-n12-four-way-stop-westonaria': 'R28 (Main Reef Road) & N12 four-way stop',
 };
 
 function roadLabel(name) {
@@ -95,7 +100,7 @@ function roadLabel(name) {
 // Every place part dropped from any name, split on "/" ("Khayelitsha/Mitchells
 // Plain"), plus the words that always mean a place people live.
 const dropped = new Set(['informal settlement']);
-for (const h of src.hotspots || []) {
+for (const h of live.rows) {
   const [, ...rest] = String(h.name).split(/,\s*/);
   for (const p of rest) if (!ROADISH.test(p)) p.split('/').forEach((w) => dropped.add(w.trim().toLowerCase()));
 }
@@ -104,9 +109,27 @@ for (const h of src.hotspots || []) {
 const leaks = (label) =>
   [...dropped].filter((w) => w && new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b(?!\\s+(main\\s+)?(road|street|drive|avenue|arterial|interchange))`, 'i').test(label));
 
+// Even-odd over all of a metro's rings, the way the site fills them: holes are outside.
+const inShape = (rings, lng, lat) => {
+  let inside = false;
+  for (const ring of rings) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+};
+/** The metro that holds a point, smallest first where two do, or undefined. */
+const metroAt = (lng, lat) =>
+  (boxes.find((m) => shapes[m.key] && inShape(shapes[m.key].rings, lng, lat))
+    || boxes.find(({ bbox: b }) => lng >= b.lngMin && lng <= b.lngMax && lat >= b.latMin && lat <= b.latMax))?.key;
+
+// The app lays any moved position over the list, so this does too.
+const overrides = new Map((await api('hotspot_overrides?select=hotspot_id,lng,lat')).map((o) => [o.hotspot_id, o]));
+let moved = 0;
+
 const problems = [];
 const hotspots = [];
-for (const h of src.hotspots || []) {
+for (const h of live.rows) {
   if (typeof h?.lng !== 'number' || typeof h?.lat !== 'number' || !TYPES.includes(h?.type)) {
     problems.push(`${h?.id}: missing coordinates or an unknown type`);
     continue;
@@ -114,7 +137,14 @@ for (const h of src.hotspots || []) {
   const label = LABELS[h.id] || roadLabel(h.name);
   const bad = leaks(label);
   if (bad.length) problems.push(`${h.id}: label "${label}" still names ${bad.join(', ')}. Add a road-only label to LABELS.`);
-  hotspots.push({ id: String(h.id), type: h.type, city: String(h.city), label, lng: h.lng, lat: h.lat });
+  else if (!LABELS[h.id] && committed.get(String(h.id)) !== label) problems.push(`${h.id}: "${label}" is new here (the app's name: "${h.name}"). Check it names a road only, then add it to LABELS.`);
+  let { lng, lat } = h;
+  const o = overrides.get(h.id);
+  if (typeof o?.lng === 'number' && typeof o?.lat === 'number' && (o.lng !== lng || o.lat !== lat)) { ({ lng, lat } = o); moved++; }
+  const city = h.city || metroAt(lng, lat);
+  if (!city) problems.push(`${h.id}: (${lng}, ${lat}) is in none of the site's metros`);
+  else if (!cities.has(city)) problems.push(`${h.id}: is in "${city}", which has no page on the site`);
+  hotspots.push({ id: String(h.id), type: h.type, city, label, lng, lat });
 }
 for (const id of Object.keys(LABELS)) {
   if (!hotspots.some((h) => h.id === id)) console.log(`  ~ LABELS has "${id}", which the app no longer lists`);
@@ -124,40 +154,20 @@ if (problems.length) {
   process.exit(1);
 }
 
-/* ---------------------------------------------------------------------------
- * Admin position moves, when credentials are present.
- * ------------------------------------------------------------------------ */
-const URL_BASE = (process.env.SUPABASE_URL || process.env.EXPO_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
-const KEY = process.env.SUPABASE_ANON_KEY || process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '';
-let moved = null;
-if (URL_BASE && KEY) {
-  const res = await fetch(`${URL_BASE}/rest/v1/hotspot_overrides?select=hotspot_id,lng,lat`, {
-    headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
-  });
-  if (!res.ok) {
-    console.error(`  hotspot_overrides: HTTP ${res.status} ${await res.text()}\n`);
-    process.exit(1);
-  }
-  moved = 0;
-  for (const o of await res.json()) {
-    const h = hotspots.find((x) => x.id === o.hotspot_id);
-    if (h && typeof o.lng === 'number' && typeof o.lat === 'number') { h.lng = o.lng; h.lat = o.lat; moved++; }
-  }
-}
-
 const payload = {
   _generated: 'scripts/sync-hotspots.mjs, do not hand-edit',
-  _source: `SafeNav app, assets/data/hotspots_v1.json (${src._generated || 'undated'})`,
-  _positions: moved === null ? 'bundled seed (no Supabase credentials, admin moves not applied)' : `bundled seed + ${moved} admin moves`,
+  _source: 'the live list (hotspot_list), the one phones read',
+  // the day it was read, in South Africa (UTC+2): the hotspot page prints it
+  asOf: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10),
   attribution: 'Compiled from public reporting (SAPS, NHPA/Arrive Alive, regional news). Approximate and not a complete list.',
   hotspots,
 };
 
 const byCity = {};
 for (const h of hotspots) byCity[h.city] = (byCity[h.city] || 0) + 1;
-console.log(`\n  ${hotspots.length} hotspots read from ${sourceFile}`);
+console.log(`\n  ${hotspots.length} hotspots on the live list, ${moved} at a moved position`);
 for (const [c, n] of Object.entries(byCity)) console.log(`  ${c.padEnd(14)} ${n}`);
-console.log(`  positions: ${payload._positions}`);
+for (const [id, label] of committed) if (!hotspots.some((h) => h.id === id)) console.log(`  - no longer listed: ${label} (${id})`);
 
 if (dryRun) {
   for (const h of hotspots) console.log(`  ${h.city.padEnd(13)} ${h.type.padEnd(15)} ${h.label}`);

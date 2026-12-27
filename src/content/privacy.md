@@ -1,6 +1,6 @@
 # Tsamaya Privacy Policy
 
-**Version 1.27. Effective date: 18 December 2026.**
+**Version 1.28. Effective date: 24 December 2026.**
 
 **Responsible Party:** Tsamaya (Pty) Ltd, a private company registered in South Africa
 
@@ -140,6 +140,8 @@
 4.5 We collect Personal Information directly from you when you use the App, send us a report or contact us; automatically from your phone when you use the App or visit the Website; and, for Premium, from Apple, Google and RevenueCat when you buy or restore a subscription. We do not buy Personal Information or obtain it from data brokers.
 
 4.6 We will not Process your Personal Information for a purpose that is incompatible with the purpose for which we collected it, as section 15 (Further processing to be compatible with purpose of collection) of POPIA requires. Where we rely on your Consent, you may withdraw it at any time; this does not affect Processing that took place before you withdrew it.
+
+4.7 To stop anyone flooding our reports, alerts, searches or spoken directions, our server counts how many requests come from each Installation ID and each network address. It keeps the network address only as a scrambled code, with a count per hour, and never beside a report or an Installation ID. Each count is deleted within 26 hours.
 
 ## 5. What we do not do
 
@@ -331,6 +333,7 @@
 | Shared live trips, SOS links and Guardian drives | Visible via the link while the trip is active (up to 12 hours after the last update; SOS links up to 24 hours); once you arrive or end the trip the link expires 30 minutes later. The stored location, destination and route are deleted within 30 days after the link stops working, or sooner on request |
 | Road notices (clause 6.8.1), with their reporters' identifiers, hashed network addresses and still-there answers | Deleted a day after the notice expires |
 | Weather answers for the rain reminder (clause 4) | Reused for 10 minutes for drivers in the same area and deleted within 48 hours; your position is not stored |
+| Request counts kept to stop misuse (clause 4.7), by Installation ID or scrambled network address | Deleted within 26 hours |
 | Speed camera reports and answers | A report keeps your Installation ID and comment for up to two years after it is reviewed; an answer to "still there?" is deleted two years after you give it |
 | Reports, suggestions, trip ratings, "This route looks wrong" reports and crime spot reports | Until reviewed and actioned, then up to two years as the record behind a change to the risk data. Two years after a report is reviewed, or two years after it was sent if it is never reviewed, the Installation ID, email address, note and Claude's notes on it are removed, along with the spot stored with an answer to "What colour is this road?" (clause 6.8.4) and the rounded spot and direction stored with a one-tap report (clause 6.8.5). The route lines and rounded start and end of a "This route looks wrong" report are deleted 12 months after the report |
 | An email address you add to a report | Until we have replied, and at most 12 months |
@@ -361,7 +364,7 @@
 
 16.2.3 access to reports only by authorised reviewers, through individual accounts restricted to that work;
 
-16.2.4 data minimisation: saved places, trip history, the logbook and your emergency contact stay on your phone, and network addresses stored with road notices are kept only as a keyed hash;
+16.2.4 data minimisation: saved places, trip history, the logbook and your emergency contact stay on your phone, and network addresses stored with road notices and request counts (clause 4.7) are kept only as a keyed hash, a scrambled code;
 
 16.2.5 filtering on your phone that removes place names, coordinates and search text from crash reports before they are sent;
 
@@ -497,6 +500,7 @@
 
 | Version | Date | Summary of changes |
 |---|---|---|
+| 1.28 | 24 December 2026 | New clause 4.7 and a row in clause 15: to stop anyone flooding our reports, alerts, searches or spoken directions, our server counts requests by Installation ID and by a scrambled form of the network address. Each count is deleted within 26 hours. Clause 16.2.4 says so too. |
 | 1.27 | 18 December 2026 | Clauses 6.5 and 6.8.2: a camera van (a mobile speed camera) you report is shown to other drivers straight away for about three hours, like a road notice, instead of waiting for three drivers to report it or for the review team. Only the spot, the kind of camera and the speed limit are shown, never your comment or your Installation ID. A fixed camera still waits for the review team. Nothing new is collected, and nothing is kept longer. |
 | 1.26 | 6 December 2026 | New clause 7.4 and a row in clause 4: crash detection, an optional beta feature that is off until you turn it on. Its motion-sensor readings are Processed on your phone and not uploaded or stored; an alert records a usage event with the impact's strength and your answer, never a location; an alert you do not answer may start your emergency live link (clause 7.1.2). Nothing is collected unless you turn it on, and nothing is kept longer than before. |
 | 1.25 | 23 November 2026 | Clause 6.8.1: crash, hijacking, smash-and-grab, spiking, robot out and hazard reports sent while driving are now public road notices, like police, roadblock and pothole notices: shown to drivers nearby for about an hour (a robot out notice for about three hours, up to 12 hours with "still there" answers), and stored, kept and deleted as police notices are. Hijacking, smash-and-grab and spiking reports still also go to the review team (clause 6.8.5); crash, robot out and hazard reports no longer do. Clauses 3.1, 4, 6.5, 6.8.5, 7.3, 15 and 16.2.4 now refer to road notices. Nothing new is collected, and nothing is kept longer. |
