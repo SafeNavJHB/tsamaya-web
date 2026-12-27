@@ -1,5 +1,5 @@
 import { stats } from '../../site.config.mjs';
-import { FEATURES, NOT_A, PREMIUM_FEATURES, PREMIUM_NOTE } from '../facts.mjs';
+import { FEATURES, NOT_A, PREMIUM_FEATURES, PREMIUM_NOTE, PREMIUM_COST, PREMIUM_WEEK, PREMIUM_CHECKED } from '../facts.mjs';
 import { F } from '../faqs.mjs';
 import { sec, linkQ } from '../kit.mjs';
 import { topicPage, grid, prose } from '../topic.mjs';
@@ -19,7 +19,7 @@ const GROUPS = [
     kick: 'Routing',
     title: 'Lower-risk routes, graded',
     lead: `Every trip is checked against the rated areas in ${nMetros} places, for the hour you drive, and bent around the high-risk ones when a sensible detour exists.`,
-    items: ['Three options', 'Stops', 'Before dark', 'Live overlay', 'Outside the rated places'],
+    items: ['Three options', 'Stops', 'Before dark', 'Gravel roads', 'Live overlay', 'Outside the rated places'],
     links: [['How routing works', 'how-it-works.html'], ['Driving at night', 'night-driving-gauteng.html'], ['Long drives and road trips', 'road-trips.html'], ['Driving from the airport', 'airports.html'], ['Coverage', 'coverage.html']],
   },
   {
@@ -27,7 +27,7 @@ const GROUPS = [
     kick: 'On the road',
     title: 'Closures, cameras and what drivers report',
     lead: 'The things that change on the day: a protest, a roadblock, a camera van, a hijacking hotspot ahead.',
-    items: ['Closures', 'Driver notices', 'Speed cameras', 'Hotspots', 'Report as you drive', 'Report a corner', 'Speed'],
+    items: ['Closures', 'Driver notices', 'Speed cameras', 'Average speed checks', 'Hotspots', 'Report as you drive', 'Report a corner', 'Speed', 'Sound', 'Break reminder'],
     links: [['Protests and road closures', 'closures-and-protests.html'], ['Speed cameras', 'speed-cameras.html'], ['Hijacking hotspots', 'hijacking-hotspots.html']],
   },
   {
@@ -41,14 +41,14 @@ const GROUPS = [
     id: 'car',
     kick: 'In the car',
     title: 'CarPlay and Android Auto',
-    items: ['CarPlay'],
+    items: ['CarPlay', 'Fuel nearby'],
     links: [['CarPlay and Android Auto', 'carplay-android-auto.html']],
   },
   {
     id: 'help',
     kick: 'Emergencies and sharing',
     title: 'SOS and live trip sharing',
-    items: ['SOS', 'Share a trip'],
+    items: ['SOS', 'Share a trip', 'Police and hospitals nearby'],
     links: [['Live trip sharing', 'live-trip-sharing.html']],
   },
 ];
@@ -73,7 +73,11 @@ const soon = sec({
   kick: 'Optional',
   title: 'Tsamaya Premium',
   lead: PREMIUM_NOTE,
-  inner: grid(PREMIUM_FEATURES),
+  inner: `${grid(PREMIUM_FEATURES)}
+    <div class="note" data-reveal>
+      <p class="hud">What it costs</p>
+      <p>${PREMIUM_COST} ${PREMIUM_WEEK} ${PREMIUM_CHECKED}</p>
+    </div>`,
 });
 
 const limits = sec({
@@ -86,7 +90,7 @@ const limits = sec({
   ),
 });
 
-const faqs = [F.stops, F.cameras, F.protests, F.carplay, F.aa, F.offline, F.free, F.guarantee];
+const faqs = [F.stops, F.cameras, F.protests, F.carplay, F.aa, F.offline, F.free, F.premium, F.guarantee];
 
 export default topicPage({
   slug: 'features.html',

@@ -20,7 +20,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { stats, site } from '../site.config.mjs';
-import { AVAILABILITY, METHOD, NOTICES } from '../src/facts.mjs';
+import { AVAILABILITY, METHOD, NOTICES, PREMIUM_PRICES } from '../src/facts.mjs';
 
 const results = [];
 const pass = (msg) => results.push(['ok', msg]);
@@ -123,6 +123,18 @@ try {
     if (count && Number(count) !== stats.totals.metros) fail(`the App Store description says ${count} places but the live total is ${stats.totals.metros}`);
   }
 } catch (e) { skip(`could not check the App Store: ${e.message}`); }
+
+// Premium's iPhone prices, from the App Store page (the lookup above has none). The
+// Play page shows only a range, so Android is checked by hand (facts.mjs says how).
+try {
+  const page = textOf(await get(site.appStoreLink));
+  const { iphone, verified } = PREMIUM_PRICES;
+  const shown = (plan) => (page.match(new RegExp(`Tsamaya Premium ${plan}\\s+(R[\\d.,]+\\d)`)) || [])[1];
+  const live = { month: shown('Monthly'), year: shown('Annual'), week: shown('Weekly') };
+  if (!live.month) skip('could not read the Premium prices from the App Store page');
+  else if (['month', 'year', 'week'].every((k) => live[k] === iphone[k])) pass(`the iPhone Premium prices match the App Store (Android read by hand on ${verified})`);
+  else fail(`the App Store sells Premium at ${Object.values(live).join(' / ')} but PREMIUM_PRICES says ${Object.values(iphone).join(' / ')}`);
+} catch (e) { skip(`could not check the Premium prices: ${e.message}`); }
 
 // ---- 4. The Google Play listing ----------------------------------------------
 try {

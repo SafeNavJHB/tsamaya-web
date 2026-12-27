@@ -59,7 +59,7 @@ const limits = sec({
   kick: 'Limits',
   title: 'Not a complete list',
   inner: prose(
-    `<p>The list is compiled from public reporting and is not complete, so a stretch with no marker is not a stretch without risk. A hotspot says something has been reported at a spot. It does not say it will happen to you, or that it will not happen elsewhere. Lower risk is not no risk.</p>`,
+    `<p>The list comes mostly from public reporting and is not complete, so a stretch with no marker is not a stretch without risk. A hotspot says something has been reported at a spot. It does not say it will happen to you, or that it will not happen elsewhere. Lower risk is not no risk.</p>`,
   ),
 });
 

@@ -3,7 +3,7 @@ import { F } from '../faqs.mjs';
 import { sec } from '../kit.mjs';
 import { topicPage, prose, ul, grid, table } from '../topic.mjs';
 import { BANDS_LEAD, NIGHT_PAGES } from '../night.mjs';
-import { PREMIUM_NOTE, OPEN_ROAD } from '../facts.mjs';
+import { PREMIUM_NOTE, PREMIUM_COST, OPEN_ROAD } from '../facts.mjs';
 
 // Long drives and road trips (added 2026-11-29, for the December holiday
 // campaign: docs/growth/PLAN.md, experiment E5, in the app repo). The site had
@@ -45,7 +45,7 @@ const plan = sec({
     ['The evening before', 'Save the trip and Tsamaya reminds you the evening before. A checklist helps you get the car ready.'],
     ['Bring a trip with you', 'A trip you have already laid out in Google Maps can be imported instead of built again.'],
   ])}
-    ${prose(`<p>The planner is free. With Tsamaya Premium it takes up to 10 stops, places overnight stops for you from the daily limits you set, and shows fuel stations along the way. ${PREMIUM_NOTE}</p>`)}`,
+    ${prose(`<p>The planner is free. With Tsamaya Premium it takes up to 10 stops, places overnight stops for you from the daily limits you set, and shows fuel stations along the way. ${PREMIUM_NOTE} ${PREMIUM_COST}</p>`)}`,
 });
 
 const stretches = sec({
@@ -102,14 +102,17 @@ const openRoad = sec({
 const costs = sec({
   id: 'costs',
   kick: 'On the way',
-  title: 'Toll gates, fuel, rain and no signal',
+  title: 'Toll gates, gravel, breaks and no signal',
   inner: grid([
     ['Toll gates', 'The route screen says how many toll gates a route passes, names them and marks each one on the map. Tsamaya Premium adds what each gate costs for your vehicle.'],
+    ['Gravel roads', 'The route screen says when a route has a known gravel or dirt road, and can plan it again on tar roads only, where a tar road goes there. For a trip from the planner, switch that on in Settings, under Routes. As you drive, you hear about it roughly a kilometre and a half before the tar ends. Map data does not mark every gravel road.'],
+    ['Breaks', 'After three hours of driving without a stop of 15 minutes or more, Tsamaya reminds you to take a break while it guides you.'],
+    ['Average speed checks', 'On the sections it knows, such as the N1 through the Karoo, you hear when an average speed check starts, how far it runs and when it ends.'],
     ['Fuel price changes', 'An alert the evening before a fuel price change says how much it moves and what filling up in time saves. Choose your fuel in Settings, under Alerts.'],
     ['Rain', 'When the weather says it is raining where you are, you hear a reminder to switch your headlights on. It is said once, then stays quiet for three hours.'],
-    ['No signal', 'Download the map for the parts of the route where the signal drops, and the map keeps drawing. Planning a new route needs a connection.'],
+    ['No signal', 'Download the map for the parts of the route where the signal drops, and the map keeps drawing. Nearby can still show police stations and hospitals from a list saved on your phone. Planning a new route needs a connection.'],
     ['Someone watching', 'Share the trip and send the link. It opens in any browser, with no app to install, and shows where you are and when you will arrive.'],
-    ['Closures', 'Road closures and protests are picked up each morning, and the Balanced and Lower-risk routes go around them.'],
+    ['Closures', 'Road closures and protests are picked up each morning, and the Balanced and Lower-risk routes go around them where there is a way round.'],
   ]),
 });
 

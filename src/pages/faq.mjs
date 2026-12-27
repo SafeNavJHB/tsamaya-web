@@ -9,9 +9,9 @@ import { pageHead, faqSec, getSec, M, PAGE_DATE } from '../kit.mjs';
 // markup must match).
 
 const GROUPS = [
-  ['about', 'The app', 'About Tsamaya', [F.what, F.how, F.avoid, F.different, F.local, F.who, F.free, F.guarantee, F.privacy]],
-  ['routes', 'Routes and data', 'Routes, ratings and coverage', [F.data, F.cities, F.times, F.grade, F.longer, F.stops, F.night]],
-  ['road', 'On the road', 'Closures, cameras and notices', [F.protests, F.notices, F.cameras, F.vans, F.hotspots, F.voice, F.discover]],
+  ['about', 'The app', 'About Tsamaya', [F.what, F.how, F.avoid, F.different, F.local, F.who, F.free, F.premium, F.guarantee, F.privacy]],
+  ['routes', 'Routes and data', 'Routes, ratings and coverage', [F.data, F.cities, F.times, F.grade, F.longer, F.stops, F.gravel, F.night]],
+  ['road', 'On the road', 'Closures, cameras and notices', [F.protests, F.notices, F.cameras, F.average, F.vans, F.hotspots, F.voice, F.discover]],
   ['car', 'In the car', 'CarPlay and Android Auto', [F.carplay, F.aa, F.offline]],
   ['help', 'Emergencies and sharing', 'SOS and live trips', [F.sos, F.share]],
   ['compare', 'Compared', 'Tsamaya and other navigators', [F.waze, F.google, F.apple]],
