@@ -10,9 +10,9 @@
   "date": "2026-11-03"
  },
  "airports.html": {
-  "hash": "259f705baaf79c23",
+  "hash": "18bfdfaab6c1712f",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "bookaflight-privacy.html": {
   "hash": "28fd71b83adeda79",
@@ -35,29 +35,29 @@
   "date": "2026-12-01"
  },
  "carplay-android-auto.html": {
-  "hash": "7ed7318df52b74da",
+  "hash": "e73f17cd65f0e3dc",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "closures-and-protests.html": {
-  "hash": "cc54505d30d9b44b",
+  "hash": "f22d4845a31902ea",
   "basis": "body",
-  "date": "2026-12-23"
+  "date": "2026-12-29"
  },
  "compare-apple-maps.html": {
-  "hash": "cc1803589265cd4b",
+  "hash": "68ed0163a6a89278",
   "basis": "body",
-  "date": "2026-12-24"
+  "date": "2026-12-29"
  },
  "compare-google-maps.html": {
-  "hash": "ce421c1d4fc72ce6",
+  "hash": "2a2a7b03e5722d85",
   "basis": "body",
-  "date": "2026-12-24"
+  "date": "2026-12-29"
  },
  "compare-waze.html": {
-  "hash": "76198bd4bb441a8f",
+  "hash": "86b706bdbca8e08d",
   "basis": "body",
-  "date": "2026-12-24"
+  "date": "2026-12-29"
  },
  "contact.html": {
   "hash": "d86e8bfad56e4705",
@@ -65,24 +65,24 @@
   "date": "2026-12-09"
  },
  "demo.html": {
-  "hash": "7627ccac70e2ff88",
+  "hash": "a366a948bb1bc0af",
   "basis": "body",
-  "date": "2026-12-09"
+  "date": "2026-12-29"
  },
  "driving-in-south-africa.html": {
-  "hash": "e93850f4d3b0ef97",
+  "hash": "e7dacd6022a7cf67",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "faq.html": {
-  "hash": "3ad9561e503ceee2",
+  "hash": "31e62c70113e8fc0",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "features.html": {
-  "hash": "75e0dc69b76e0240",
+  "hash": "1062d73f180c59fe",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "flight.html": {
   "hash": "34d62251f4b478ab",
@@ -95,29 +95,29 @@
   "date": "2026-12-23"
  },
  "get-app.html": {
-  "hash": "ce2ef2d3b088acef",
+  "hash": "b5dbeae3afe27792",
   "basis": "body",
-  "date": "2026-12-23"
+  "date": "2026-12-29"
  },
  "hijacking-hotspots.html": {
-  "hash": "cbd47f7f26dbe689",
+  "hash": "6e548b734e5764e0",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "how-it-works.html": {
-  "hash": "f07464f4aeb430eb",
+  "hash": "73718ee00ecc8198",
   "basis": "body",
-  "date": "2026-12-09"
+  "date": "2026-12-29"
  },
  "index.html": {
-  "hash": "4c779308e742d2d9",
+  "hash": "d33d65a975b051b2",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "live-trip-sharing.html": {
-  "hash": "cd881cae72a36f45",
+  "hash": "a17e9cf217be92d8",
   "basis": "body",
-  "date": "2026-12-23"
+  "date": "2026-12-29"
  },
  "logbook2-privacy.html": {
   "hash": "404b9e95fb1245de",
@@ -145,169 +145,169 @@
   "date": "2026-12-27"
  },
  "johannesburg.html": {
-  "hash": "d68d23f2469c921f",
+  "hash": "a54446d2bd75ec91",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "cape-town.html": {
-  "hash": "7685b54dbaccc408",
+  "hash": "74f3a1ce3a86e267",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "pretoria.html": {
-  "hash": "847e20e07c74c117",
+  "hash": "d878a53d80cc8725",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "ekurhuleni.html": {
-  "hash": "47e9926ec9fbbe73",
+  "hash": "c8b525a6237c45ef",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "west-rand.html": {
-  "hash": "a0ecbb9a9b00d911",
+  "hash": "c5589d1eb9ce3c94",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "secunda.html": {
-  "hash": "8a101119da33716c",
+  "hash": "2818a6f3c01dc628",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "stellenbosch.html": {
-  "hash": "705b03db3d9bdeb7",
+  "hash": "d2669395dc2b2e30",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "rustenburg.html": {
-  "hash": "fbe31ab2b7e42736",
+  "hash": "3c57f4164c04b098",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "pilanesberg.html": {
-  "hash": "c89aad47dcc86395",
+  "hash": "796dbacf4550e89e",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "mossel-bay.html": {
-  "hash": "b3fb06e2b2aae174",
+  "hash": "bb55053dadb5d706",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "durban.html": {
-  "hash": "5281e0619d9d259d",
+  "hash": "16cf6c5af2f07536",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "gqeberha.html": {
-  "hash": "e52a1ce5550f53d3",
+  "hash": "e677cc30d18d3518",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "kruger.html": {
-  "hash": "638f311d858e3b9a",
+  "hash": "90d1825201de4bb6",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "bloemfontein.html": {
-  "hash": "7d798564278cec4f",
+  "hash": "4249985290332b20",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "emalahleni.html": {
-  "hash": "275e1dc440bb6bf2",
+  "hash": "47fe540cf96d9421",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "pietermaritzburg.html": {
-  "hash": "776690c93ddbe770",
+  "hash": "e2c24f149acd6b5a",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "polokwane.html": {
-  "hash": "4ea9c052c2ef2778",
+  "hash": "5ab50c3bca67d163",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "east-london.html": {
-  "hash": "02b6e493d0b66aa3",
+  "hash": "790918e9313e6855",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "george.html": {
-  "hash": "ed80d17a6b1d0f30",
+  "hash": "939132db91ae60ca",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "port-alfred.html": {
-  "hash": "08a872f9c9f8ba97",
+  "hash": "e608a8aef902adc7",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "mthatha.html": {
-  "hash": "ead7a918c17b9a43",
+  "hash": "8935b3f2c6433160",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "beaufort-west.html": {
-  "hash": "bc8766cf365a343c",
+  "hash": "6750a8d07b07aca2",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "vaal.html": {
-  "hash": "ebafc9d94aac9855",
+  "hash": "a53b7a0f5ef7e073",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "paarl.html": {
-  "hash": "f1c19e122aa6f639",
+  "hash": "caef0ce2b4d9601e",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "brits-hartbeespoort.html": {
-  "hash": "0019aec59b35830a",
+  "hash": "d77cd5870d2a515f",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "newcastle.html": {
-  "hash": "91c6c3d4d5bdb929",
+  "hash": "af51e740be836f42",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "welkom.html": {
-  "hash": "40f8aa5aa1f047ea",
+  "hash": "86d1ad3e625b281c",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "klerksdorp.html": {
-  "hash": "da32a7bcf20f3ace",
+  "hash": "13dfdff405bbf1de",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "richards-bay-empangeni.html": {
-  "hash": "a634d790173cc817",
+  "hash": "e3381ad2538ec27c",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "thohoyandou.html": {
-  "hash": "6204503d8946ca09",
+  "hash": "025ea4da6449dcb3",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "night-driving-cape-town.html": {
-  "hash": "af86d476882d6826",
+  "hash": "36bf1efab61a1890",
   "basis": "body",
-  "date": "2026-12-24"
+  "date": "2026-12-29"
  },
  "night-driving-durban.html": {
-  "hash": "50e97e5dec55831e",
+  "hash": "18a2da5758d78580",
   "basis": "body",
-  "date": "2026-12-24"
+  "date": "2026-12-29"
  },
  "night-driving-gauteng.html": {
-  "hash": "caef9e6c5b6d6adb",
+  "hash": "7a7ebd2c30ce7b23",
   "basis": "body",
-  "date": "2026-12-24"
+  "date": "2026-12-29"
  },
  "paia.html": {
   "hash": "8378c66135ff7bd1",
@@ -320,9 +320,9 @@
   "date": "2026-12-24"
  },
  "road-trips.html": {
-  "hash": "9de8c9e35c136042",
+  "hash": "4c7cc5ff7cf8c68b",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "shortfinals-privacy.html": {
   "hash": "317e40072ca0f39b",
@@ -345,9 +345,9 @@
   "date": "2026-11-26"
  },
  "speed-cameras.html": {
-  "hash": "3bd040d6ce7ee855",
+  "hash": "61b6d0af6aaaf948",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  },
  "sponsor.html": {
   "hash": "6b990b63e1c10696",
@@ -370,18 +370,18 @@
   "date": "2026-12-27"
  },
  "updates.html": {
-  "hash": "277f3d19f9bc4d3c",
+  "hash": "c54051f21fc61f52",
   "basis": "body",
-  "date": "2026-12-24"
+  "date": "2026-12-29"
  },
  "updates-archive.html": {
-  "hash": "65dec211b8907d2d",
+  "hash": "01bf5a8947320358",
   "basis": "body",
-  "date": "2026-12-24"
+  "date": "2026-12-29"
  },
  "why-tsamaya.html": {
-  "hash": "0abd71ed73a9e307",
+  "hash": "c46957832c4bc220",
   "basis": "body",
-  "date": "2026-12-27"
+  "date": "2026-12-29"
  }
 }

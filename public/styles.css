@@ -888,6 +888,12 @@ html:not(.js) .ex-page .ex-in { min-height: 0; }
 .sn .gp :is(h2, h3) { font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 800; font-stretch: 116%; letter-spacing: -0.02em; line-height: 1; }
 .sn .gp p:not(.hud) { color: var(--fg-2); }
 .sn .gp .btn { margin-top: auto; align-self: flex-start; }
+/* Share on WhatsApp (src/kit.mjs shareRow), under the store panels. */
+.sn .wa-row { margin-top: 16px; padding: 20px 28px; border: 1px solid var(--hairline); border-radius: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.sn .wa-row p { margin: 0; color: var(--fg-2); }
+.sn .wa-row b { color: var(--ink); }
+.sn .wa-btn svg { color: light-dark(#128C4B, #25D366); }
+@media (max-width: 640px) { .sn .wa-row { padding: 22px 20px; } .sn .wa-btn { width: 100%; justify-content: center; } }
 .sn .priv { padding: 30px 4px 30px 24px; border-left: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 12px; }
 .sn .priv-b { font-size: 1.35rem; font-weight: 700; font-stretch: 110%; line-height: 1.25; color: var(--ink); }
 .sn .priv p:not(.hud):not(.priv-b) { color: var(--fg-2); font-size: 15px; }
