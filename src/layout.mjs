@@ -3,6 +3,7 @@ import { site, nav, baseUrl, canonicalFor, stats, fmt, timeTag } from '../site.c
 import { logoLockup, logoMark, icon } from './components.mjs';
 import { siteGraph } from './seo.mjs';
 import { analyticsSnippet } from './analytics.mjs';
+import { WHATSAPP_HREF } from './kit.mjs';
 import { metros } from './data/metros.mjs';
 import { FLIGHT_APPS, FLIGHT_SLUGS, flightNav, STANDALONE_SLUGS, standaloneNav } from './flight.mjs';
 
@@ -345,6 +346,7 @@ ${standalone ? standaloneFooter() : flight ? flightFooter() : `
       <div class="footer-col">
         <h2>Support</h2>
         <a href="get-app.html">Get the app</a>
+        <a href="${WHATSAPP_HREF}" target="_blank" rel="noopener">Share on WhatsApp</a>
         <a href="sponsor.html">Ways to help</a>
         <a href="sponsor.html#donate">Chip in</a>
         <a href="contact.html">Contact</a>
