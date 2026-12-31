@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2026-12-31.155",
+      "date": "31 December 2026",
+      "items": [
+        {
+          "icon": "car-sport-outline",
+          "title": "Your car keeps its shape when you move the map",
+          "body": "On a drive, moving the map shows a Premium vehicle from above. It was drawn too small and squashed. It now keeps its true shape and the size it has while you drive.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-26.149",
       "date": "26 December 2026",
       "items": [
