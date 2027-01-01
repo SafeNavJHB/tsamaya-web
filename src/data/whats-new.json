@@ -15,6 +15,18 @@
   ],
   "releases": [
     {
+      "version": "2027-01-01.160",
+      "date": "1 January 2027",
+      "items": [
+        {
+          "icon": "car-sport-outline",
+          "title": "Close Drive mode while your car is connected",
+          "body": "With CarPlay or Android Auto connected, Drive mode on the phone had no button to close it. It now has one, and the drive on the car screen carries on.",
+          "category": "fix"
+        }
+      ]
+    },
+    {
       "version": "2026-12-31.155",
       "date": "31 December 2026",
       "items": [
