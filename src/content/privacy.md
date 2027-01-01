@@ -1,6 +1,6 @@
 # Tsamaya Privacy Policy
 
-**Version 1.28. Effective date: 24 December 2026.**
+**Version 1.29. Effective date: 29 December 2026.**
 
 **Responsible Party:** Tsamaya (Pty) Ltd, a private company registered in South Africa
 
@@ -86,7 +86,7 @@
 
 ## 3. Summary
 
-3.1 Tsamaya uses your location on your phone to show the map, guide you and plan routes. For this, coordinates are sent to the services that answer each request: Mapbox for maps and routes; Google, HERE or Mapbox for place search; and our own server, to find the road notices other drivers reported near you (clause 6.8.1) and for the rain reminder. They are sent without your name or an account. We keep no history of where you are or where you go, apart from what you choose to send us (clauses 6 and 7).
+3.1 Tsamaya uses your location on your phone to show the map, guide you and plan routes. For this, coordinates are sent to the services that answer each request: Mapbox for maps and routes; Google, HERE or Mapbox for place search; and our own server, to find the road notices other drivers reported near you (clause 6.8.1) and for the rain reminder. They are sent without your name or an account. We keep no history of where you are or where you go, apart from what you choose to send us (clauses 6 and 7). If you use Places I avoid, that list stays on your phone. The position of a spot is sent to Mapbox when you save it, to find the roads there, and with the route requests of trips that pass near it, without your name.
 
 3.2 Drivers do not have accounts. We show no advertising, we do not sell Personal Information and we do not track you across other apps.
 
@@ -500,6 +500,7 @@
 
 | Version | Date | Summary of changes |
 |---|---|---|
+| 1.29 | 29 December 2026 | Clause 3.1: Places I avoid, an optional list of spots you ask your routes to go round, stays on your phone. A spot's position is sent to Mapbox when you save it and with the route requests of trips that pass near it, without your name. |
 | 1.28 | 24 December 2026 | New clause 4.7 and a row in clause 15: to stop anyone flooding our reports, alerts, searches or spoken directions, our server counts requests by Installation ID and by a scrambled form of the network address. Each count is deleted within 26 hours. Clause 16.2.4 says so too. |
 | 1.27 | 18 December 2026 | Clauses 6.5 and 6.8.2: a camera van (a mobile speed camera) you report is shown to other drivers straight away for about three hours, like a road notice, instead of waiting for three drivers to report it or for the review team. Only the spot, the kind of camera and the speed limit are shown, never your comment or your Installation ID. A fixed camera still waits for the review team. Nothing new is collected, and nothing is kept longer. |
 | 1.26 | 6 December 2026 | New clause 7.4 and a row in clause 4: crash detection, an optional beta feature that is off until you turn it on. Its motion-sensor readings are Processed on your phone and not uploaded or stored; an alert records a usage event with the impact's strength and your answer, never a location; an alert you do not answer may start your emergency live link (clause 7.1.2). Nothing is collected unless you turn it on, and nothing is kept longer than before. |
